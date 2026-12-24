@@ -1,4 +1,4 @@
-# simulation/ · 设计工况与全部工况重算
+# scenarios/ · 设计工况与全部工况重算
 
 ## 工况定义
 
@@ -21,7 +21,7 @@
 
 ```bash
 python tools/serve.py
-# 浏览器打开 http://127.0.0.1:8765/simulation/run_all.html
+# 浏览器打开 http://127.0.0.1:8765/scenarios/run_all.html
 ```
 
 Windows 可直接运行 `powershell -ExecutionPolicy Bypass -File tools\run_all.ps1`，它会在重算后接着运行自动测试，并把结果复制到 `results/rerun_<日期>/`。

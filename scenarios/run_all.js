@@ -1,6 +1,6 @@
 // 完整复现：在浏览器中调用 src/core 的现有模块，重新执行全部设计工况，并把原始输出写入 exports/repro/。
 // 本文件只"调用"现有算法，不修改任何算法与参数；所有工况参数都从模块导出的常量读取，并原样写入 scenarios.json。
-// 打开方式：python tools/serve.py 后访问 http://127.0.0.1:8765/simulation/run_all.html
+// 打开方式：python tools/serve.py 后访问 http://127.0.0.1:8765/scenarios/run_all.html
 // 或运行 tools/run_all.ps1（Windows，无头 Edge 自动执行，结束后再运行 tests/tests.html）。
 import { buildModel, ASSUMPTIONS, VARIANTS, ZONES } from '../src/core/model.js';
 import { runMorning, sweepMorning, handoverTimeline, CASES, ROBOT_ENTRY, DT as DT_MORNING } from '../src/core/corridor.js';
@@ -24,7 +24,7 @@ const csv = (rows) => {
 };
 const timed = async (label, fn) => { const t0 = performance.now(); const v = await fn(); const ms = Math.round(performance.now() - t0); say(`${label}：${ms} ms`); timing[label] = ms; return v; };
 const timing = {};
-const out = { when: new Date().toISOString(), userAgent: navigator.userAgent, note: '本文件由 simulation/run_all.js 在本次运行中现场计算生成；不读取任何历史结果。' };
+const out = { when: new Date().toISOString(), userAgent: navigator.userAgent, note: '本文件由 scenarios/run_all.js 在本次运行中现场计算生成；不读取任何历史结果。' };
 
 try {
   const baseline = await (await fetch('../model/baseline.json')).json();
@@ -32,7 +32,7 @@ try {
   const mB = buildModel(baseline, ['W0', 'T0']);
   const m1 = buildModel(baseline, ['W1', 'T1']);
 
-  // ---- 0. 工况定义（从模块常量导出，供 simulation/ 与参数表追溯）----
+  // ---- 0. 工况定义（从模块常量导出，供 scenarios/ 与参数表追溯）----
   const X0S = [9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15, 16, 17, 18];
   const TCALLS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 15];   // 与 corridor.js sweepMorning 默认值、web/sensitivity.js 一致
   const scenarios = {
@@ -109,7 +109,7 @@ try {
       gateAny: R.filter((r) => r.gate > 0).length, maxGate: Math.max(...R.map((r) => r.gate)), minMoving: Math.min(...R.map((r) => r.minMoving)), minWcRobot: Math.min(...R.map((r) => r.minWcRobot)),
       holdAny: R.filter((r) => r.robotHold > 0).length, maxHold: Math.max(...R.map((r) => r.robotHold)), reverseAny: R.filter((r) => r.reverse > 0).length, maxReverse: Math.max(...R.map((r) => r.reverse)), noArrive: R.filter((r) => r.robotArrive === null).length };
   };
-  const sens = { when: out.when, x0s: X0S, tCalls: TCALLS, rows: sweep, summary: { none: S('none'), proposed: S('proposed') }, source: 'simulation/run_all.js（本次重新计算）' };
+  const sens = { when: out.when, x0s: X0S, tCalls: TCALLS, rows: sweep, summary: { none: S('none'), proposed: S('proposed') }, source: 'scenarios/run_all.js（本次重新计算）' };
   // 与历史结果逐行比对（历史文件由 tools/run_all.ps1 在运行前复制到 exports/repro/historical_sensitivity.json）
   let diff = null;
   try {

@@ -1,7 +1,7 @@
 ﻿# 康复护理单元 · 一键完整复现（Windows）
 # 用法：在项目根目录执行
 #   powershell -ExecutionPolicy Bypass -File tools\run_all.ps1 [-python <python.exe>] [-port 8765]
-# 步骤：启动本地服务 → 无头 Edge 打开 simulation/run_all.html（全部工况重算）→ 打开 tests/tests.html（自动测试）
+# 步骤：启动本地服务 → 无头 Edge 打开 scenarios/run_all.html（全部工况重算）→ 打开 tests/tests.html（自动测试）
 #       → 运行 analysis/ 下的 Python 核对脚本 → 把本次输出复制到 results/rerun_<日期>/ → 关闭服务。
 # 全程只调用现有模块，不修改算法与参数。需要 Microsoft Edge（Windows 自带）与 Python 3。
 param([string]$python = "", [int]$port = 8765, [int]$timeoutMin = 20)
@@ -48,8 +48,8 @@ try {
     return [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
   }
 
-  Say "① 全部工况重算：simulation/run_all.html"
-  $s1 = Run-Page "simulation/run_all.html" "$repro\run_all_done.json" "sim"
+  Say "① 全部工况重算：scenarios/run_all.html"
+  $s1 = Run-Page "scenarios/run_all.html" "$repro\run_all_done.json" "sim"
   $d = Get-Content "$repro\run_all_done.json" -Raw -Encoding UTF8 | ConvertFrom-Json
   if (-not $d.ok) { throw ("run_all 出错：" + $d.error) }
   Say "   完成，用时 $s1 s"

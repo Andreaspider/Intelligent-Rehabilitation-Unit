@@ -1,8 +1,10 @@
-# Human-Centered-Rehabilitation-Unit
+# Intelligent-Rehabilitation-Unit
 
 **康复护理单元的智能化改造：参数化模型、算法、仿真与可视化**
 
-华中科技大学《建筑环境智能》课程设计（智慧建造方向）。
+华中科技大学《建筑环境智能》课程设计（智慧建造方向）。**本项目是课程设计阶段的数字化原型，尚未进行硬件部署与临床验证。**
+
+> *English summary.* Human-centered spatial design, sensor integration and simulation for an intelligent rehabilitation nursing unit (a two-bed ward, a nurse station and a training area sharing a 2.4 m corridor). The repository contains a parametric building model extracted from the course drawing, six algorithms (discrete wheelchair pose search, SAT collision detection, gait measurement, rule-based multi-sensor state machine, simplified illuminance estimation, and time-window corridor reservation), all simulation scenarios with reproducible results, an offline interactive prototype and a 3D animation. All sensor, gait and traffic data are simulated; illuminance values are model estimates.
 
 本仓库包含以下内容：
 - 由任务书平面图矢量坐标提取的参数化建筑模型；
@@ -35,6 +37,21 @@
 | 三 | 早 8 点 2 床呼叫与送药签收的优先级 | 呼叫高优先级，送药提醒延后推送；签收须满足三项前置条件并由护士刷工牌、逐件扫码 | 签收事件时间线（`handoverTimeline`）与 3 项测试 |
 | 四 | 设备布局、关键尺寸与信息流 | 病房、走廊与护士站、训练区三张详图 + 信息流图；2 床床头柜移到 2 床东侧（W1）；平行杠整体东移 0.40 m（T1） | 轮椅位姿搜索：床旁可达组合 4/10 → 6/10；平行杠西端由不可停靠变为可停靠 |
 
+### 人因工程设计思路
+
+设计顺序是：先看人要完成什么动作，再检查空间是否允许，最后才加传感与控制，每一项都保留人工确认的环节。
+
+| 人的活动 | 空间先解决什么 | 智能化补充什么 | 谁来确认 |
+|---|---|---|---|
+| 老周从健侧（左手侧）上下轮椅 | 2 床床头柜东移，床头段 1.16 → 1.83 m | — | 治疗师确认角度与站位 |
+| 老周从轮椅进平行杠 | 平行杠整体东移 0.40 m | — | 治疗师 |
+| 老周杠内练走 | — | 压力步道测步长；左手不松杠即可暂停；杠端屏反馈 | 治疗师确认恢复与存档 |
+| 老周夜里起身如厕 | 深色哑光路径带、两床间隔帘 | 称重 + 雷达判断"是不是老周、去了哪里"；低位灯按需亮；静默呼叫陪护 | 陪护手环确认，护士站兜底 |
+| 2 床睡眠浅 | 灯具低位、朝下截光 | 夜间档 75%，只在需要时亮 | — |
+| 早 8 点走廊交汇 | 交接点移入护士站（D1） | 门前区段预约、门洞单车道、门灯 | 陪护按"出发"，护士刷卡签收 |
+
+被推翻的结论和修正过程见 `docs/设计修订记录.md`。
+
 ## 2. 系统总体架构
 
 ```text
@@ -49,7 +66,7 @@
       └──────────────┴──────────────┴───────────────┼──────────────┴──────────────┘
                                                      │  同一份代码
           ┌───────────────────────┬──────────────────┼──────────────────┬─────────────────┐
-   simulation/run_all        tests/tests.html     web/ 交互系统       web/anim3d        tools/build_*
+   scenarios/run_all        tests/tests.html     web/ 交互系统       web/anim3d        tools/build_*
    全部工况重算              60 项自动测试        分析 / 汇报模式      三维动画          参数表、单文件版
 ```
 
@@ -66,6 +83,8 @@
 | 夜间感知与控制 | 床体称重（荷载 + 重心）与雷达轨迹来源推断的规则融合；有限状态机；证据等级 M/I/C/S/X；数据过期与证据冲突处理 | `src/core/night.js` |
 | 照度估算 | 点光源逐点直射（含遮挡）+ 地面一次反射；2 床床头另用积分球法估算间接光上限 | `src/core/lighting.js` |
 | 步态测量 | 足印后跟位置按 1.27 cm 传感格量化 → 步长、左右差、对称指数；暂停与治疗师确认交互 | `src/core/training.js` |
+
+每项算法的原理、流程、输入输出、参数依据与适用边界见 [`docs/算法说明.md`](docs/算法说明.md)。最终汇报 PPT 中的算法名称和数值与源码的逐项核对见 [`docs/PPT与源码核对.md`](docs/PPT与源码核对.md)。
 
 ## 4. 图纸与动画预览
 
@@ -87,11 +106,11 @@
 
 ## 5. 数据性质声明
 
-参数表 `docs/参数来源与工况说明.xlsx` 对每个数值标注以下六类之一：
+参数表 `docs/parameter_provenance.csv`（同内容的 Excel 版为 `docs/参数来源与工况说明.xlsx`）对每个数值标注以下六类之一：
 
 | 标记 | 含义 | 例子 |
 |---|---|---|
-| TASK | 任务书文字明确给定 | 人物与情境（老周右手活动不便等）；本项目没有直接取自任务书文字的数值 |
+| TASK | 任务书文字明确给定 | 送药机器人 0.80 × 0.60 m；人物与情境（老周右手活动不便、2 床睡眠浅等） |
 | GEOMETRY | PDF 矢量坐标提取 | 门洞 1.60 / 1.40 / 1.80 / 1.20 m；1 床东沿至 2 床床头柜 1.16 m |
 | LITERATURE | 文献或规范直接给出 | 2 床床头夜间照度上限 0.1 lx（GB 51039，条文待核） |
 | ASSUMPTION | 人为设置的模型参数或模拟输入 | 老周体重 62 kg；演示步长 0.30 / 0.38 m；机器人限速 0.6 m/s |
@@ -116,7 +135,11 @@
 
 双击即可在 Chrome、Edge 或 Firefox 中离线打开，Three.js 已内置。
 
-### 6.2 开发版（需要 Python 3，不需要第三方库）
+### 6.2 在线演示（GitHub Pages）
+
+仓库公开并开启 Pages 后，网址为 `https://andreaspider.github.io/Intelligent-Rehabilitation-Unit/`。仓库目前为私有，该网址暂不可访问。在线版本的可用范围见 `docs/GitHub上传与Pages部署说明.md`。
+
+### 6.3 开发版（需要 Python 3，不需要第三方库）
 
 Windows 双击 `start_windows.bat`，或在仓库根目录运行：
 
@@ -130,7 +153,7 @@ python tools/serve.py
 | 汇报模式 | http://localhost:8765/web/present.html |
 | 早 8 点 140 工况热图（可现场重算） | http://localhost:8765/web/sensitivity.html |
 | 关键尺寸详图与信息流（导出 SVG/PNG） | http://localhost:8765/web/drawings.html |
-| 全部工况重算 | http://localhost:8765/simulation/run_all.html |
+| 全部工况重算 | http://localhost:8765/scenarios/run_all.html |
 | 自动测试 | http://localhost:8765/tests/tests.html |
 | 三维动画实时预览 | http://localhost:8765/web/anim3d.html |
 
@@ -144,7 +167,7 @@ powershell -ExecutionPolicy Bypass -File tools\run_all.ps1
 
 脚本依次执行以下步骤：
 1. 启动本地服务；
-2. 用无头 Edge 打开 `simulation/run_all.html`，重算全部工况：模型读取、床旁 20 次搜索、平行杠 6 次搜索、交接点 3 种、早 8 点 280 次、夜间 5 次回放、照度取舍、步态 11 步；
+2. 用无头 Edge 打开 `scenarios/run_all.html`，重算全部工况：模型读取、床旁 20 次搜索、平行杠 6 次搜索、交接点 3 种、早 8 点 280 次、夜间 5 次回放、照度取舍、步态 11 步；
 3. 打开 `tests/tests.html` 运行 60 项自动测试；
 4. 运行 `analysis/` 下的两个 Python 核对脚本；
 5. 把全部输出复制到 `results/rerun_<日期>/`。
@@ -154,7 +177,7 @@ powershell -ExecutionPolicy Bypass -File tools\run_all.ps1
 ### 7.2 由结果生成参数表与单文件版
 
 ```bash
-python tools/build_param_table.py      # → docs/参数来源与工况说明.xlsx（需要 openpyxl；RESULT 数值从复现输出读取）
+python tools/build_param_table.py      # → docs/parameter_provenance.csv 与 参数来源与工况说明.xlsx（需要 openpyxl；RESULT 数值从复现输出读取）
 python tools/build_single.py           # → web/standalone/ 两个单文件 HTML
 python tools/make_charts.py            # → exports/charts/（需要 numpy、matplotlib；先打开 web/datadump.html 生成 chartdata.json）
 ```
@@ -186,14 +209,14 @@ python tools/make_charts.py            # → exports/charts/（需要 numpy、ma
 |---|---|
 | `model/` | 底模提取脚本、`baseline.json`（带来源标签）、DXF、SVG |
 | `src/core/` | 核心算法：几何、方案差异与假设、轮椅搜索、走廊协同、夜间状态机、照度、步态 |
-| `simulation/` | 工况定义说明与全部工况重算页面 `run_all` |
+| `scenarios/` | 工况定义说明与全部工况重算页面 `run_all` |
 | `results/` | `historical_round4/` 第四轮历史结果；`rerun_2026-12-24/` 本轮重算结果（CSV + JSON） |
 | `tests/` | 60 项自动测试 |
 | `web/` | 交互演示系统（开发版）与 `standalone/` 单文件版 |
 | `visualization/` | 二维详图、汇报模式截图、三维渲染图、数据图表、三维动画 |
 | `analysis/` | 静态几何核算、PDF ↔ JSON ↔ DXF 一致性核对 |
-| `references/` | 参考文献（含本轮核查状态）、文献与设计参数对应表 |
-| `docs/` | 技术报告、参数来源说明（含 Excel）、工程实施与验收说明、复现与测试说明、三维动画说明 |
+| `references/` | 参考文献（含核查状态）、文献与设计参数对应表、开源软件说明 |
+| `docs/` | 算法说明、参数来源表（`parameter_provenance.csv` 与 Excel）、技术报告、工程实施与验收说明、复现与测试说明、PPT 与源码核对、设计修订记录、AI 辅助开发说明、上传与 Pages 部署说明、三维动画说明 |
 | `tools/` | 本地服务、一键复现、参数表与单文件版生成、动画渲染脚本 |
 | `vendor/` | Three.js r160（MIT 许可） |
 | `exports/` | 页面运行时的输出目录（仅 `sensitivity.json` 纳入版本管理） |
@@ -209,7 +232,12 @@ python tools/make_charts.py            # → exports/charts/（需要 numpy、ma
 - van Uden C. J. T., Besser M. P. *BMC Musculoskeletal Disorders*, 2004, 5: 13. DOI: 10.1186/1471-2474-5-13
 - Silver D. Cooperative Pathfinding. AIIDE 2005.
 - LaValle S. M. *Planning Algorithms*. Cambridge University Press, 2006.
+- Kulhanek et al. *IEEE Open Journal of Engineering in Medicine and Biology*, 2025. DOI: 10.1109/OJEMB.2025.3548838
 - GB 51039—2014《综合医院建筑设计标准》（2024 年局部修订），相关条文数值待核原文。
+
+**开源软件**：实际依赖 Three.js r160（MIT，随仓库附带）与 PDF.js 3.11.174（Apache-2.0，仅叠合核对页在线加载）。SAT 碰撞检测、BFS 搜索、时空预约均按原理自行实现，没有调用 SAT.js 等第三方算法库；ROS 2、Nav2 等机器人框架没有接入。详见 [`references/开源软件说明.md`](references/开源软件说明.md)。
+
+**AI 辅助开发**：本项目的代码、计算、文档与可视化使用了 AI 工具辅助，说明见 [`docs/AI辅助开发说明.md`](docs/AI辅助开发说明.md)。
 
 ## 11. 当前限制与工程部署条件
 

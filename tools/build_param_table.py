@@ -146,7 +146,7 @@ for k, lab in [("v_wc", "轮椅组合单元直行速度"), ("v_wc_turn", "轮椅
     add(lab, AS[k]["v"], AS[k]["unit"], "早8点", "ASSUMPTION", f"model.js ASSUMPTIONS.{k}", "—（未找到可直接引用的数值）", AS[k]["note"] + "；常见量级的设定值", "未验证；未做速度敏感性")
 for k, lab in [("robotFront", "机器人前向安全距离"), ("robotSide", "机器人侧向安全距离"), ("humanGap", "人与人最小间隙"), ("wcUnitL", "轮椅 + 陪护组合单元长度")]:
     add(lab, AS[k]["v"], AS[k]["unit"], "早8点", "ASSUMPTION", f"model.js ASSUMPTIONS.{k}", "R2、S4（只作方向参考）" if k.startswith("robot") else "—", AS[k]["note"], "未验证")
-add("机器人尺寸", "0.8×0.6", "m", "早8点", "ASSUMPTION", "corridor.js runMorning agents", "—", "通用配送机器人量级，非特定产品", "未验证")
+add("送药机器人外形尺寸", "0.80×0.60", "m", "早8点", "TASK", "任务书文字；corridor.js runMorning agents", "—", "任务书给定", "直接取用")
 add("仿真步长", SC["morning"]["dt"], "s", "早8点", "DESIGN", "corridor.js DT", "—", "确定性运动学情景仿真", "本轮重算一致")
 add("机器人初始位置 x0（14 种）", " / ".join(str(x) for x in SC["morning"]["sweep"]["x0s"]), "m", "早8点", "DESIGN", "corridor.js sweepMorning；web/sensitivity.js", "—", "覆盖护士站门西侧到电梯厅口；改造前后使用同一组 x0", "本轮重算一致")
 add("2床呼叫时刻（10 种）", " / ".join(str(x) for x in SC["morning"]["sweep"]["tCalls"]), "s", "早8点", "DESIGN", "corridor.js sweepMorning", "—", "轮椅出发后 0–15 s 内呼叫；护士在呼叫后 2 s 出发", "本轮重算一致")
@@ -166,6 +166,12 @@ for k, d in dock.items():
     add(f"交接点 {d['name']}", f"站内行驶 {d['inStation']} m；车道占用 {d['tGate']} s；停靠后{'' if d['parkedVsThroat'] else '未'}退出门洞；储物柜前 {d['storageAccess']} m", "—", "早8点", "DESIGN" if k == "D1" else "RESULT",
         "src/core/space.js DOCK_OPTIONS / dockReview", "R1 Mutlu & Forlizzi 2008", "选 D1：停靠后完全退出门洞区段，且储物柜前仍有 ≥0.9 m 操作空间（D1s 停在门洞内，D1d 压缩储物柜前空间）" if k == "D1" else "三种交接点比较", REP + "；测试'可达性'组 D1 项通过")
 add("签收前置条件", "机器人到达 D1；护士完成 2床处置（90 s）；护士走到机器人旁；刷工牌 + 逐件扫码", "—", "早8点", "DESIGN", "corridor.js handoverTimeline", "N7 Poon 2010", "任何前置条件不满足时不生成签收事件；签收 ≠ 给药", "测试'签收'组 3 项通过")
+
+# ---------------- 任务书文字给定的情境（TASK，追加在末尾以保持既有编号） ----------------
+add("老周功能特征", "右手活动不便；说话费力；平时坐轮椅；在治疗师协助下练走", "—", "全部场景", "TASK", "任务书文字", "—", "推断右侧偏瘫（任务书未写明诊断），据此把手操作界面放在左手侧、轮椅置于左侧", "偏瘫侧待治疗师确认")
+add("2床患者特征", "睡眠较浅", "—", "夜间照明", "TASK", "任务书文字", "—", "据此设定 2 床床头夜间照度上限并采用低位截光灯", "—")
+add("陪护行为", "帮老周换乘轮椅；夜里会走过床尾", "—", "夜间感知 / 床旁转移", "TASK", "任务书文字", "—", "陪护是 PIR 误触发来源，也是夜间第一响应人", "—")
+add("早 8 点事件", "老周坐轮椅出门训练、2床按铃呼叫、送药机器人到达、护士签收", "—", "早8点", "TASK", "任务书文字", "—", "构成三方交汇情景", "—")
 
 # ---------------- 工作簿 ----------------
 wb = Workbook()
@@ -197,7 +203,7 @@ intro = [
     ["DESIGN", "经过方案比较后确定的设计参数或规则"],
     ["RESULT", "程序计算输出"],
     [""],
-    ["说明", "任务书只以文字描述人物与情境（如老周右手活动不便），本表中的数值没有直接取自任务书文字的 TASK 项；凡是从任务书推断的内容都标为 DESIGN 或 ASSUMPTION 并在'选择原因'中注明。"],
+    ["说明", "任务书给定的数值只有送药机器人尺寸 0.80×0.60 m，其余 TASK 项是人物与情境的文字描述；平面尺寸由任务书 PDF 矢量提取，标为 GEOMETRY。凡是从任务书推断的内容都标为 DESIGN 或 ASSUMPTION，并在'选择原因'中注明。"],
     ["说明", "文献编号（G1–G4、S1–S4、A1–A4、N1–N7、R1–R2、B1–B2）见 references/参考文献.md；文献与参数的关系见 references/文献—参数对应表.md。"],
     ["说明", "床旁可达性结果属于几何可达性分析，不代表患者临床转移成功率；步态与夜间传感器数据均为模拟数据；照度为简化模型估算，不是照明验收结果。"],
     ["工作表", "参数来源 | 床旁搜索20次 | 平行杠停靠6次 | 交接点3种 | 早8点280次 | 夜间工况 | 步态11步 | 照度取舍 | 测试60项"],
@@ -236,6 +242,8 @@ hmap = {x["name"]: x for x in HT["results"]}
 tt = [[x["group"], x["name"], "通过" if x["ok"] else "失败", x["detail"], ("通过" if hmap[x["name"]]["ok"] else "失败") if x["name"] in hmap else "—", "一致" if x["name"] in hmap and hmap[x["name"]]["detail"] == x["detail"] else "细节不同（见说明）"] for x in T["results"]]
 sheet(wb.create_sheet("测试60项"), ["组", "检查项", f"本轮结果（{T['when'][:10]}）", "本轮细节", f"历史记录（{HT['when'][:10]}）", "细节比对"], tt, [10, 56, 12, 50, 14, 16])
 
+with open(ROOT / "docs" / "parameter_provenance.csv", "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.writer(f); w.writerow(["id", "parameter", "value", "unit", "scenario", "data_type", "source_file", "literature", "rationale_or_method", "verification"]); w.writerows(rows)
 out = ROOT / "docs" / "参数来源与工况说明.xlsx"
 wb.save(out)
 print(out, len(rows), "rows")

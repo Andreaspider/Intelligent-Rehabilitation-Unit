@@ -1,7 +1,7 @@
 {
- "when": "2026-12-24T02:29:33.103Z",
+ "when": "2026-12-24T03:15:45.314Z",
  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
- "note": "本文件由 simulation/run_all.js 在本次运行中现场计算生成；不读取任何历史结果。",
+ "note": "本文件由 scenarios/run_all.js 在本次运行中现场计算生成；不读取任何历史结果。",
  "model": {
   "scale_pt_per_m": 24.75,
   "doors_m": {
@@ -54,7 +54,7 @@
     "carer_cy": 4.1,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 206
+    "ms": 243
    },
    {
     "layout": "W0",
@@ -73,7 +73,7 @@
     "carer_cy": 4.05,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 151
+    "ms": 192
    },
    {
     "layout": "W0",
@@ -92,7 +92,7 @@
     "carer_cy": 4,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 138
+    "ms": 135
    },
    {
     "layout": "W0",
@@ -111,7 +111,7 @@
     "carer_cy": 3.95,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 142
+    "ms": 148
    },
    {
     "layout": "W0",
@@ -130,7 +130,7 @@
     "carer_cy": 3.9,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 142
+    "ms": 141
    },
    {
     "layout": "W0",
@@ -149,7 +149,7 @@
     "carer_cy": 4.45,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 151
+    "ms": 150
    },
    {
     "layout": "W0",
@@ -168,7 +168,7 @@
     "carer_cy": 4.4,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 147
+    "ms": 152
    },
    {
     "layout": "W0",
@@ -187,7 +187,7 @@
     "carer_cy": 4.35,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 150
+    "ms": 141
    },
    {
     "layout": "W0",
@@ -206,7 +206,7 @@
     "carer_cy": 4.3,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 153
+    "ms": 150
    },
    {
     "layout": "W0",
@@ -225,7 +225,7 @@
     "carer_cy": 4.25,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 148
+    "ms": 149
    },
    {
     "layout": "W1",
@@ -244,7 +244,7 @@
     "carer_cy": 4.1,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 158
+    "ms": 163
    },
    {
     "layout": "W1",
@@ -282,7 +282,7 @@
     "carer_cy": 4,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 145
+    "ms": 146
    },
    {
     "layout": "W1",
@@ -301,7 +301,7 @@
     "carer_cy": 3.95,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 141
+    "ms": 144
    },
    {
     "layout": "W1",
@@ -320,7 +320,7 @@
     "carer_cy": 3.9,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 149
+    "ms": 148
    },
    {
     "layout": "W1",
@@ -339,7 +339,7 @@
     "carer_cy": 4.45,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 153
+    "ms": 157
    },
    {
     "layout": "W1",
@@ -358,7 +358,7 @@
     "carer_cy": 4.4,
     "carerZoneFree": true,
     "reason": "搜索空间内无可达目标位姿",
-    "ms": 196
+    "ms": 158
    },
    {
     "layout": "W1",
@@ -377,7 +377,7 @@
     "carer_cy": 4.35,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 226
+    "ms": 223
    },
    {
     "layout": "W1",
@@ -396,7 +396,7 @@
     "carer_cy": 4.3,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 219
+    "ms": 223
    },
    {
     "layout": "W1",
@@ -415,7 +415,7 @@
     "carer_cy": 4.25,
     "carerZoneFree": true,
     "reason": "",
-    "ms": 221
+    "ms": 225
    }
   ],
   "count": {
@@ -445,7 +445,7 @@
    "carer_cy": 4.3,
    "carerZoneFree": true,
    "reason": "",
-   "ms": 219
+   "ms": 223
   }
  },
  "bars": [
@@ -3532,9 +3532,9 @@
   }
  },
  "timing_ms": {
-  "床旁 20 次搜索": 3365,
-  "平行杠 6 次搜索": 2068,
-  "早8点 280 次仿真": 29598,
-  "夜间 5 次回放": 108
+  "床旁 20 次搜索": 3416,
+  "平行杠 6 次搜索": 2032,
+  "早8点 280 次仿真": 29487,
+  "夜间 5 次回放": 107
  }
 }

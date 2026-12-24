@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>康复护理单元智能化改造</title>
+<style>
+  :root { --fg:#1d2a33; --muted:#5b6b76; --line:#d5dde3; --bg:#ffffff; --link:#1f5f8b; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  p.sub, .note { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; }
+  td { border-bottom:1px solid var(--line); padding:7px 6px; vertical-align:top; }
+  td:first-child { width:34%; }
+  a { color:var(--link); }
+  img { max-width:100%; height:auto; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+<h1>康复护理单元的智能化改造</h1>
+<p class="sub">Intelligent-Rehabilitation-Unit · 《建筑环境智能》课程设计阶段的数字化原型（未做硬件部署与临床验证）</p>
+<p class="note">页面中的夜间传感器数据、早 8 点运动和步态均为脚本生成的模拟数据；照度为简化估算；床旁结果为几何可达性分析。</p>
+
+<h2>交互演示</h2>
+<table>
+<tr><td><a href="web/standalone/康复护理单元_交互原型.html">分析模式（单文件版）</a></td><td>夜间起身、早 8 点、床旁转移、康复训练四个场景；原状与本方案切换；证据面板与时序图</td></tr>
+<tr><td><a href="web/standalone/康复护理单元_汇报演示.html">汇报模式（单文件版）</a></td><td>改造前后同步对照回放，空格键播放</td></tr>
+<tr><td><a href="web/index.html">分析模式（模块版）</a></td><td>与单文件版相同，按源码模块加载；在线版本中"导出"按钮不可用（需本地服务）</td></tr>
+<tr><td><a href="web/sensitivity.html">早 8 点 140 工况热图</a></td><td>读取预计算结果，也可在浏览器中重算</td></tr>
+<tr><td><a href="web/drawings.html">关键尺寸详图与信息流</a></td><td>由模型自动标注</td></tr>
+<tr><td><a href="web/anim3d.html">整体三维动画（实时）</a></td><td>需要 WebGL；成片见下方 MP4</td></tr>
+<tr><td><a href="tests/tests.html">自动测试（60 项）</a></td><td>在浏览器中现场运行，约 15 秒</td></tr>
+</table>
+
+<h2>成果文件</h2>
+<table>
+<tr><td><a href="visualization/animation_3d/康复护理单元_整体三维演示.mp4">三维动画 MP4</a></td><td>20 s，1920×1080，H.264</td></tr>
+<tr><td><a href="docs/parameter_provenance.csv">参数来源表（CSV）</a></td><td>每个参数的数值、数据性质、来源文件、文献依据与验证状态</td></tr>
+<tr><td><a href="results/rerun_2026-12-24/">2026-12-24 复现结果</a></td><td>全部工况的原始输出与测试结果（在 GitHub 仓库中浏览）</td></tr>
+</table>
+
+<h2>源码与文档</h2>
+<p>完整说明见仓库首页 README：核心算法在 <code>src/core/</code>，算法说明在 <code>docs/算法说明.md</code>，参考文献在 <code>references/</code>。</p>
+
+<p><img src="visualization/drawings_2d/dwg1_ward.png" alt="病房改造详图：W1 布局、设备编号与关键尺寸"></p>
+</main>
+</body>
+</html>
