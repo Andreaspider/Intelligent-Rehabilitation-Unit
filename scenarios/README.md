@@ -27,5 +27,5 @@ python tools/serve.py
 Windows 可直接运行 `powershell -ExecutionPolicy Bypass -File tools\run_all.ps1`，它会在重算后接着运行自动测试，并把结果复制到 `results/rerun_<日期>/`。
 
 `run_all.js` 只调用现有模块，不修改任何算法与参数。它还会做两件事：
-- 把本次早 8 点结果写回 `exports/sensitivity.json`，供测试页与汇报页读取；
+- 把本次早 8 点结果写入 `exports/repro/sensitivity_rerun.json`，可通过 `tests/tests.html?fresh=1` 执行检查；
 - 与 `results/historical_round4/sensitivity.json` 逐行比对。

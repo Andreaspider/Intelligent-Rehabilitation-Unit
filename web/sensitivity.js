@@ -1,22 +1,10 @@
 // 早 8 点参数敏感性：读取预计算结果（exports/sensitivity.json），或在浏览器中重新计算（约 1–2 分钟）。
 import { buildModel } from '../src/core/model.js';
-import { sweepMorning } from '../src/core/corridor.js';
+import { sweepMorning, summarizeMorning, MORNING_X0S as X0S, MORNING_TCALLS as TCALLS } from '../src/core/corridor.js';
 
 const $ = (id) => document.getElementById(id);
 const baseline = await (await fetch('../model/baseline.json')).json();
 const MB = buildModel(baseline, ['W0', 'T0']), MP = buildModel(baseline, ['W1', 'T1']);
-export const X0S = [9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15, 16, 17, 18];
-export const TCALLS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 15];
-
-export function summarize(rows) {
-  const S = (pol) => {
-    const R = rows.filter((r) => r.policy === pol);
-    return { n: R.length, deadlock: R.filter((r) => r.deadlock).length, blocked: R.filter((r) => r.blocked > 0.5).length, maxBlocked: Math.max(...R.map((r) => r.blocked)),
-      gateAny: R.filter((r) => r.gate > 0).length, maxGate: Math.max(...R.map((r) => r.gate)), minMoving: Math.min(...R.map((r) => r.minMoving)), minWcRobot: Math.min(...R.map((r) => r.minWcRobot)),
-      maxHold: Math.max(...R.map((r) => r.robotHold)), reverseAny: R.filter((r) => r.reverse > 0).length, maxReverse: Math.max(...R.map((r) => r.reverse)), noArrive: R.filter((r) => r.robotArrive === null).length };
-  };
-  return { none: S('none'), proposed: S('proposed') };
-}
 
 function heat(rows, pol) {
   let h = '<table class="hm"><tr><th>x0 \\ t</th>' + TCALLS.map((t) => `<th>${t}</th>`).join('') + '</tr>';
@@ -45,12 +33,17 @@ async function compute() {
   for (let i = 0; i < X0S.length; i++) {
     for (const tc of TCALLS) { rows.push(...sweepMorning(MB, MP, { x0s: [X0S[i]], tCalls: [tc] })); await new Promise((r) => setTimeout(r, 0)); }
     $('prog').textContent = `计算中 ${Math.round(((i + 1) / X0S.length) * 100)}%`;
-    render({ rows, summary: summarize(rows) });
+    render({ rows, summary: summarizeMorning(rows) });
   }
-  const data = { when: new Date().toISOString(), x0s: X0S, tCalls: TCALLS, rows, summary: summarize(rows) };
+  const data = { when: new Date().toISOString(), x0s: X0S, tCalls: TCALLS, rows, summary: summarizeMorning(rows) };
   render(data);
   $('prog').textContent = '完成';
-  try { await fetch('/api/save?name=sensitivity.json', { method: 'POST', body: JSON.stringify(data) }); $('prog').textContent = '完成（已保存 exports/sensitivity.json）'; } catch { /* 无服务器 */ }
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+    try {
+      const response = await fetch('../api/save?name=sensitivity_manual.json', { method: 'POST', body: JSON.stringify(data) });
+      if (response.ok) $('prog').textContent = '完成（已保存 exports/sensitivity_manual.json）';
+    } catch { /* 静态页面只显示计算结果 */ }
+  }
   $('run').disabled = false;
   window.__sensDone = data;
   return data;

@@ -57,7 +57,7 @@ export function groundTruth(variant, t) {
 export const NIGHT_VARIANTS = {
   main: '主剧本：陪护走过床尾 → 老周床边坐等人扶 → 陪护扶去卫生间 → 返回',
   carerOnBed: '混淆：陪护坐到1床床沿',
-  radarOff: '故障：雷达在行走途中中断 50 s',
+  radarOff: '故障：病房雷达中断（278–330 s）',
   bedStale: '故障：1床称重数据中断 30 s',
 };
 
@@ -128,7 +128,7 @@ export function proposedController(m) {
   const st = {
     lastBed: { bed1: null, bed2: null }, bed1State: 'lying', bed1Since: 0, lyingSince: 0,
     edgeSince: null, carerAlertAt: null, nurseAlertAt: null, ackAt: null,
-    tracks: {}, lastRadar: null, conflictSince: null, bathOn: 0, light: {}, log: [],
+    tracks: {}, lastRadar: null, lastBath: null, conflictSince: null, bathOn: 0, light: {}, log: [],
   };
   const near = (x, y, X, Y, r) => Math.hypot(x - X, y - Y) <= r;
   const W1 = W_ZHOU;   // 1 床基准体重：实际系统由入院称重/卧床稳定值标定
@@ -141,15 +141,28 @@ export function proposedController(m) {
     return 'lying';
   }
 
+  const fresh = (sample, t, maxAge) =>
+    Number.isFinite(sample?.t) && sample.t <= t && t - sample.t <= maxAge;
+  const validBed = (sample, t) => fresh(sample, t, A('T_stale_bed')) &&
+    Number.isFinite(sample.load) && sample.load >= 0 &&
+    (sample.load === 0 ? sample.cop === null : Number.isFinite(sample.cop) && sample.cop >= 0 && sample.cop <= 1);
+  const validRadar = (sample, t) => fresh(sample, t, A('T_stale_radar')) &&
+    Array.isArray(sample.targets) &&
+    sample.targets.every((target) => typeof target?.tid === 'string' &&
+      Number.isFinite(target.x) && Number.isFinite(target.y) && typeof target.moving === 'boolean');
+
   const step = function (fr) {
     const t = fr.t, ev = [], alerts = [];
     const log = (msg) => st.log.push({ t, msg });
     // --- 证据：床体称重 ---
-    for (const k of ['bed1', 'bed2']) if (fr.bed[k]) st.lastBed[k] = fr.bed[k];
+    for (const k of ['bed1', 'bed2']) {
+      const sample = fr.bed?.[k];
+      if (validBed(sample, t) && (st.lastBed[k] === null || sample.t >= st.lastBed[k].t)) st.lastBed[k] = sample;
+    }
     const age1 = st.lastBed.bed1 ? t - st.lastBed.bed1.t : Infinity;
     const bedStale = age1 > A('T_stale_bed');
     const b1 = bedStale ? 'unknown' : classify(st.lastBed.bed1, W1);
-    const b2 = classify(st.lastBed.bed2, W_BED2);
+    const b2 = fresh(st.lastBed.bed2, t, A('T_stale_bed')) ? classify(st.lastBed.bed2, W_BED2) : 'unknown';
     if (b1 !== st.bed1State) { log(`1床状态 ${st.bed1State} → ${b1}`); st.bed1State = b1; st.bed1Since = t; }
     if (b1 === 'lying' && st.lyingSince === null) {
       st.lyingSince = t;
@@ -162,11 +175,12 @@ export function proposedController(m) {
     ev.push({ key: '1床推断', level: b1 === 'unknown' ? 'S' : 'I', text: b1Text });
 
     // --- 证据：雷达轨迹与来源标注 ---
-    const radarStale = !fr.radar && (st.lastRadar === null || t - st.lastRadar > A('T_stale_radar'));
-    if (fr.radar) st.lastRadar = t;
+    const radar = validRadar(fr.radar, t) && (st.lastRadar === null || fr.radar.t >= st.lastRadar) ? fr.radar : null;
+    if (radar) st.lastRadar = radar.t;
+    const radarStale = st.lastRadar === null || t - st.lastRadar > A('T_stale_radar');
     const seen = new Set();
-    if (fr.radar) {
-      for (const g of fr.radar.targets) {
+    if (radar) {
+      for (const g of radar.targets) {
         const tr = st.tracks[g.tid] ?? (st.tracks[g.tid] = { tid: g.tid, origin: 'unknown', first: t });
         Object.assign(tr, { x: g.x, y: g.y, moving: g.moving, last: t });
         seen.add(g.tid);
@@ -189,7 +203,9 @@ export function proposedController(m) {
     if (others.length) ev.push({ key: '其他人员', level: 'I', text: `${others.length} 人，身份未定（非1床离床者）` });
 
     // --- 冲突：1 床已离床但哪里都找不到人 ---
-    const bathPresence = fr.bathRadar?.presence;
+    if (fresh(fr.bathRadar, t, A('T_stale_radar')) && typeof fr.bathRadar.presence === 'boolean' &&
+      (st.lastBath === null || fr.bathRadar.t >= st.lastBath.t)) st.lastBath = fr.bathRadar;
+    const bathPresence = fresh(st.lastBath, t, A('T_stale_radar')) && st.lastBath.presence;
     if (b1 === 'empty' && bathPresence) st.bathSeenWhileEmpty = true;
     if (b1 === 'lying') st.bathSeenWhileEmpty = false;
     if (b1 === 'empty' && !radarStale && !fromBed1.length && !bathPresence && !others.length) {
@@ -217,7 +233,7 @@ export function proposedController(m) {
     // --- 协助请求闭环：床边坐 → 静默呼叫陪护 → 升级护士 → 回执 ---
     if (b1 === 'edge') st.edgeSince ??= t; else if (b1 === 'lying') { st.edgeSince = null; st.carerAlertAt = st.nurseAlertAt = st.ackAt = null; }
     if (st.edgeSince !== null && st.carerAlertAt === null && t - st.edgeSince >= A('T_wait')) { st.carerAlertAt = t; log('静默呼叫陪护（手环振动）'); }
-    for (const a of fr.acks) if (a.what === 'ack' && st.carerAlertAt !== null && st.ackAt === null) { st.ackAt = t; log('陪护回应（人工确认 C）'); }
+    for (const a of Array.isArray(fr.acks) ? fr.acks : []) if (a?.who === 'carer' && a.what === 'ack' && st.carerAlertAt !== null && st.ackAt === null) { st.ackAt = t; log('陪护回应（人工确认 C）'); }
     if (st.carerAlertAt !== null && st.ackAt === null && st.nurseAlertAt === null && t - st.carerAlertAt >= A('T_carer')) { st.nurseAlertAt = t; log('升级：护士站中级提示'); }
     if (st.carerAlertAt !== null && st.ackAt === null) alerts.push({ to: '陪护手环', level: '静默', text: '1床床边坐起，可能需要协助' });
     if (st.nurseAlertAt !== null && st.ackAt === null) alerts.push({ to: '护士站', level: '中', text: '1床床边坐起待协助（陪护未回应）' });

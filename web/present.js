@@ -10,6 +10,7 @@ import { obb } from '../src/core/geom.js';
 import { axoSVG } from './axo2d.js';
 import { trainingSVG, spaceSVG } from './train2d.js';
 import { svgToPngBlob } from './charts.js';
+import { saveExport } from './export.js';
 
 const $ = (id) => document.getElementById(id);
 const baseline = await (await fetch('../model/baseline.json')).json();
@@ -18,14 +19,15 @@ try { const r = await fetch('../exports/sensitivity.json'); if (r.ok) SENS = awa
 const MB = buildModel(baseline, ['W0', 'T0']), MP = buildModel(baseline, ['W1', 'T1']);
 const P = { lying: '卧床', edge: '坐在床沿', standing: '站立', walking: '行走', bath: '在卫生间', chair: '在陪护椅' };
 const W = 1000;
+let animationId;
 const ROUTE = [[2.45, 4.25], [2.55, 4.0], [2.7, 3.0], [2.75, 1.4], [2.45, 1.2]];
 const fmt = (v, d = 1) => (v === null || v === undefined ? '—' : (+v).toFixed(d));
 
 // ---------------- 场景定义 ----------------
 const SCENES = {
   night: {
-    claim: '夜里老周坐起等人扶：改造前需要光时常常是黑的，陪护走动反而开灯；改造后<b>低位暖光只照老周脚下</b>，30 s 内<b>静默通知陪护</b>，回执灯告诉他"有人在来"。',
-    note: '剧本、传感器数据均为模拟；照度为简化逐点模型（直射 + 地面一次反射），2 床床头另给出间接光上限估算，正式数值以 DIALux 与现场照度计实测为准。',
+    claim: '夜里老周坐起等人扶：改造前需要光时常常是黑的，陪护走动反而开灯；改造后<b>低位暖光照亮脚前地面</b>，30 s 内<b>静默通知陪护</b>，回执灯告诉他"有人在来"。',
+    note: '剧本、传感器数据均为模拟；照度为简化逐点模型（直射 + 地面一次反射），2 床床头另给出间接光量级估算，正式数值以 DIALux 与现场照度计实测为准。',
     init() {
       const A_ = runNight(MB, { variant: 'main', controller: 'pir' }), B_ = runNight(MP, { variant: 'main', controller: 'proposed' });
       const mA = nightMetrics(A_, MB), mB = nightMetrics(B_, MP);
@@ -110,8 +112,7 @@ const SCENES = {
     init() {
       const A_ = bedsideCheck(MB, { side: 'head', phi: 45, seatY: 4.6 }), B_ = bedsideCheck(MP, { side: 'head', phi: 45, seatY: 4.6 });
       this.d = { A_, B_ };
-      const n = Math.max(A_.path?.length ?? 1, B_.path?.length ?? 1);
-      this.T = 14; this.nPath = n;
+      this.T = 14;
       this.events = [[0, '从病房门进入'], [5, '在床间通道内调整'], [11, '到位：移开脚踏'], [13, '陪护站到正前方']];
     },
     render(t) {
@@ -119,7 +120,7 @@ const SCENES = {
       const k = (r) => r.path ? Math.min(r.path.length - 1, Math.floor((t / 11) * (r.path.length - 1))) : null;
       const va = spaceSVG(MB, A_, { kind: 'bedside', width: W, upto: A_.found ? k(A_) : null, ghost: B_.found && t >= 11 ? B_.goal : null });
       const vb = spaceSVG(MP, B_, { kind: 'bedside', width: W, upto: B_.found ? k(B_) : null });
-      const st = (r) => !r.found ? '轮椅无法到达目标位姿' : t < 11 ? '轮椅行进中' : '已到位 · 陪护站位无冲突';
+      const st = (r) => !r.found ? '轮椅无法到达目标位姿' : t < 11 ? '轮椅行进中' : r.carer.free ? '已到位 · 陪护站位无冲突' : '已到位 · 陪护站位与家具冲突';
       return { va, vb, sa: st(A_), sb: st(B_) };
     },
     kpis() {
@@ -167,6 +168,7 @@ function draw() {
   for (const c of $('chips').children) c.classList.toggle('past', +c.dataset.t <= st.t);
 }
 function setScene(name) {
+  cancelAnimationFrame(animationId);
   st.scene = name; st.t = 0; st.playing = false; $('play').textContent = '▶';
   for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.s === name);
   const s = sc();
@@ -179,7 +181,7 @@ function setScene(name) {
 }
 function loop(prev) {
   if (!st.playing) return;
-  requestAnimationFrame((now) => {
+  animationId = requestAnimationFrame((now) => {
     const s = sc();
     st.t = Math.min(s.T, st.t + ((now - prev) / 1000) * st.speed);
     if (now - st.lastDraw > 70 || st.t >= s.T) { draw(); st.lastDraw = now; }
@@ -191,7 +193,7 @@ $('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) setSce
 $('chips').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; st.t = +b.dataset.t; draw(); };
 $('time').oninput = (e) => { st.t = +e.target.value; draw(); };
 $('speed').onchange = (e) => { st.speed = +e.target.value; };
-$('play').onclick = () => { const s = sc(); if (st.t >= s.T) st.t = 0; st.playing = !st.playing; $('play').textContent = st.playing ? '❚❚' : '▶'; if (st.playing) loop(performance.now()); };
+$('play').onclick = () => { const s = sc(); if (st.t >= s.T) st.t = 0; st.playing = !st.playing; $('play').textContent = st.playing ? '❚❚' : '▶'; if (st.playing) loop(performance.now()); else cancelAnimationFrame(animationId); };
 document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); $('play').click(); } if (e.key === 'ArrowRight') { st.t = Math.min(sc().T, st.t + 5); draw(); } if (e.key === 'ArrowLeft') { st.t = Math.max(0, st.t - 5); draw(); } });
 
 async function exportFrame(prefix = `${st.scene}_t${Math.round(st.t)}`) {
@@ -200,9 +202,7 @@ async function exportFrame(prefix = `${st.scene}_t${Math.round(st.t)}`) {
     const svg = $(id).querySelector('svg').outerHTML;
     let blob; try { blob = await svgToPngBlob(svg, 1.6); } catch { blob = new Blob([svg], { type: 'image/svg+xml' }); }
     const name = `present_${prefix}_${side}.${blob.type.includes('png') ? 'png' : 'svg'}`;
-    let saved = false;
-    try { const r = await fetch(`/api/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }); saved = r.ok; } catch { /* 无服务器时改为下载 */ }
-    if (!saved) { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); await new Promise((r) => setTimeout(r, 250)); }
+    await saveExport(name, blob);
     out.push(name);
   }
   return out;

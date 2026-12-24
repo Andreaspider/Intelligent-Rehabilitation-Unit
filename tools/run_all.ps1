@@ -1,83 +1,114 @@
-﻿# 康复护理单元 · 一键完整复现（Windows）
-# 用法：在项目根目录执行
-#   powershell -ExecutionPolicy Bypass -File tools\run_all.ps1 [-python <python.exe>] [-port 8765]
-# 步骤：启动本地服务 → 无头 Edge 打开 scenarios/run_all.html（全部工况重算）→ 打开 tests/tests.html（自动测试）
-#       → 运行 analysis/ 下的 Python 核对脚本 → 把本次输出复制到 results/rerun_<日期>/ → 关闭服务。
-# 全程只调用现有模块，不修改算法与参数。需要 Microsoft Edge（Windows 自带）与 Python 3。
-param([string]$python = "", [int]$port = 8765, [int]$timeoutMin = 20)
+﻿param(
+  [string]$python = "",
+  [string]$edge = "",
+  [int]$port = 8765,
+  [ValidateRange(1,120)][int]$timeoutMin = 20,
+  [string]$taskPdf = ""
+)
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
-Set-Location $root
-if (-not $python) { foreach ($c in @("python", "py")) { $g = Get-Command $c -ErrorAction SilentlyContinue; if ($g) { $python = $g.Source; break } } }
-if (-not $python) { throw "未找到 Python，请用 -python 指定 python.exe" }
-$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-if (-not (Test-Path $edge)) { $edge = "C:\Program Files\Microsoft\Edge\Application\msedge.exe" }
-if (-not (Test-Path $edge)) { throw "未找到 Microsoft Edge" }
-$stamp = Get-Date -Format "yyyy-MM-dd"
-$outDir = Join-Path $root "results\rerun_$stamp"
-$repro = Join-Path $root "exports\repro"
-New-Item -ItemType Directory -Force $outDir, $repro | Out-Null
-Remove-Item "$repro\*" -Recurse -Force -ErrorAction SilentlyContinue
-Copy-Item "$root\results\historical_round4\sensitivity.json" "$repro\historical_sensitivity.json"
-$log = New-Object System.Collections.Generic.List[string]
-function Say($s) { $line = "[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $s; Write-Host $line; $log.Add($line) }
-Say "项目目录 $root"
-Say ("Python: " + (& $python --version 2>&1))
-Say ("Edge: " + (Get-Item $edge).VersionInfo.ProductVersion)
-Say ("系统: " + [Environment]::OSVersion.VersionString)
-
-$srv = Start-Process $python -ArgumentList @("tools\serve.py", "$port") -WorkingDirectory $root -PassThru -WindowStyle Hidden
+if ($taskPdf) { $taskPdf = (Resolve-Path -LiteralPath $taskPdf).Path }
+Push-Location -LiteralPath $root
+$server = $null
+$lock = $null
 try {
-  $ok = $false
-  for ($i = 0; $i -lt 40; $i++) { try { Invoke-WebRequest "http://127.0.0.1:$port/model/baseline.json" -UseBasicParsing -TimeoutSec 2 | Out-Null; $ok = $true; break } catch { Start-Sleep -Milliseconds 500 } }
-  if (-not $ok) { throw "本地服务未能启动（端口 $port 是否被占用？）" }
-  Say "本地服务已启动 http://127.0.0.1:$port"
-
-  function Run-Page($path, $doneFile, $tag) {
-    Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like "*kf_repro_*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-    $prof = "$env:TEMP\kf_repro_$tag"
-    $url = "http://127.0.0.1:$port/$path"
-    $t0 = Get-Date
-    Start-Process $edge -ArgumentList @("--headless=new", "--user-data-dir=$prof", "--window-size=1400,1000", "--no-first-run", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--remote-debugging-port=0", $url) | Out-Null
-    while (-not (Test-Path $doneFile)) {
-      if (((Get-Date) - $t0).TotalMinutes -gt $timeoutMin) { throw "$path 超时（$timeoutMin 分钟）" }
-      Start-Sleep 2
+  if (-not $python) {
+    foreach ($name in @("python", "py")) {
+      $cmd = Get-Command $name -ErrorAction SilentlyContinue
+      if ($cmd) { $python = $cmd.Source; break }
     }
-    Start-Sleep 1
-    Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like "*kf_repro_*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-    return [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
+  }
+  if (-not $python) { throw "Python not found. Set -python." }
+  if (-not $edge) {
+    $edge = @([Environment]::GetFolderPath('ProgramFilesX86'), [Environment]::GetFolderPath('ProgramFiles')) |
+      ForEach-Object { Join-Path $_ 'Microsoft\Edge\Application\msedge.exe' } |
+      Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+  }
+  if (-not $edge -or -not (Test-Path -LiteralPath $edge -PathType Leaf)) { throw "Edge not found. Set -edge." }
+  if (-not $taskPdf -and (Test-Path -LiteralPath "source\task.pdf" -PathType Leaf)) {
+    $taskPdf = (Resolve-Path -LiteralPath "source\task.pdf").Path
   }
 
-  Say "① 全部工况重算：scenarios/run_all.html"
-  $s1 = Run-Page "scenarios/run_all.html" "$repro\run_all_done.json" "sim"
-  $d = Get-Content "$repro\run_all_done.json" -Raw -Encoding UTF8 | ConvertFrom-Json
-  if (-not $d.ok) { throw ("run_all 出错：" + $d.error) }
-  Say "   完成，用时 $s1 s"
+  $repro = Join-Path $root "exports\repro"
+  $stamp = Get-Date -Format "yyyy-MM-dd_HHmmss_fff"
+  $outDir = Join-Path $root "results\rerun_$stamp"
+  New-Item -ItemType Directory -Force $repro | Out-Null
+  $lock = [IO.File]::Open((Join-Path $repro ".lock"), "OpenOrCreate", "ReadWrite", "None")
+  New-Item -ItemType Directory $outDir | Out-Null
+  $log = Join-Path $outDir "run_log.txt"
+  function Write-RunLog($message) {
+    Write-Host $message
+    Add-Content -LiteralPath $log -Value $message -Encoding UTF8
+  }
+  $completionFile = Join-Path $repro "run_all_done.json"
+  $testFile = Join-Path $root "exports\test_results.json"
+  foreach ($file in @($completionFile, $testFile)) {
+    if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
+  }
+  Copy-Item -LiteralPath "results\historical_round4\sensitivity.json" -Destination "$repro\historical_sensitivity.json" -Force
+  Write-RunLog (& $python --version)
+  Write-RunLog "Edge $((Get-Item -LiteralPath $edge).VersionInfo.ProductVersion)"
+  $server = Start-Process $python -ArgumentList @("tools\serve.py", "$port") -WorkingDirectory $root -PassThru -WindowStyle Hidden
+  $ready = $false
+  for ($i = 0; $i -lt 40; $i++) {
+    if ($server.HasExited) { throw "Server exited. Check port $port." }
+    try {
+      $response = Invoke-WebRequest "http://127.0.0.1:$port/model/baseline.json" -UseBasicParsing -TimeoutSec 2
+      if ($response.StatusCode -eq 200) { $ready = $true; break }
+    } catch { Start-Sleep -Milliseconds 500 }
+  }
+  if (-not $ready) { throw "Local server not ready on port $port." }
 
-  Say "② 自动测试：tests/tests.html（使用 ① 刚生成的 exports/sensitivity.json）"
-  Remove-Item "$root\exports\test_results.json" -ErrorAction SilentlyContinue
-  $s2 = Run-Page "tests/tests.html" "$root\exports\test_results.json" "test"
-  $tr = Get-Content "$root\exports\test_results.json" -Raw -Encoding UTF8 | ConvertFrom-Json
-  Say ("   完成，用时 $s2 s：通过 {0}/{1}" -f $tr.pass, $tr.total)
-  foreach ($r in $tr.results) { if (-not $r.ok) { Say ("   未通过：[{0}] {1} {2}" -f $r.group, $r.name, $r.detail) } }
+  function Invoke-CheckPage($path, $doneFile) {
+    $profile = Join-Path ([IO.Path]::GetTempPath()) ("rehab_edge_" + [guid]::NewGuid())
+    $url = "http://127.0.0.1:$port/$path"
+    $browser = Start-Process $edge -ArgumentList @("--headless=new", ('--user-data-dir="' + $profile + '"'),
+      "--window-size=1400,1000", "--no-first-run", "--disable-background-networking",
+      "--remote-debugging-port=0", $url) -PassThru -WindowStyle Hidden
+    try {
+      $deadline = (Get-Date).AddMinutes($timeoutMin)
+      while (-not (Test-Path -LiteralPath $doneFile)) {
+        if ($browser.HasExited) { throw "Edge exited before completing $path." }
+        if ((Get-Date) -ge $deadline) { throw "Timed out: $path" }
+        Start-Sleep -Milliseconds 250
+      }
+      # Save endpoints publish completed files atomically.
+      return Get-Content -LiteralPath $doneFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    } finally {
+      if (-not $browser.HasExited) { Stop-Process -Id $browser.Id -Force -ErrorAction SilentlyContinue }
+      $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
+      $resolved = Resolve-Path -LiteralPath $profile -ErrorAction SilentlyContinue
+      if ($resolved -and (Split-Path -Parent $resolved.Path) -eq $tempRoot -and (Split-Path -Leaf $resolved.Path) -like 'rehab_edge_*') {
+        Remove-Item -LiteralPath $resolved.Path -Recurse -Force -ErrorAction SilentlyContinue
+      }
+    }
+  }
+
+  $sim = Invoke-CheckPage "scenarios/run_all.html" $completionFile
+  if (-not $sim.ok) { throw $sim.error }
+  Write-RunLog "Scenario recalculation complete."
+  $files = @("scenarios.json","bedside_20.csv","bedside_W1_y460_off030_path.csv","bars_6.csv",
+    "sensitivity_rerun.json","morning_280.csv","night_events.csv","lighting_tradeoff.csv",
+    "gait_steps_11.csv","run_all.json","run_all_done.json")
+  foreach ($name in $files) { Copy-Item -LiteralPath (Join-Path $repro $name) -Destination $outDir }
+  $tr = Invoke-CheckPage "tests/tests.html?fresh=1" $testFile
+  Copy-Item -LiteralPath $testFile -Destination $outDir
+  Write-RunLog ("Automated checks: {0}/{1} passed." -f $tr.pass, $tr.total)
+  if ($tr.total -lt 60 -or $tr.pass -ne $tr.total) { throw "Automated checks failed. See test_results.json." }
+
+  & $python -X utf8 analysis\geometry_checks.py (Join-Path $outDir 'geometry_checks.md') | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "geometry_checks.py failed ($LASTEXITCODE)." }
+  Write-RunLog "Geometry checks complete."
+  if ($taskPdf) {
+    & $python -X utf8 analysis\consistency_check.py $taskPdf (Join-Path $outDir 'consistency_report.md') | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "consistency_check.py failed ($LASTEXITCODE)." }
+    Write-RunLog "PDF/JSON/DXF consistency checks passed."
+  } else {
+    Write-RunLog "PDF/JSON/DXF consistency check skipped: supply -taskPdf or source/task.pdf."
+  }
+  Write-Host "results/rerun_$stamp"
 } finally {
-  if ($srv -and -not $srv.HasExited) { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue }
-  Say "本地服务已关闭"
+  if ($server -and -not $server.HasExited) { Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue }
+  if ($lock) { $lock.Dispose() }
+  Pop-Location
 }
-
-$ErrorActionPreference = "Continue"
-Say "③ Python 核对脚本"
-$env:PYTHONIOENCODING = "utf-8"
-$g = & $python analysis\geometry_checks.py 2>&1; Say ("   geometry_checks.py 退出码 $LASTEXITCODE")
-Copy-Item "$root\analysis\geometry_checks.md" "$outDir\geometry_checks.md" -Force
-if (Test-Path "$root\source\task.pdf") {
-  $c = & $python analysis\consistency_check.py 2>&1; Say ("   consistency_check.py 退出码 $LASTEXITCODE")
-  Copy-Item "$root\analysis\consistency_report.md" "$outDir\consistency_report.md" -Force
-} else {
-  Say "   consistency_check.py 未运行：source/task.pdf 不在仓库中（任务书未经授权不公开）。放入后可重跑。"
-}
-
-Get-ChildItem $repro -File | Where-Object { $_.Name -ne "historical_sensitivity.json" } | Copy-Item -Destination $outDir -Force
-Copy-Item "$root\exports\test_results.json" "$outDir\test_results.json" -Force
-$log | Set-Content "$outDir\run_log.txt" -Encoding UTF8
-Say "结果已复制到 $outDir"

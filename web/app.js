@@ -2,7 +2,7 @@
 // 有 WebGL 时用 Three.js 交互三维；无 WebGL 时自动退回程序化 SVG 轴测（同一数据，仍可交互回放）。
 import { buildModel, A } from '../src/core/model.js';
 import { runNight, NIGHT_VARIANTS, nightMetrics, feetPoint } from '../src/core/night.js';
-import { barModel, barEndCheck, bedsideCheck } from '../src/core/space.js';
+import { barEndCheck, bedsideCheck } from '../src/core/space.js';
 import { trainingSession } from '../src/core/training.js';
 import { trainingSVG, stepChart, spaceSVG } from './train2d.js';
 import { runMorning, handoverTimeline, CASES, paths } from '../src/core/corridor.js';
@@ -11,6 +11,7 @@ import { obb } from '../src/core/geom.js';
 import { xtChart, nightStrip, svgToPngBlob } from './charts.js';
 import { planSVG } from './plan2d.js';
 import { axoSVG } from './axo2d.js';
+import { saveExport as save } from './export.js';
 
 const $ = (id) => document.getElementById(id);
 const baseline = await (await fetch('../model/baseline.json')).json();
@@ -42,6 +43,7 @@ function variantOptions() {
 }
 
 function rebuild() {
+  stopPlayback();
   const m = models[st.policy];
   const opts = variantOptions();
   if (!opts.some(([k]) => k === st.variant)) st.variant = st.scene === 'night' || st.scene === 'training' ? 'main' : st.scene === 'space' ? 'head-45' : 'C';
@@ -85,13 +87,18 @@ function rebuild() {
   const pov = $('camSeg').querySelector('[data-cam="pov"]');
   pov.disabled = st.scene !== 'night' || !view;
   if (pov.disabled && st.cam === 'pov') st.cam = 'axo';
+  for (const b of $('camSeg').children) b.disabled = svgScene || (b === pov && (st.scene !== 'night' || !view));
+  $('play').disabled = st.scene === 'space';
+  $('time').disabled = st.scene === 'space';
+  $('expPlan').disabled = st.scene === 'training' || st.scene === 'space';
+  $('expChart').disabled = st.scene === 'space' || (st.scene === 'training' && st.policy === 'baseline');
   setCam(st.cam);
 }
 
 function setCam(c) {
   st.cam = c;
   for (const b of $('camSeg').children) b.classList.toggle('on', b.dataset.cam === c);
-  if (view) {
+  if (view && st.scene !== 'training' && st.scene !== 'space') {
     if (c === 'axo') {
       const [fx, fy, d] = st.focus;
       view.camKind = 'axo'; view.camera = view.persp; view.controls.enabled = true; view.groups.labels.visible = true;
@@ -191,28 +198,27 @@ function update() {
     const ev = [];
     if (st.policy === 'proposed') ev.push(['C', '转运事件', '陪护按"出发训练"（t=−3 s）']);
     if (t >= run.tCall) ev.push(['C', '2床呼叫', '患者按铃（高优先级）']);
-    const H = handoverTimeline(run, { confirmed: st.confirmAt !== null, confirmAt: st.confirmAt });
-    run.handover = H.events;
-    const nurseFree = run.handover.find((e) => e.who === '护士' && e.t !== null)?.t ?? Infinity;
+    const H = handoverTimeline(run, { confirmed: st.confirmAt !== null, confirmAt: st.confirmAt, horizon: t });
+    const nurseFree = H.nurseFree ?? Infinity;
     if (t >= run.tCall) ev.push(['I', '护士状态', t < nurseFree ? '响应呼叫中（呼叫系统 + 位置）' : '待命']);
     ev.push(['M', '机器人', `x=${r.x.toFixed(2)} y=${r.y.toFixed(2)} ${r.moving ? '行驶' : '停'}`]);
     for (const c of (st.policy === 'proposed' ? f.claims : [])) ev.push(['I', '门前预约', `${{ wardDoor: '病房门前', nurseDoor: '护士站门前', trainDoor: '训练区门前', nurseThroat: '护士站门洞' }[c.zid]} → ${c.by === 'wc' ? '转运' : '护士'} ${Math.max(0, c.w[0]).toFixed(0)}–${c.w[1].toFixed(0)} s`]);
     $('evidence').innerHTML = ev.map(([l, k, v]) => `<div class="ev">${lvl(l)}<span class="k">${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
     $('actTitle').textContent = '药品交接闭环（药房看板）';
-    const ho = run.handover.filter((e) => e.t === null || e.t <= t);
+    const ho = H.events;
     const robotArr = run.metrics.agents.robot.arrive;
     const pharm = st.policy === 'baseline'
       ? (robotArr !== null && t >= robotArr ? '已送达（是否签收：未知）' : '运送中')
       : ho.some((e) => e.who === '药房') ? '已签收（签收人/时间/条码已回传）' : ho.some((e) => e.who === '机器人') ? `到达未签收 ${Math.max(0, t - robotArr).toFixed(0)} s` : '运送中';
     const preOk = H.pre.filter((p) => !p.manual).every((p) => p.ok) && H.nurseAtRobot !== null && t >= H.nurseAtRobot;
     const preHtml = H.pre.map((p) => `<div class="pre"><span class="${p.ok && (!p.manual || st.confirmAt !== null) ? 'ok' : 'no'}">${p.ok && (!p.manual || st.confirmAt !== null) ? '✔' : '○'}</span> ${esc(p.text)}</div>`).join('');
-    const btn = st.policy === 'proposed' ? `<button class="signbtn" id="signBtn" ${preOk && st.confirmAt === null ? '' : 'disabled'}>${st.confirmAt !== null ? '已签收（人工确认）' : '护士刷工牌签收'}</button>` : '';
+    const btn = st.policy === 'proposed' ? `<button class="signbtn" id="signBtn" ${preOk && st.confirmAt === null ? '' : 'disabled'}>${H.signed !== null ? '已签收（人工确认）' : '护士刷工牌签收'}</button>` : '';
     $('actions').innerHTML = `<div class="row"><span>订单状态</span><b>${pharm}</b></div><div class="muted" style="margin:4px 0 2px">签收前置条件</div>${preHtml}${btn}` + ho.map((e) => `<div class="alert ${e.level}"><b>${e.t === null ? '—' : e.t.toFixed(0) + ' s'} · ${esc(e.who)}</b> ${esc(e.msg)}</div>`).join('');
     const sb = $('signBtn'); if (sb) sb.onclick = () => { st.confirmAt = st.t; update(); };
     $('boardTitle').textContent = '护士站看板（分级）';
     const board = [];
     if (t >= run.tCall && t < nurseFree) board.push(['高', '2床呼叫 · 声音 + 门灯 + 手环']);
-    if (robotArr !== null && t >= robotArr) board.push(st.policy === 'baseline' ? ['mixed', '机器人蜂鸣"请取药"（与呼叫同级、同通道）'] : [t < nurseFree ? 'info' : '中', t < nurseFree ? '送药待签收（信息级，延后推送）' : '药品待签收（已推送）']);
+    if (robotArr !== null && t >= robotArr && H.signed === null) board.push(st.policy === 'baseline' ? ['mixed', '机器人蜂鸣"请取药"（与呼叫同级、同通道）'] : [t < nurseFree ? 'info' : '中', t < nurseFree ? '送药待签收（信息级，延后推送）' : '药品待签收（已推送）']);
     $('board').innerHTML = board.length ? board.map(([l, x]) => `<div class="alert ${l}">${esc(x)}</div>`).join('') : '<span class="muted">无</span>';
     $('log').innerHTML = run.events.filter((e) => e.t <= t).slice(-14).map((e) => `<div><span class="t">${e.t.toFixed(1)}</span><b>${esc(e.who)}</b> ${esc(e.msg)}</div>`).join('');
     $('chart').innerHTML = xtChart(run, { t, width: Math.max(760, $('chart').clientWidth - 4) });
@@ -232,17 +238,28 @@ $('variantSel').onchange = (e) => { st.variant = e.target.value; rebuild(); };
 $('callSel').onchange = (e) => { st.tCall = +e.target.value; rebuild(); };
 $('time').oninput = (e) => { st.t = +e.target.value; update(); };
 $('speed').onchange = (e) => { st.speed = +e.target.value; };
-$('play').onclick = () => { st.playing = !st.playing; $('play').textContent = st.playing ? '❚❚' : '▶'; if (st.playing) loop(performance.now()); };
+let animationId;
+function stopPlayback() {
+  cancelAnimationFrame(animationId);
+  st.playing = false;
+  $('play').textContent = '▶';
+}
+$('play').onclick = () => {
+  if (st.playing) return stopPlayback();
+  if (st.t >= st.T) st.t = 0;
+  st.playing = true;
+  $('play').textContent = '❚❚';
+  loop(performance.now());
+};
 function loop(prev) {
-  if (!st.playing) return;
-  requestAnimationFrame((now) => {
+  animationId = requestAnimationFrame((now) => {
     st.t = Math.min(st.T, st.t + ((now - prev) / 1000) * st.speed);
-    if (st.t >= st.T) { st.playing = false; $('play').textContent = '▶'; }
-    update(); loop(now);
+    update();
+    if (st.t >= st.T) stopPlayback();
+    else loop(now);
   });
 }
 
-async function save(name, blob) { const r = await fetch(`/api/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }); if (!r.ok) throw new Error(`保存失败 ${name}`); return name; }
 const stamp = () => `${st.scene}_${st.policy}_${st.variant}_t${Math.round(st.t)}`;
 function planOf() { return planSVG(models[st.policy], { scene: st.scene, run: st.scene === 'morning' ? st.run : null, t: st.t, policy: st.policy, title: st.scene === 'night' ? `病房夜间：设备布置与如厕路径（${st.policy === 'proposed' ? '本方案' : '原状'}）` : `早 8 点：运动轨迹、组合单元扫掠包络与门前区段（${st.policy === 'proposed' ? '本方案' : '原状'}，t=${st.t.toFixed(0)} s）` }); }
 async function exportSet(prefix) {
@@ -256,9 +273,24 @@ async function exportSet(prefix) {
   out.push(await save(`${prefix}_chart.svg`, new Blob([ch], { type: 'image/svg+xml' }))); out.push(await save(`${prefix}_chart.png`, await svgToPngBlob(ch, 2)));
   return out;
 }
-$('exp3d').onclick = async () => { if (view) await save(`view_${stamp()}_${st.cam}.png`, await view.exportPNG('', 2)); const a = stageSVG(1600); await save(`axo_${stamp()}.svg`, new Blob([a])); await save(`axo_${stamp()}.png`, await svgToPngBlob(a, 1.5)); };
-$('expPlan').onclick = async () => { const s = planOf(); await save(`plan_${stamp()}.svg`, new Blob([s])); await save(`plan_${stamp()}.png`, await svgToPngBlob(s, 2)); };
-$('expChart').onclick = async () => { const s = $('chart').innerHTML; await save(`chart_${stamp()}.svg`, new Blob([s])); await save(`chart_${stamp()}.png`, await svgToPngBlob(s, 2)); };
+async function exportSvg(name, svg, scale) {
+  await save(name + '.svg', new Blob([svg], { type: 'image/svg+xml' }));
+  await save(name + '.png', await svgToPngBlob(svg, scale));
+}
+function bindExport(id, fn) {
+  $(id).onclick = () => fn().then(() => { $('exportStatus').textContent = '已导出'; })
+    .catch((error) => { $('exportStatus').textContent = '导出未全部完成：' + error.message; });
+}
+bindExport('exp3d', async () => {
+  if (st.scene === 'space' || st.scene === 'training') {
+    await exportSvg('view_' + stamp(), $('svgStage').querySelector('svg').outerHTML, 1.5);
+    return;
+  }
+  if (view) await save('view_' + stamp() + '_' + st.cam + '.png', await view.exportPNG('', 2));
+  await exportSvg('axo_' + stamp(), stageSVG(1600), 1.5);
+});
+bindExport('expPlan', () => exportSvg('plan_' + stamp(), planOf(), 2));
+bindExport('expChart', () => exportSvg('chart_' + stamp(), $('chart').querySelector('svg').outerHTML, 2));
 
 // 供自动化导出与复核
 window.__app = {

@@ -117,7 +117,9 @@ const hEarly = handoverTimeline(rP, { confirmed: true, confirmAt: 0 });
 check('签收', '人工确认早于护士到达机器人旁时，签收时刻不早于护士到达', hEarly.signed !== null && hEarly.signed >= hEarly.nurseAtRobot, `签收 ${hEarly.signed} s，护士到达 ${hEarly.nurseAtRobot} s`);
 // 敏感性（预计算结果）
 let sens = null;
-try { const r = await fetch('../exports/sensitivity.json'); if (r.ok) sens = await r.json(); } catch { /* */ }
+const freshSweep = new URLSearchParams(location.search).has('fresh');
+const sweepFile = freshSweep ? '../exports/repro/sensitivity_rerun.json' : '../exports/sensitivity.json';
+try { const r = await fetch(sweepFile); if (r.ok) sens = await r.json(); } catch { /* */ }
 check('敏感性', '已完成 x0 × 呼叫时刻 全组合计算', !!sens && sens.rows.length === 280, sens ? `${sens.rows.length} 行，${sens.when}` : '缺少 exports/sensitivity.json');
 if (sens) {
   check('敏感性', '本方案：140 种初始条件下无僵持', sens.summary.proposed.deadlock === 0, `改造前僵持 ${sens.summary.none.deadlock}/140`);

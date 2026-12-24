@@ -7,7 +7,7 @@
 POST /api/save?name=xxx.png  (body = 文件字节) → 保存到 exports/xxx.png（仅允许 png/svg/json/csv/jpg；
 子目录只允许 anim/、repro/、charts/）。
 """
-import http.server, os, re, sys, urllib.parse
+import http.server, os, re, sys, tempfile, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,13 +33,27 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if u.path != "/api/save":
             self.send_error(404); return
         name = urllib.parse.parse_qs(u.query).get("name", [""])[0]
-        if not ALLOWED.match(name):
+        if not ALLOWED.fullmatch(name):
             self.send_error(400, "bad name"); return
-        n = int(self.headers.get("Content-Length", 0))
+        try:
+            n = int(self.headers["Content-Length"])
+        except (TypeError, ValueError):
+            self.send_error(400, "invalid content length"); return
+        if n < 0:
+            self.send_error(400, "invalid content length"); return
         if n > 30_000_000:
             self.send_error(413); return
-        (EXPORTS / name).parent.mkdir(parents=True, exist_ok=True)
-        (EXPORTS / name).write_bytes(self.rfile.read(n))
+        target = EXPORTS / name
+        body = self.rfile.read(n)
+        if len(body) != n:
+            self.send_error(400, "incomplete body"); return
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
+            tmp.write(body)
+        try:
+            os.replace(tmp.name, target)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
         self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
 
 

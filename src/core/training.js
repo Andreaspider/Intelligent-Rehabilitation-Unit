@@ -1,7 +1,6 @@
 // 康复训练区（第四轮新增）：平行杠内压力步道 → 足印与步长计算 → 双手扶杠时的暂停 → 治疗师确认 → 训练记录与反馈。
 // 重要：步态数据全部为脚本生成的演示数据，只用于检验"测量—计算—交互"链条；
 //       不推断老周的真实步态，也不能据此评价康复效果。目标值由治疗师设定，系统不自动设定。
-import { A } from './model.js';
 
 /** 演示参数（全部为假设，可调） */
 export const GAIT_DEMO = {
@@ -93,17 +92,18 @@ export function gaitSummary(steps, pause, tEnd) {
   const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / Math.max(1, a.length - 1)); };
   const L = side('L'), Rr = side('R');
   const mL = mean(L), mR = mean(Rr);
+  const comparable = L.length > 0 && Rr.length > 0 && mL + mR > 0;
   const pauseDur = pause ? pause.tResume - pause.tStart : 0;
   const walkTime = (steps.at(-1)?.t ?? 0) - (steps[0]?.t ?? 0) - pauseDur;
   const dist = steps.length ? steps.at(-1).heelMeas - (steps[0].heelMeas - steps[0].lenMeas) : 0;
   return {
     nSteps: steps.length, nL: L.length, nR: Rr.length,
-    meanL: +mL.toFixed(3), meanR: +mR.toFixed(3), sdL: +sd(L).toFixed(3), sdR: +sd(Rr).toFixed(3),
-    diffLR: +(mL - mR).toFixed(3),
-    SI: +((Math.abs(mL - mR) / ((mL + mR) / 2)) * 100).toFixed(1),          // 对称指数 %
+    meanL: L.length ? +mL.toFixed(3) : null, meanR: Rr.length ? +mR.toFixed(3) : null, sdL: L.length > 1 ? +sd(L).toFixed(3) : null, sdR: Rr.length > 1 ? +sd(Rr).toFixed(3) : null,
+    diffLR: comparable ? +(mL - mR).toFixed(3) : null,
+    SI: comparable ? +((Math.abs(mL - mR) / ((mL + mR) / 2)) * 100).toFixed(1) : null,          // 对称指数 %
     cadence: walkTime > 0 ? +(((steps.length - 1) / walkTime) * 60).toFixed(1) : null,
     speed: walkTime > 0 ? +(dist / walkTime).toFixed(2) : null,
-    maxAbsErr: +Math.max(...steps.map((s) => Math.abs(s.err))).toFixed(4),
+    maxAbsErr: steps.length ? +Math.max(...steps.map((s) => Math.abs(s.err))).toFixed(4) : null,
     pauseDur: +pauseDur.toFixed(1), tEnd,
   };
 }

@@ -253,11 +253,11 @@ export function handoverTimeline(run, { careDuration = 90, confirmed = true, con
   const ev = [], pre = [];
   const robotAt = r.done ? r.arrive : null;
   const nurseAtBed = n.done ? n.arrive : null;
-  pre.push({ key: 'robot', ok: robotAt !== null, text: robotAt !== null ? `机器人已到达${run.policy === 'none' ? '病房门口' : ' D1'}（t=${robotAt} s）` : '机器人未到达交接位' });
+  pre.push({ key: 'robot', ok: robotAt !== null, text: robotAt !== null ? `机器人已到达${run.dest === 'ward' ? '病房门口' : 'D1'}（t=${robotAt} s）` : '机器人未到达交接位' });
   pre.push({ key: 'nurseCare', ok: nurseAtBed !== null, text: nurseAtBed !== null ? `护士 t=${nurseAtBed} s 到达 2 床，处置 ${careDuration} s` : '护士未能到达 2 床（受阻）' });
   const nurseFree = nurseAtBed !== null ? +(nurseAtBed + careDuration).toFixed(1) : null;
   // 护士从 2 床走到交接位：本方案 D1 约为来时路径长度；原状病房门口约 3 m
-  const walk = run.policy === 'none' ? 3.0 / A('v_nurse') : (run.nursePathLen ?? 12) / A('v_nurse');
+  const walk = run.dest === 'ward' ? 3.0 / A('v_nurse') : (run.nursePathLen ?? 12) / A('v_nurse');
   const nurseAtRobot = nurseFree !== null && robotAt !== null ? +(Math.max(nurseFree + walk, robotAt)).toFixed(1) : null;
   pre.push({ key: 'nurseAtRobot', ok: nurseAtRobot !== null, text: nurseAtRobot !== null ? `护士 t≈${nurseAtRobot} s 到达机器人旁` : '护士尚未到达机器人旁' });
   const allPre = pre.every((p) => p.ok);
@@ -270,11 +270,15 @@ export function handoverTimeline(run, { careDuration = 90, confirmed = true, con
     if (allPre && confirmed) ev.push({ t: +(nurseAtRobot + confirmDuration).toFixed(1), who: '护士', msg: '在门口取药（原状无身份认证，记录缺失）', level: 'gap' });
   } else {
     if (robotAt !== null) {
-      ev.push({ t: robotAt, who: '机器人', msg: '停入护士站内 D1，状态"到达待签收"（信息级：仅图标，无声）', level: 'info' });
-      ev.push({ t: robotAt, who: '系统', msg: '若护士正在响应呼叫 → 送药提醒延后推送；药房看板"已到达·未签收"', level: 'info' });
-    } else ev.push({ t: null, who: '系统', msg: '机器人未到达 D1：药房看板显示"配送中"，不允许签收', level: 'gap' });
+      ev.push({ t: robotAt, who: '机器人', msg: (run.dest === 'ward' ? '停在病房门口' : '停入护士站内 D1') + '，状态“到达待签收”（信息级）', level: 'info' });
+      if (robotAt >= run.tCall && (nurseFree === null || robotAt < nurseFree)) ev.push({ t: robotAt, who: '系统', msg: '呼叫处理中，送药提醒延后推送', level: 'info' });
+    } else ev.push({ t: null, who: '系统', msg: '机器人未到达交接位，药房看板显示"配送中"，不允许签收', level: 'gap' });
     if (nurseAtBed === null) ev.push({ t: null, who: '系统', msg: '护士未到达 2 床：呼叫保持高优先级，送药提醒挂起', level: 'gap' });
-    if (nurseFree !== null) ev.push({ t: nurseFree, who: '护士', msg: '在 2 床按"复位" → 状态 = 待命 → 推送"药品待签收"', level: 'info' });
+    if (nurseFree !== null) ev.push({ t: nurseFree, who: '护士', msg: '完成 2 床处置并复位', level: 'info' });
+    if (robotAt !== null && (robotAt < run.tCall || nurseFree !== null)) {
+      const notifyAt = robotAt < run.tCall ? robotAt : Math.max(robotAt, nurseFree);
+      ev.push({ t: notifyAt, who: '系统', msg: '推送药品待签收提醒', level: 'info' });
+    }
     if (allPre && confirmed) {
       const tc = +(confirmAt !== null ? Math.max(nurseAtRobot, confirmAt) : nurseAtRobot + confirmDuration).toFixed(1);
       ev.push({ t: tc, who: '护士', msg: '刷工牌 → 药柜开锁 → 逐件扫码（人工确认 C）', level: 'C' });
@@ -282,14 +286,22 @@ export function handoverTimeline(run, { careDuration = 90, confirmed = true, con
     } else if (allPre) ev.push({ t: nurseAtRobot, who: '系统', msg: '签收前置条件已满足，等待护士人工确认', level: 'info' });
   }
   const signed = ev.find((e) => e.level === 'C' && e.who === '护士') ?? (run.policy === 'none' && allPre && confirmed ? ev.at(-1) : null);
-  return { events: ev.filter((e) => e.t === null || e.t <= H), pre, signed: signed ? signed.t : null, nurseAtRobot };
+  const readyAt = [robotAt, nurseFree, nurseAtRobot, signed?.t ?? null];
+  const status = pre.map((p, i) => ({ ...p, ok: p.ok && readyAt[i] !== null && readyAt[i] <= H }));
+  return {
+    events: ev.filter((e) => e.t === null || e.t <= H).sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity)),
+    pre: status, signed: signed && signed.t <= H ? signed.t : null, nurseAtRobot, nurseFree,
+  };
 }
+
+export const MORNING_X0S = Object.freeze([9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15, 16, 17, 18]);
+export const MORNING_TCALLS = Object.freeze([0, 1, 2, 3, 4, 5, 6, 8, 10, 15]);
 
 /**
  * 参数敏感性：机器人 t=0 初始位置 x0 × 2床呼叫时刻 tCall，改造前后使用完全相同的初始条件。
  * 每个工况输出：是否僵持、人员受阻（不含门灯引导的有界稍候）、门灯稍候、机器人行驶中与人员最近距离。
  */
-export function sweepMorning(mBase, mProp, { x0s = [9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15, 16, 17, 18], tCalls = [0, 1, 2, 3, 4, 5, 6, 8, 10, 15] } = {}) {
+export function sweepMorning(mBase, mProp, { x0s = MORNING_X0S, tCalls = MORNING_TCALLS } = {}) {
   const rows = [];
   for (const x0 of x0s) for (const tCall of tCalls) {
     for (const [policy, dest, m] of [['none', 'ward', mBase], ['proposed', 'dock', mProp]]) {
@@ -301,4 +313,14 @@ export function sweepMorning(mBase, mProp, { x0s = [9.5, 10, 10.5, 11, 11.5, 12,
     }
   }
   return rows;
+}
+
+export function summarizeMorning(rows) {
+  const S = (pol) => {
+    const R = rows.filter((r) => r.policy === pol);
+    return { n: R.length, deadlock: R.filter((r) => r.deadlock).length, blocked: R.filter((r) => r.blocked > 0.5).length, maxBlocked: Math.max(...R.map((r) => r.blocked)),
+      gateAny: R.filter((r) => r.gate > 0).length, maxGate: Math.max(...R.map((r) => r.gate)), minMoving: Math.min(...R.map((r) => r.minMoving)), minWcRobot: Math.min(...R.map((r) => r.minWcRobot)),
+      holdAny: R.filter((r) => r.robotHold > 0).length, maxHold: Math.max(...R.map((r) => r.robotHold)), reverseAny: R.filter((r) => r.reverse > 0).length, maxReverse: Math.max(...R.map((r) => r.reverse)), noArrive: R.filter((r) => r.robotArrive === null).length };
+  };
+  return { none: S('none'), proposed: S('proposed') };
 }

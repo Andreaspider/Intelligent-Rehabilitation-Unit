@@ -722,7 +722,7 @@ function ov5(g, t) {
   callout(g, [F.bed1.x1 + 0.02, 4.25, 0.12], `床下地脚灯 ${pct('L_underbed1')}`, 60, -150, fade(t, 0.7, 1.0, 3.9, 4.2) * (lv.L_underbed1 > 0.05 ? 1 : 0.0), { size: 24, line: '#b9741c', color: '#8a5410' });
   callout(g, [2.47, 2.05, 0.3], `路径灯 ${pct('L_path2')}`, 70, 40, fade(t, 2.0, 2.3, 3.9, 4.2) * (lv.L_path2 > 0.05 ? 1 : 0), { size: 24, line: '#b9741c', color: '#8a5410' });
   callout(g, [1.4, 1.6, 1.0], N.lights.L_bath > 0 ? `卫生间灯预亮 ${pct('L_bath')}` : '卫生间灯：接近门口 1 m 内预亮', -40, -110, fade(t, 2.2, 2.5, 3.9, 4.2), { size: 24, line: '#b9741c', color: '#8a5410' });
-  callout(g, [(F.bed2.x0 + F.bed2.x1) / 2, 5.2, 0.9], `2床：隔帘遮挡，床头间接光估算 ${DATA.night.indirect75} lx（< 0.1 lx）`, -10, -170, fade(t, 1.0, 1.4, 3.9, 4.2), { size: 24 });
+  callout(g, [(F.bed2.x0 + F.bed2.x1) / 2, 5.2, 0.9], `2床：隔帘遮挡，床头间接光估算 ${DATA.night.indirect75} lx`, -10, -170, fade(t, 1.0, 1.4, 3.9, 4.2), { size: 24 });
   footnote(g, `可视化亮度经过调整，不等同于真实照度；照度为模型估算（75% 档路径最低 ${DATA.night.pathMin75} lx），非现场实测`, fade(t, 0.5, 0.9, 3.9, 4.2));
 }
 const NIGHT_FRAME_LEVEL = (N, k) => N.lights[k] ?? 0;

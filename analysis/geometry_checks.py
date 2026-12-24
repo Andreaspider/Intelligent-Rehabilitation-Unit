@@ -2,10 +2,11 @@
 """第二轮初步几何核算（静态位姿检查，不是运动包络仿真）。
 
 全部读取 model/baseline.json；所有"假设"在 ASSUME 中集中列出，便于审查与改参。
-输出：analysis/geometry_checks.md
+输出：exports/geometry_checks.md
 """
 import json, math
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 B = json.loads((ROOT / "model/baseline.json").read_text(encoding="utf-8"))
@@ -228,7 +229,7 @@ def main():
     md += ["", "## D. 训练区平行杠两端空间", "", "| 方案 | 杠长 | 西端 | 东端 | 西端≥轮椅长+0.3 | 西端≥1.5 | 东端≥1.5 |", "|---|---|---|---|---|---|---|"]
     for r in training_checks():
         md.append(f"| {r['name']} | {r['length']} | {r['west']} | {r['east']} | {'是' if r['west_ge_wc'] else '否'} | {'是' if r['west_ge_1p5'] else '否'} | {'是' if r['east_ge_1p5'] else '否'} |")
-    (ROOT / "analysis/geometry_checks.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "exports/geometry_checks.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 if __name__ == "__main__":

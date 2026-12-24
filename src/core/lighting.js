@@ -44,8 +44,8 @@ function segHitsBox(p, q, b) {
   return true;
 }
 
-function visible(p, q, occ, skip) {
-  for (const b of occ) { if (b.id === skip) continue; if (segHitsBox(p, q, b)) return false; }
+function visible(p, q, occ) {
+  for (const b of occ) { if (segHitsBox(p, q, b)) return false; }
   return true;
 }
 

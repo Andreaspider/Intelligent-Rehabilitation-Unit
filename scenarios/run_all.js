@@ -3,7 +3,7 @@
 // 打开方式：python tools/serve.py 后访问 http://127.0.0.1:8765/scenarios/run_all.html
 // 或运行 tools/run_all.ps1（Windows，无头 Edge 自动执行，结束后再运行 tests/tests.html）。
 import { buildModel, ASSUMPTIONS, VARIANTS, ZONES } from '../src/core/model.js';
-import { runMorning, sweepMorning, handoverTimeline, CASES, ROBOT_ENTRY, DT as DT_MORNING } from '../src/core/corridor.js';
+import { runMorning, sweepMorning, summarizeMorning, MORNING_X0S as X0S, MORNING_TCALLS as TCALLS, handoverTimeline, CASES, ROBOT_ENTRY, DT as DT_MORNING } from '../src/core/corridor.js';
 import { bedsideCheck, barEndCheck, barModel, dockReview, BAR_OPTIONS, DOCK_OPTIONS, WC } from '../src/core/space.js';
 import { trainingSession, GAIT_DEMO } from '../src/core/training.js';
 import { runNight, nightMetrics, NIGHT_VARIANTS, DT as DT_NIGHT } from '../src/core/night.js';
@@ -33,8 +33,6 @@ try {
   const m1 = buildModel(baseline, ['W1', 'T1']);
 
   // ---- 0. 工况定义（从模块常量导出，供 scenarios/ 与参数表追溯）----
-  const X0S = [9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 15, 16, 17, 18];
-  const TCALLS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 15];   // 与 corridor.js sweepMorning 默认值、web/sensitivity.js 一致
   const scenarios = {
     assumptions: ASSUMPTIONS,
     variants: Object.fromEntries(Object.entries(VARIANTS).map(([k, v]) => [k, { group: v.group, name: v.name }])),
@@ -81,9 +79,9 @@ try {
     footSideW0: { found: footR.found, expanded: footR.expanded, poses: footR.path?.length ?? null },
     showcase: bedRows.find((r) => r.layout === 'W1' && r.seatY === 4.6 && r.carerOffset_m === 0.3),
   };
-  const showPath = bedsideCheck(m1, { side: 'head', phi: 45, seatY: 4.6, carerOffset: 0.3 }).path.map((p) => ({ x: +p.x.toFixed(3), y: +p.y.toFixed(3), th_deg: +((p.th * 180) / Math.PI).toFixed(1) }));
+  const showPath = bedsideCheck(m1, { side: 'head', phi: 45, seatY: 4.6, carerOffset: 0.3 }).path?.map((p) => ({ x: +p.x.toFixed(3), y: +p.y.toFixed(3), th_deg: +((p.th * 180) / Math.PI).toFixed(1) }));
   await save('bedside_20.csv', csv(bedRows));
-  await save('bedside_W1_y460_off030_path.csv', csv(showPath));
+  await save('bedside_W1_y460_off030_path.csv', csv(showPath ?? []));
   say(`床旁：W0 ${out.bedside.count.W0}/10，W1 ${out.bedside.count.W1}/10；展示工况位姿 ${out.bedside.showcase.poses_in_path}，展开 ${out.bedside.showcase.expanded}`);
 
   // ---- 3. 平行杠杠端停靠 ----
@@ -103,13 +101,7 @@ try {
   // ---- 4. 早 8 点：140 组初始条件 × 改造前后 = 280 次 ----
   let sweep;
   await timed('早8点 280 次仿真', async () => { sweep = sweepMorning(mB, m1, { x0s: X0S, tCalls: TCALLS }); });
-  const S = (pol) => {
-    const R = sweep.filter((r) => r.policy === pol);
-    return { n: R.length, deadlock: R.filter((r) => r.deadlock).length, blocked: R.filter((r) => r.blocked > 0.5).length, maxBlocked: Math.max(...R.map((r) => r.blocked)),
-      gateAny: R.filter((r) => r.gate > 0).length, maxGate: Math.max(...R.map((r) => r.gate)), minMoving: Math.min(...R.map((r) => r.minMoving)), minWcRobot: Math.min(...R.map((r) => r.minWcRobot)),
-      holdAny: R.filter((r) => r.robotHold > 0).length, maxHold: Math.max(...R.map((r) => r.robotHold)), reverseAny: R.filter((r) => r.reverse > 0).length, maxReverse: Math.max(...R.map((r) => r.reverse)), noArrive: R.filter((r) => r.robotArrive === null).length };
-  };
-  const sens = { when: out.when, x0s: X0S, tCalls: TCALLS, rows: sweep, summary: { none: S('none'), proposed: S('proposed') }, source: 'scenarios/run_all.js（本次重新计算）' };
+  const sens = { when: out.when, x0s: X0S, tCalls: TCALLS, rows: sweep, summary: summarizeMorning(sweep), source: "scenarios/run_all.js（本次重新计算）" };
   // 与历史结果逐行比对（历史文件由 tools/run_all.ps1 在运行前复制到 exports/repro/historical_sensitivity.json）
   let diff = null;
   try {
@@ -124,8 +116,6 @@ try {
   sens.compareWithHistorical = diff;
   out.morningSweep = { summary: sens.summary, compareWithHistorical: diff };
   await save('sensitivity_rerun.json', JSON.stringify(sens, null, 1));
-  // 同时覆盖 exports/sensitivity.json，使 tests/tests.html 使用本次结果
-  await fetch('/api/save?name=sensitivity.json', { method: 'POST', body: JSON.stringify(sens) });
   await save('morning_280.csv', csv(sweep.map((r) => ({ ...r, layout: r.policy === 'none' ? 'W0+T0 原状（机器人到病房门口）' : 'W1+T1 本方案（区段预约 + D1）' }))));
   say(`早8点：改造前僵持 ${sens.summary.none.deadlock}/140、受阻 ${sens.summary.none.blocked}/140；改造后僵持 ${sens.summary.proposed.deadlock}/140、受阻 ${sens.summary.proposed.blocked}/140；与历史逐行不一致 ${diff.mismatches ?? '—'} 项`);
 

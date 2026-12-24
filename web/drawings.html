@@ -23,15 +23,22 @@ main { padding:16px 22px; display:flex; flex-direction:column; gap:16px; }
 import { buildModel } from '../src/core/model.js';
 import { wardSheet, corridorSheet, trainingSheet, infoFlowSVG } from './drawings.js';
 import { svgToPngBlob } from './charts.js';
+import { saveExport } from './export.js';
 const baseline = await (await fetch('../model/baseline.json')).json();
 const m = buildModel(baseline, ['W1', 'T1']);
 const sheets = [['s1', 'dwg1_ward', wardSheet(m)], ['s2', 'dwg2_corridor', corridorSheet(m)], ['s3', 'dwg3_training', trainingSheet(m)], ['s4', 'dwg4_infoflow', infoFlowSVG()]];
 for (const [id, , svg] of sheets) document.getElementById(id).innerHTML = svg;
-async function save(name, blob) {
-  try { const r = await fetch(`/api/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }); if (r.ok) return; } catch {}
-  const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); await new Promise((r) => setTimeout(r, 250));
+async function exportAll() {
+  const msg = document.getElementById('msg');
+  const failures = [];
+  for (const [, name, svg] of sheets) {
+    await saveExport(name + '.svg', new Blob([svg], { type: 'image/svg+xml' }));
+    try { await saveExport(name + '.png', await svgToPngBlob(svg, 1.6)); }
+    catch { failures.push(name); }
+  }
+  msg.textContent = failures.length ? 'SVG 已导出，PNG 失败：' + failures.join('、') : '已导出';
+  return sheets.map((sheet) => sheet[1]);
 }
-async function exportAll() { for (const [, name, svg] of sheets) { await save(`${name}.svg`, new Blob([svg], { type: 'image/svg+xml' })); try { await save(`${name}.png`, await svgToPngBlob(svg, 1.6)); } catch {} } document.getElementById('msg').textContent = '已导出'; return sheets.map((s) => s[1]); }
 document.getElementById('exp').onclick = exportAll;
 window.__dwg = { exportAll };
 </script>

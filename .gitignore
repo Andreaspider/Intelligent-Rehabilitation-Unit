@@ -14,3 +14,10 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# 新的复现输出；已提交的历史记录仍留在版本库。
+results/rerun_*/
+.env
+.env.*
+*.pem
+*.key

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """第五轮：汇报用数据图（300 dpi，白底，微软雅黑）。
-数据只来自 exports/chartdata.json（web/datadump.html 现场计算）与 exports/sensitivity.json，不手填。
+数据只来自 exports/chartdata.json（web/datadump.html 现场计算）与指定的敏感性结果（默认 exports/sensitivity.json）。
 python tools/make_charts.py → exports/charts/ch_*.png
 """
 import json
+import sys
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -14,7 +15,8 @@ from matplotlib.colors import LinearSegmentedColormap
 ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "exports"; OUT = EXP / "charts"; OUT.mkdir(exist_ok=True)
 D = json.loads((EXP / "chartdata.json").read_text(encoding="utf-8"))
-S = json.loads((EXP / "sensitivity.json").read_text(encoding="utf-8"))
+sensitivity = Path(sys.argv[1]) if len(sys.argv) > 1 else EXP / "sensitivity.json"
+S = json.loads(sensitivity.read_text(encoding="utf-8-sig"))
 
 plt.rcParams.update({"font.family": "Microsoft YaHei", "font.size": 11, "axes.unicode_minus": False,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#9aa1a9",

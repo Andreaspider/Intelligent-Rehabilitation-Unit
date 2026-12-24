@@ -22,7 +22,7 @@ B = json.loads((ROOT / "model/baseline.json").read_text(encoding="utf-8"))
 AS = SC["assumptions"]
 F = B["furniture"]
 RUNTAG = f"{RUN.name}（{R['when'][:19]}Z）"
-REP = f"本轮重算一致（{RUN.name}）"
+REP = f"计算输出（{RUN.name}）"
 
 nb = R["night"]["main"]
 gait = R["gait"]
@@ -48,7 +48,7 @@ add("2床床头柜西沿 x（原布局）", F["cabinet2"]["x0"], "m", "床旁转
 add("2床西沿 x", F["bed2"]["x0"], "m", "床旁转移", "GEOMETRY", "model/baseline.json furniture.bed2", "—", "PDF 矢量坐标", "consistency_check.py 通过")
 add("1床健侧（东侧）床头段净宽·原布局", R["model"]["bed1East_to_cabinet2_m"], "m", "床旁转移", "RESULT", "results/…/run_all.json model", "—", f"= 2床床头柜西沿 {F['cabinet2']['x0']} − 1床东沿 {F['bed1']['x1']}", REP + "；测试'底模'组通过")
 add("1床健侧床头段净宽·W1（2床床头柜移到2床东侧后）", R["model"]["W1_bed1East_to_bed2West_m"], "m", "床旁转移", "RESULT", "results/…/run_all.json model", "—", f"= 2床西沿 {F['bed2']['x0']} − 1床东沿 {F['bed1']['x1']}（床头柜不再位于两床之间）", REP)
-add("W1 代价：2床东侧床头段至墙净宽", 0.28, "m", "床旁转移", "RESULT", "analysis/geometry_checks.md 表 A", "S1 GB 51039 5.5.5（靠墙 ≥0.60 m，条文待核）", "2床东侧至墙 0.93 m 扣除移入的床头柜 0.55 m 宽（床头段局部）；床身段仍为 0.93 m", "geometry_checks.py 本轮重跑一致；需护士确认 2床东侧不作为通行侧")
+add("W1 代价：2床东侧床头段至墙净宽", round(B["rooms"]["ward"]["x"][1] - R["model"]["W1_cabinet2_after"]["x1"], 2), "m", "床旁转移", "RESULT", "geometry_checks.py 输出表 A", "S1 GB 51039 5.5.5（靠墙 ≥0.60 m，条文待核）", "2床东侧至墙 0.93 m 扣除移入的床头柜 0.55 m 宽（床头段局部）；床身段仍为 0.93 m", "geometry_checks.py 本轮重跑一致；需护士确认 2床东侧不作为通行侧")
 add("平行杠长度 / 中心距", f"{F['parallel_bars']['length']} / {F['parallel_bars']['rail_spacing_cc']}", "m", "康复训练", "GEOMETRY", "model/baseline.json furniture.parallel_bars", "—", "PDF 矢量坐标", "consistency_check.py 通过")
 add("平行杠两端净距（原位 T0）", "西 1.20 / 东 1.15", "m", "康复训练", "GEOMETRY", "model/baseline.json；space.js barEndCheck", "—", "杠端至训练区东、西墙线", "consistency_check.py 通过")
 add("层高", AS["ceilingH"]["v"], "m", "共用", "ASSUMPTION", "src/core/model.js ASSUMPTIONS.ceilingH", "—", AS["ceilingH"]["note"], "未验证（任务书未给出）")
@@ -132,7 +132,7 @@ add("夜间路径有效照度下限", AS["E_path_min"]["v"], "lx", "夜间照明
 for L in R["lighting"]["lights"]:
     if L["id"] in ("L_underbed1", "L_path1", "L_path2", "L_bath", "L_underbed2"):
         add(f"灯具 {L['id']}：{L['name']}", L["flux_lm"], "lm（满输出）", "夜间照明", "DESIGN", "src/core/model.js designDevices", "N1、N2（低位暖色夜灯）" if L["id"] != "L_bath" else "—", f"安装高度 {L['h']} m，截光角 {L['cutoff_deg']}°" + ("；第四轮按足前 ≥1 lx 重新整定" if L["id"] in ("L_underbed1", "L_path1", "L_path2") else ""), "待选型与实测")
-add("路径灯夜间档输出比例", AS["nightDim"]["v"], "—", "夜间照明", "DESIGN", "model.js ASSUMPTIONS.nightDim", "—", "比较 0.5 / 0.75 / 1.0 三档 × 地面反射比 0.30 / 0.15 共 6 种组合：同时满足'路径最低 ≥1 lx'与'间接光 <0.1 lx'的只有 0.75 + 0.15 和 1.0 + 0.15 两种；取 0.75，因为路径照度仍 ≥1 lx，而间接光 0.058 lx 比 1.0 档的 0.078 lx 离上限余量更大。地面反射比 0.30 时没有任何一档能同时满足", REP)
+add("路径灯夜间档输出比例", AS["nightDim"]["v"], "—", "夜间照明", "DESIGN", "model.js ASSUMPTIONS.nightDim", "—", "比较 0.5 / 0.75 / 1.0 三档 × 地面反射比 0.30 / 0.15 共 6 种组合：历史粗采样下选择 75% 档及反射比 0.15。独立加密采样见 docs/CODE_REVIEW.md，最低约 0.96 lx，75% 档需复核", REP)
 add("路径带地面反射比", AS["pathFloorRefl"]["v"], "—", "夜间照明", "DESIGN", "model.js ASSUMPTIONS.pathFloorRefl", "—", "1床—卫生间路径带采用深色哑光地面", "待选材与实测")
 add("一般地面 / 墙面 / 顶棚反射比", f"{AS['floorRefl']['v']} / {AS['wallRefl']['v']} / {AS['ceilRefl']['v']}", "—", "夜间照明", "ASSUMPTION", "model.js ASSUMPTIONS", "—", "常见装修材料量级", "未验证")
 r = tr[(0.75, 0.15)]

@@ -19,7 +19,7 @@ OUT_APP = "康复护理单元_交互原型.html"
 OUT_PRES = "康复护理单元_汇报演示.html"
 
 MODULES = {f"@core/{p.name}": p for p in sorted(CORE.glob("*.js"))}
-for n in ["charts.js", "plan2d.js", "axo2d.js", "scene3d.js", "train2d.js"]:
+for n in ["charts.js", "plan2d.js", "axo2d.js", "scene3d.js", "train2d.js", "export.js"]:
     MODULES[f"@web/{n}"] = WEB / n
 BY_PATH = {p.resolve(): name for name, p in MODULES.items()}
 IMPORT_RE = re.compile(r"""(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}/[^'"]+)\2""")
@@ -42,9 +42,6 @@ def must_replace(s: str, old: str, new: str, what: str) -> str:
     if old not in s:
         raise SystemExit(f"{what} 中找不到需要替换的片段：{old[:70]}")
     return s.replace(old, new)
-
-
-SAVE_DOWNLOAD = "async function save(name, blob) { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); await new Promise((r) => setTimeout(r, 250)); return name; }"
 
 
 def import_map(include_three: bool) -> str:
@@ -70,11 +67,6 @@ def build_app(sens):
     app = rewrite((WEB / "app.js").read_text(encoding="utf-8"), WEB / "app.js")
     app = must_replace(app, "const baseline = await (await fetch('../model/baseline.json')).json();",
                        "const baseline = JSON.parse(document.getElementById('baseline-data').textContent);", "app.js")
-    app = must_replace(app,
-        "async function save(name, blob) { const r = await fetch(`/api/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }); if (!r.ok) throw new Error(`保存失败 ${name}`); return name; }",
-        SAVE_DOWNLOAD, "app.js")
-    app = app.replace("await svgToPngBlob(", "await pngOrSkip(")
-    app = "const pngOrSkip = async (...a) => { try { return await svgToPngBlob(...a); } catch (e) { console.warn('PNG 转换失败，仅保留 SVG', e); return new Blob([a[0]], { type: 'image/svg+xml' }); } };\n" + app
     html = (WEB / "index.html").read_text(encoding="utf-8")
     css = (WEB / "style.css").read_text(encoding="utf-8")
     html = must_replace(html, '<link rel="stylesheet" href="style.css">', f"<style>\n{css}\n</style>", "index.html")
@@ -84,7 +76,8 @@ def build_app(sens):
     html = must_replace(html, '<script type="module" src="app.js"></script>',
         data_blocks(None) + '<script type="module">\n' + app.replace("</script", "<\\/script") + "\n</script>", "index.html")
     html = html.replace("<title>康复护理单元原型</title>", "<title>康复护理单元原型</title>\n<!-- 单文件版：由 tools/build_single.py 生成，内含 Three.js r160（MIT 许可，见 vendor/three@0.160.0/LICENSE） -->")
-    return html
+    license_text = (VENDOR / "LICENSE").read_text(encoding="utf-8").strip()
+    return html.replace("</head>", f"<!-- Three.js r160 license\n{license_text}\n-->\n</head>", 1)
 
 
 def build_present(sens):

@@ -5,7 +5,7 @@
 //       足迹外扩 0.05 m 作为最小间隙。可选"组合单元"模式：身后加 0.65 m 陪护站位。
 // 性质：几何可达性的必要条件，不代表真实转移安全；转移方式与角度需治疗师确认。
 import { A, obstacles, VARIANTS } from './model.js';
-import { obb, overlap, circlePoly, bounds } from './geom.js';
+import { obb, overlap, circlePoly, bounds, box as rectPoly } from './geom.js';
 
 export const WC = { L: 1.20, W: 0.70, axle: 0.35, unitExtra: 0.65, gap: 0.05, Ltransfer: 0.95 };   // Ltransfer：转移前移开脚踏后的长度（假设）
 
@@ -66,17 +66,16 @@ export function planWheelchair(obs, region, start, isGoal, { res = 0.05, nT = 48
       par[n] = id; q[qt++] = n;
     }
   }
-  return { found: false, reason: '搜索空间内无可达目标位姿', expanded: qh };
+  return { found: false, reason: qh < qt ? '已达搜索上限，结果未定' : '搜索空间内无可达目标位姿', expanded: qh };
 }
 
-const rectPoly = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 const angNear = (a, b, tol) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) <= tol;
 
 // ---------- 康复训练区：轮椅能否正对杠端停靠（坐—站转移进入平行杠） ----------
 export const BAR_OPTIONS = {
   T0: { name: 'T0 原位（4.85 m，两端净距 1.20 / 1.15 m）', apply: () => {} },
-  T1: { name: 'T1 整体东移 0.40 m（长度不变 4.85 m）', apply: (m) => { const pb = m.furniture.parallel_bars; pb.x = pb.x.map((v) => +(v + 0.4).toFixed(3)); pb.posts_x = pb.posts_x.map((v) => +(v + 0.4).toFixed(3)); } },
-  T2: { name: 'T2 缩短至 4.0 m 并居中（第三轮方案）', apply: (m) => VARIANTS.T2.apply(m) },
+  T1: { name: 'T1 整体东移 0.40 m（长度不变 4.85 m）', apply: VARIANTS.T1.apply },
+  T2: { name: 'T2 缩短至 4.0 m 并居中（第三轮方案）', apply: VARIANTS.T2.apply },
 };
 export function barModel(m, id) { const mm = JSON.parse(JSON.stringify(m)); BAR_OPTIONS[id].apply(mm); return mm; }
 

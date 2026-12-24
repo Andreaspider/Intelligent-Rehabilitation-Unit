@@ -16,12 +16,14 @@
 <header>
   <strong>原图叠合核对：教师任务书 PDF（灰）× 底模 baseline.json（彩色）</strong>
   <span class="legend"><span style="background:#d12f2f"></span>墙线<span style="background:#1f77d0"></span>门洞<span style="background:#139a5b"></span>家具<span style="background:#e08a00"></span>平行杠</span>
-  <button id="save">保存为 PNG</button>
+  <button id="save" disabled>保存为 PNG</button>
   <span id="status"></span>
 </header>
 <canvas id="c"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script type="module">
+try {
+if (!globalThis.pdfjsLib) throw new Error("PDF.js 未加载，叠合页需要访问 CDN");
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const S = 4;                                  // 渲染倍率（px / pt）
 const model = await (await fetch('../model/baseline.json')).json();
@@ -62,12 +64,21 @@ lab(`门 ${model.openings.training_door.width} m`, 11.75, -0.35);
 lab(`比例 ${k} pt/m · 原点 = 病房西南角`, -1.4, -3.1);
 document.getElementById('status').textContent = '叠合完成：彩色线条应与灰色原图完全重合';
 document.title = '原图叠合核对 ✓';
-document.getElementById('save').onclick = async () => {
+const saveButton = document.getElementById('save');
+saveButton.disabled = false;
+saveButton.onclick = async () => {
+  const status = document.getElementById('status');
+  try {
   const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
-  await fetch('/api/save?name=overlay_check.png', { method: 'POST', body: blob });
+  const response = await fetch('../api/save?name=overlay_check.png', { method: 'POST', body: blob });
+  if (!response.ok) throw new Error('请通过 tools/serve.py 保存叠合图');
   document.getElementById('status').textContent = '已保存到 exports/overlay_check.png';
+  } catch (error) { status.textContent = error.message; }
 };
-window.__saveOverlay = document.getElementById('save').onclick;
+window.__saveOverlay = saveButton.onclick;
+} catch (error) {
+  document.getElementById('status').textContent = '无法叠合。请提供本地 source/task.pdf，并确认网络可访问 PDF.js。' + error.message;
+}
 </script>
 </body>
 </html>

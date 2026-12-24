@@ -7,7 +7,7 @@ python tools/serve.py
 # 浏览器打开 http://127.0.0.1:8765/tests/tests.html
 ```
 
-结果显示在页面上，同时保存到 `exports/test_results.json`。敏感性组的 3 项读取 `exports/sensitivity.json`；仓库自带一份，运行 `scenarios/run_all.html` 后会被本次结果覆盖。
+结果显示在页面上，同时保存到 `exports/test_results.json`。敏感性组的 3 项读取 `exports/sensitivity.json`；仓库自带一份预计算结果。运行 `scenarios/run_all.html` 后可访问 `tests/tests.html?fresh=1` 验证本次结果。
 
 | 组 | 项数 | 检查内容 |
 |---|---|---|

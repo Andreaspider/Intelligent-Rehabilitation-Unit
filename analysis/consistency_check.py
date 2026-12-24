@@ -5,7 +5,7 @@
 
 1) 重新从 PDF 提取，与 baseline.json 逐项比较（确认 JSON 未被手工改动）；
 2) 解析 DXF 中的 LINE / CIRCLE，与 JSON 中的墙线、门洞、家具、平行杠逐一匹配（容差 1 mm）；
-3) 输出 analysis/consistency_report.md。
+3) 输出 exports/consistency_report.md。
 视觉叠合核对见 web/overlay.html（pdf.js 渲染原图 + 叠加 JSON 底模）。
 """
 import json, sys
@@ -87,10 +87,10 @@ def main():
     for k, (v, ref) in checks.items():
         rows.append((f"{k} = {v}（GPT 独立复核 {ref}）", abs(v - ref) < 0.006, ""))
 
-    md = ["# 底模一致性核对报告", "", f"PDF：`{Path(pdf).name}`", "", "| 检查项 | 结果 | 说明 |", "|---|---|---|"]
+    md = ["# 底模一致性核对报告", "", "PDF：本地任务书", "", "| 检查项 | 结果 | 说明 |", "|---|---|---|"]
     md += [f"| {a} | {'✅ 通过' if b else '❌ 失败'} | {c} |" for a, b, c in rows]
     md += ["", "视觉叠合：打开 `web/overlay.html`（需运行 `python3 tools/serve.py`），原图与底模叠加显示；截图见 `exports/overlay_check.png`。"]
-    (ROOT / "analysis/consistency_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "exports/consistency_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
     sys.exit(0 if all(r[1] for r in rows) else 1)
 
