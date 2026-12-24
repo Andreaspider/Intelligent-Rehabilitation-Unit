@@ -187,4 +187,6 @@ for (const [k, rows] of Object.entries(tables)) {
 out.innerHTML = html;
 document.title = `测试 ${pass}/${results.length}`;
 window.__tests = { pass, total: results.length, results, tables };
-fetch('/api/save?name=test_results.json', { method: 'POST', body: JSON.stringify({ when: new Date().toISOString(), pass, total: results.length, results, tables }, null, 1) }).catch(() => {});
+if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+  fetch('/api/save?name=test_results.json', { method: 'POST', body: JSON.stringify({ when: new Date().toISOString(), pass, total: results.length, results, tables }, null, 1) }).catch(() => {});
+}

@@ -2,7 +2,7 @@
 
 ## 工况定义
 
-工况参数**不在这里手写**。它们是 `src/core/` 中各模块导出的常量，`run_all.js` 运行时把这些常量原样写入 `exports/repro/scenarios.json`，复现结果目录里也保存了一份（`results/rerun_2026-12-24/scenarios.json`）。这样做是为了保证工况定义与实际计算用的参数是同一份。
+工况参数**不在这里手写**。它们是 `src/core/` 中各模块导出的常量，`run_all.js` 运行时把这些常量原样写入 `exports/repro/scenarios.json`，复现结果目录里也保存了一份（`results/release_2026-12-24/scenarios.json`）。这样做是为了保证工况定义与实际计算用的参数是同一份。
 
 | 场景 | 工况 | 定义位置 |
 |---|---|---|

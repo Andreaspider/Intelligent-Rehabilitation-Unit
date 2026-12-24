@@ -7,10 +7,10 @@
 | 工具 | 用途 |
 |---|---|
 | Anthropic Claude | 任务书平面图矢量数据提取脚本、`src/core/` 全部算法代码、仿真与测试页面、交互原型、详图与三维渲染、三维动画、参数表、技术文档与本仓库的整理 |
-| 另一款大语言模型（GPT） | 每轮结束后对方案和结论做独立审查；部分几何尺寸做独立复核（见 `results/rerun_2026-12-24/consistency_report.md` 中的"独立复核"列） |
+| 另一款大语言模型（GPT） | 每轮结束后对方案和结论做独立审查；部分几何尺寸做独立复核（见 `results/release_2026-12-24/consistency_report.md` 中的"独立复核"列） |
 | 课程汇报 PPT | 由小组根据素材包另行制作，制作过程使用了 AI 工具；PPT 不在本仓库中 |
 
-Codex 用于本次发布前审查，包括从干净检出重跑、边界测试、网页验证和程序及文档修订。检测范围与结果见 [CODE_REVIEW.md](CODE_REVIEW.md)。
+Codex 用于第一轮发布前审查，包括从干净检出重跑、边界测试、网页验证和程序及文档修订（见 [CODE_REVIEW.md](CODE_REVIEW.md)）。Claude 用于第二轮复核、任务书逐项对照与 Python 独立复算（见 [FINAL_REVIEW.md](FINAL_REVIEW.md)）。发布前最终验收使用 AI 辅助完成干净环境复测、文档口径统一与 GitHub Pages 静态部署校验。
 
 ## 人工完成或确认的部分
 

@@ -81,7 +81,7 @@
 | 轮椅位姿搜索 | 离散位姿空间 (x, y, θ) 广度优先搜索：0.05 m 网格、48 个航向（7.5°），动作为前进 / 后退 0.10 m 或原地转向 ±7.5° | `src/core/space.js` |
 | 走廊协同调度 | 确定性运动学情景仿真（0.1 s 步长）；门前区段时间窗预约、门洞单车道、倒车锁存。借鉴 Silver（2005）的时空预约思想，**不是** Cooperative A\* 的实现 | `src/core/corridor.js` |
 | 夜间感知与控制 | 床体称重（荷载 + 重心）与雷达轨迹来源推断的规则融合；有限状态机；证据等级 M/I/C/S/X；数据过期与证据冲突处理 | `src/core/night.js` |
-| 照度估算 | 点光源逐点直射（含遮挡）+ 地面一次反射；2 床床头另用积分球法估算间接光上限 | `src/core/lighting.js` |
+| 照度估算 | 点光源逐点直射（含遮挡）+ 地面一次反射；2 床床头另用积分球法做间接光量级估算（非严格上界） | `src/core/lighting.js` |
 | 步态测量 | 足印后跟位置按 1.27 cm 传感格量化 → 步长、左右差、对称指数；暂停与治疗师确认交互 | `src/core/training.js` |
 
 每项算法的原理、流程、输入输出、参数依据与适用边界见 [`docs/算法说明.md`](docs/算法说明.md)。最终汇报 PPT 中的算法名称和数值与源码的逐项核对见 [`docs/PPT与源码核对.md`](docs/PPT与源码核对.md)。
@@ -231,7 +231,7 @@ python tools/make_charts.py results/release_2026-12-24/sensitivity_rerun.json   
 | `model/` | 底模提取脚本、`baseline.json`（带来源标签）、DXF、SVG |
 | `src/core/` | 核心算法：几何、方案差异与假设、轮椅搜索、走廊协同、夜间状态机、照度、步态 |
 | `scenarios/` | 工况定义说明与全部工况重算页面 `run_all` |
-| `results/` | `historical_round4/` 第四轮历史结果；`rerun_2026-12-24/` 整理后首次重跑；`release_2026-12-24/` 发布候选版本最终运行；`independent_*.json`、`sweep_aware_search.json` 独立复算结果 |
+| `results/` | `historical_round4/` 第四轮历史结果；`rerun_2026-12-24/` 整理后首次重跑；`release_2026-12-24/` 发布候选版本最终运行；`independent_recheck.json`、`sweep_aware_search.json` 独立复算结果 |
 | `tests/` | 60 项自动测试 |
 | `web/` | 交互演示系统（开发版）与 `standalone/` 单文件版 |
 | `visualization/` | 二维详图、汇报模式截图、三维渲染图、数据图表、三维动画 |

@@ -10,7 +10,7 @@
 
 新的 `results/rerun_<时间>/` 目录默认被 `.gitignore` 忽略；需要发布的运行应复制为单独命名的目录。
 
-`rerun_2026-12-24/` 文件说明：
+`release_2026-12-24/` 文件说明（`rerun_2026-12-24/` 结构相同，不含 `release_checks.json`）：
 
 | 文件 | 内容 |
 |---|---|
@@ -25,5 +25,6 @@
 | `gait_steps_11.csv` | 11 步模拟步态：真实 / 测得后跟与步长、误差 |
 | `test_results.json` | 60 项自动测试（60/60 通过） |
 | `geometry_checks.md`、`consistency_report.md` | Python 核对脚本输出 |
+| `release_checks.json` | `analysis/release_checks.mjs` 发布前边界检查输出 |
 
 所有结果的性质（几何、搜索、仿真、估算、演示数据）见 `docs/参数来源与工况说明.xlsx`。
