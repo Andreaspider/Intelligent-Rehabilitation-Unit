@@ -1,0 +1,30 @@
+﻿类别,指标,改造前,改造后,单位,数据性质,来源文件
+早8点,僵持工况数,95,0,/140,仿真,sensitivity.json
+早8点,人员受阻>0.5s工况数,108,0,/140,仿真,sensitivity.json
+早8点,最长受阻,82.6,0,s,仿真,sensitivity.json
+早8点,门灯稍候工况数,-,36,/140,仿真,sensitivity.json
+早8点,门灯稍候最长,-,4.4,s,仿真,sensitivity.json
+早8点,机器人倒车工况数,-,18,/140,仿真,sensitivity.json
+早8点,机器人倒车最长,-,2.92,m,仿真,sensitivity.json
+早8点,机器人行驶中与人员最近距离,0.01,0.55,m,仿真,sensitivity.json
+夜间,需要照明时足前<1lx时长,80,0,s,仿真·计算,chartdata.json night
+夜间,只为陪护亮灯时长,45.5,0,s,仿真,chartdata.json night
+夜间,需要照明时足前最低照度,0,1.114,lx,计算,chartdata.json night
+夜间,阈值0.5/1/2lx不足时长,80/80/80,0/0/17.5,s,仿真·计算,chartdata.json night
+照度,75%档路径最低照度,-,1.04,lx,计算,chartdata.json lighting
+照度,75%档2床床头间接光(地面反射比0.15),-,0.058,lx,计算(估算),chartdata.json lighting
+照度,75%档2床床头间接光(地面反射比0.30),-,0.128,lx,计算(估算),chartdata.json lighting
+照度,2床床头照度(原状顶灯假设),直射3.05+间接1.71,直射<0.01+间接0.058,lx,计算,test_results.json
+床旁,床头侧45°可行组合,4,6,/10,搜索,chartdata.json bedside
+床旁,W1 y4.60 偏离0.30 搜索步数,-,71,步,搜索,r_bedside_anchors.json
+床旁,W1 y4.60 偏离0.30 展开状态数,-,139044,个,搜索,r_bedside_anchors.json
+空间,1床健侧床头段净宽,1.16,1.83,m,几何,baseline.json/model.js
+平行杠,T0/T1/T2 西端可停靠,否,T1可 / T2可,-,搜索,chartdata.json bars
+平行杠,T0/T1/T2 东端可停靠,否,T1否 / T2可,-,搜索,chartdata.json bars
+步态(演示),步数,-,11,步,演示,chartdata.json training
+步态(演示),左/右平均步长,-,37.8/29.4,cm,演示,chartdata.json training
+步态(演示),左右差,-,8.3,cm,演示,chartdata.json training
+步态(演示),对称指数SI,-,24.8,%,演示,chartdata.json training
+步态(演示),暂停时长,-,9,s,演示,chartdata.json training
+步态(演示),测量误差上限,-,1.27,cm,假设,training.js
+测试,自动测试通过,-,60/60,项,测试,test_results.json

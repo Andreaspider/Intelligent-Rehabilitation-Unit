@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>康复护理单元原型</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three@0.160.0/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "../vendor/three@0.160.0/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">康复护理单元 · 智能化改造交互原型 <small>意图有回应，等待有托底</small></div>
+  <nav class="tabs" id="sceneTabs">
+    <button data-scene="night" class="on">夜间起身</button>
+    <button data-scene="morning">早 8 点</button>
+    <button data-scene="space">床旁转移</button>
+    <button data-scene="training">康复训练</button>
+  </nav>
+  <div class="seg" id="policySeg">
+    <button data-policy="baseline">原状</button>
+    <button data-policy="proposed" class="on">本方案</button>
+  </div>
+  <select id="variantSel" aria-label="情景"></select>
+  <select id="callSel" aria-label="呼叫时刻" title="2床呼叫时刻"><option value="0">呼叫 t=0 s</option><option value="3" selected>呼叫 t=3 s</option><option value="5">呼叫 t=5 s</option><option value="10">呼叫 t=10 s</option></select>
+  <div class="seg" id="camSeg">
+    <button data-cam="axo" class="on">轴测</button>
+    <button data-cam="plan">平面</button>
+    <button data-cam="pov">2床视角</button>
+  </div>
+  <div class="exports">
+    <a class="linkbtn" href="present.html" title="明亮风格、改造前后同步对照的汇报演示">汇报模式</a>
+    <a class="linkbtn" href="sensitivity.html" title="初始位置 × 呼叫时刻 参数敏感性">敏感性</a>
+    <button id="exp3d" title="导出当前三维视图为 PNG">导出视图</button>
+    <button id="expPlan" title="导出平面分析图">导出平面图</button>
+    <button id="expChart" title="导出下方时序图">导出时序图</button>
+  </div>
+</header>
+<main class="layout">
+  <section class="stage">
+    <div id="three"></div>
+    <div id="svgStage" class="svgstage" hidden></div>
+    <div class="watermark">模拟数据 · 非实测 · 几何来自任务书 PDF 矢量</div>
+    <div class="hud" id="hud"></div>
+  </section>
+  <aside class="side">
+    <div class="card">
+      <div class="timeline">
+        <button id="play" aria-label="播放">▶</button>
+        <input id="time" type="range" min="0" max="100" step="0.5" value="0">
+        <span id="tLabel" class="mono">0.0 s</span>
+        <select id="speed" aria-label="速度"><option value="1">1×</option><option value="4" selected>4×</option><option value="10">10×</option></select>
+      </div>
+      <div id="truth" class="truth"></div>
+    </div>
+    <div class="card"><h3>证据与状态 <span class="lv M">M 测量</span><span class="lv I">I 推断</span><span class="lv C">C 确认</span><span class="lv S">S 过期</span><span class="lv X">X 冲突</span></h3><div id="evidence"></div></div>
+    <div class="card"><h3 id="actTitle">环境托底 · 回执</h3><div id="actions"></div></div>
+    <div class="card"><h3 id="boardTitle">护士站看板</h3><div id="board"></div></div>
+    <div class="card"><h3>事件日志</h3><div id="log" class="log"></div></div>
+  </aside>
+  <section class="chart card"><div id="chart"></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

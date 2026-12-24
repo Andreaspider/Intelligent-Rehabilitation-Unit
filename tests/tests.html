@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自动测试</title>
+<style>
+  body { font: 13px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 16px; color: #1d2a33; background: #fff; }
+  table { border-collapse: collapse; margin: 8px 0 20px; }
+  td, th { border: 1px solid #d5dde3; padding: 3px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef3f6; }
+  tr.ok td:nth-child(3) { color: #1a7f4b; font-weight: 600; }
+  tr.bad td:nth-child(3) { color: #b3261e; font-weight: 600; }
+  .note { color: #5b6b76; }
+</style>
+</head>
+<body>
+<div id="out">运行中…</div>
+<script type="module" src="tests.js"></script>
+</body>
+</html>

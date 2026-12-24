@@ -1,0 +1,16 @@
+# 任务书与个人资料不进入仓库（未经授权不公开）
+source/*.pdf
+# 运行时输出（tools/serve.py 保存接口写入 exports/）；仅保留 sensitivity.json 供页面与测试直接读取
+exports/*
+!exports/sensitivity.json
+!exports/.gitkeep
+# 渲染中间帧
+exports/anim/
+# 系统与编辑器
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

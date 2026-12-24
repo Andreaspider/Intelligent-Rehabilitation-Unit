@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>datadump</title></head><body>
+<script type="module">
+import { buildModel } from '../src/core/model.js';
+import { trainingSession } from '../src/core/training.js';
+import { pathLightingTradeoff } from '../src/core/lighting.js';
+import { runNight, nightMetrics } from '../src/core/night.js';
+import { bedsideCheck, barEndCheck, barModel } from '../src/core/space.js';
+// 第五轮：为汇报图表导出原始数据（全部由工程核心模块现场计算，不手填）
+const baseline = await (await fetch('../model/baseline.json')).json();
+const MB = buildModel(baseline, []), MP = buildModel(baseline, ['W1', 'T1']);
+const out = { when: new Date().toISOString(), note: '由 web/datadump.html 调用 src/core 计算；训练为演示数据，夜间与照度为仿真/计算' };
+const ses = trainingSession(MP, {});
+out.training = { steps: ses.steps.map((s) => ({ i: s.i, foot: s.foot, t: s.t, len: s.lenMeas, lenTrue: s.lenTrue, err: s.err })), summary: ses.summary, pause: ses.pause, target: ses.target };
+const ks = []; for (let k = 0.3; k <= 1.0001; k += 0.05) ks.push(+k.toFixed(2));
+out.lighting = pathLightingTradeoff(MP, { ks, rfs: [0.3, 0.15] });
+const A_ = runNight(MB, { variant: 'main', controller: 'pir' }), B_ = runNight(MP, { variant: 'main', controller: 'proposed' });
+const mA = nightMetrics(A_, MB), mB = nightMetrics(B_, MP);
+const post = (r, fr) => r.frames.map((f) => ({ t: f.t, zhou: f.gt.zhou.posture, carer: f.gt.carer.posture }));
+out.night = { before: { ...mA, postures: post(A_) }, after: { ...mB, postures: post(B_) } };
+out.bedside = [];
+for (const [lay, m] of [['W0', MB], ['W1', buildModel(baseline, ['W1'])]]) for (const seatY of [4.25, 4.6]) for (const co of [0.15, 0.2, 0.25, 0.3, 0.35]) {
+  const r = bedsideCheck(m, { side: 'head', phi: 45, seatY, carerOffset: co }); out.bedside.push({ layout: lay, seatY, carerOffset: co, found: r.found, expanded: r.expanded, steps: r.path?.length ?? null });
+}
+out.bars = [];
+for (const id of ['T0', 'T1', 'T2']) for (const end of ['west', 'east']) { const r = barEndCheck(barModel(MB, id), { end }); out.bars.push({ id, end, found: r.found, gapWest: r.gapWest, gapEast: r.gapEast, length: r.length, expanded: r.expanded }); }
+await fetch('/api/save?name=chartdata.json', { method: 'POST', body: JSON.stringify(out) });
+document.title = 'DONE';
+</script></body></html>

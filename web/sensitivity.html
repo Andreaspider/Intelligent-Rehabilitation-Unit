@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早8点敏感性分析</title>
+<style>
+body { margin:0; background:#f4f6f8; color:#16222c; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+header { padding:14px 22px; background:#fff; border-bottom:1px solid #dde3e8; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+a, button { font-size:13px; }
+a { color:#1f5fc4; text-decoration:none; border:1px solid #dde3e8; padding:6px 10px; border-radius:6px; background:#fff; }
+button { border:1px solid #16222c; background:#16222c; color:#fff; padding:7px 12px; border-radius:6px; cursor:pointer; }
+main { padding:16px 22px; display:grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap:16px; }
+.card { background:#fff; border:1px solid #dde3e8; border-radius:10px; padding:14px; }
+.card h2 { font-size:15px; margin:0 0 8px; }
+table.hm { border-collapse:collapse; font-size:11px; }
+table.hm td, table.hm th { width:34px; height:24px; text-align:center; border:1px solid #fff; }
+table.hm th { color:#5a6873; font-weight:500; }
+.legend span { display:inline-block; margin-right:12px; font-size:12px; }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-2px; margin-right:4px; }
+#prog { font-size:13px; color:#5a6873; }
+.sum td { padding:4px 10px; border-bottom:1px solid #eef1f3; font-size:13px; }
+.note { font-size:12px; color:#5a6873; padding:0 22px 20px; }
+</style>
+</head>
+<body>
+<header><h1>早 8 点参数敏感性：机器人初始位置 × 2 床呼叫时刻</h1><button id="run">重新计算</button><span id="prog"></span><a href="index.html">分析模式</a><a href="present.html">汇报模式</a></header>
+<main>
+  <div class="card"><h2>改造前（机器人到病房门口等签收）</h2><div id="hmA"></div></div>
+  <div class="card"><h2>改造后（D1 交接 + 门前区段让行 + 门洞单车道）</h2><div id="hmB"></div></div>
+  <div class="card"><h2>汇总</h2><div id="sum"></div><div class="legend" style="margin-top:10px"><span><i style="background:#c0392b"></i>僵持</span><span><i style="background:#e67e22"></i>人员受阻 &gt;0.5 s</span><span><i style="background:#f6d38b"></i>门灯引导稍候（有界）</span><span><i style="background:#58b97f"></i>无受阻</span></div></div>
+</main>
+<p class="note">改造前后在每个格子中使用完全相同的初始条件。行 = 机器人 t=0 所在位置 x0（m，自西向东；18.0 为电梯厅口），列 = 2 床呼叫时刻（s）。确定性运动学情景，速度、安全距离等为可调假设；本表检验规则在不同时序下是否稳健，不代表真实发生概率。</p>
+<script type="module" src="sensitivity.js"></script>
+</body>
+</html>

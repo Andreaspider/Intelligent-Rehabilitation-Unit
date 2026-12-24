@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关键尺寸详图</title>
+<style>
+body { margin:0; background:#eef2f5; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; color:#16222c; }
+header { padding:14px 22px; background:#fff; border-bottom:1px solid #dde3e8; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0; }
+a, button { font-size:13px; }
+a { color:#1f5fc4; text-decoration:none; border:1px solid #dde3e8; padding:6px 10px; border-radius:6px; background:#fff; }
+button { border:1px solid #16222c; background:#16222c; color:#fff; padding:7px 12px; border-radius:6px; cursor:pointer; }
+main { padding:16px 22px; display:flex; flex-direction:column; gap:16px; }
+.sheet { background:#fff; border:1px solid #dde3e8; border-radius:10px; overflow:auto; }
+.sheet svg { display:block; width:100%; height:auto; min-width:760px; }
+</style>
+</head>
+<body>
+<header><h1>任务四 · 关键尺寸详图与设备信息流</h1><button id="exp">导出全部（PNG + SVG）</button><span id="msg" style="font-size:13px;color:#5a6873"></span><a href="index.html">分析模式</a><a href="present.html">汇报模式</a></header>
+<main><div class="sheet" id="s1"></div><div class="sheet" id="s2"></div><div class="sheet" id="s3"></div><div class="sheet" id="s4"></div></main>
+<script type="module">
+import { buildModel } from '../src/core/model.js';
+import { wardSheet, corridorSheet, trainingSheet, infoFlowSVG } from './drawings.js';
+import { svgToPngBlob } from './charts.js';
+const baseline = await (await fetch('../model/baseline.json')).json();
+const m = buildModel(baseline, ['W1', 'T1']);
+const sheets = [['s1', 'dwg1_ward', wardSheet(m)], ['s2', 'dwg2_corridor', corridorSheet(m)], ['s3', 'dwg3_training', trainingSheet(m)], ['s4', 'dwg4_infoflow', infoFlowSVG()]];
+for (const [id, , svg] of sheets) document.getElementById(id).innerHTML = svg;
+async function save(name, blob) {
+  try { const r = await fetch(`/api/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }); if (r.ok) return; } catch {}
+  const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); await new Promise((r) => setTimeout(r, 250));
+}
+async function exportAll() { for (const [, name, svg] of sheets) { await save(`${name}.svg`, new Blob([svg], { type: 'image/svg+xml' })); try { await save(`${name}.png`, await svgToPngBlob(svg, 1.6)); } catch {} } document.getElementById('msg').textContent = '已导出'; return sheets.map((s) => s[1]); }
+document.getElementById('exp').onclick = exportAll;
+window.__dwg = { exportAll };
+</script>
+</body>
+</html>

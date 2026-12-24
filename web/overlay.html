@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原图叠合核对</title>
+<style>
+  body { margin: 0; font: 13px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fff; color: #1d2a33; }
+  header { padding: 10px 16px; border-bottom: 1px solid #dde4e9; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .legend span { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin: 0 4px 0 12px; }
+  canvas { display: block; max-width: 100%; margin: 12px auto; }
+  button { font: inherit; padding: 4px 10px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>原图叠合核对：教师任务书 PDF（灰）× 底模 baseline.json（彩色）</strong>
+  <span class="legend"><span style="background:#d12f2f"></span>墙线<span style="background:#1f77d0"></span>门洞<span style="background:#139a5b"></span>家具<span style="background:#e08a00"></span>平行杠</span>
+  <button id="save">保存为 PNG</button>
+  <span id="status"></span>
+</header>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script type="module">
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const S = 4;                                  // 渲染倍率（px / pt）
+const model = await (await fetch('../model/baseline.json')).json();
+const [ox, oy] = model.meta.origin_pt, k = model.meta.scale_pt_per_m;
+const pdf = await pdfjsLib.getDocument('../source/task.pdf').promise;
+const page = await pdf.getPage(1);
+const vp = page.getViewport({ scale: S });
+// 只显示平面图区域：x -2..19 m, y -3.2..7.6 m
+const toPt = (x, y) => [ox + x * k, oy + y * k];
+const [px0, py1] = toPt(-1.6, 7.0), [px1, py0] = toPt(19.0, -3.4);
+const clip = { x: px0 * S, y: (vp.height / S - py1) * S, w: (px1 - px0) * S, h: (py1 - py0) * S };
+const full = document.createElement('canvas'); full.width = vp.width; full.height = vp.height;
+await page.render({ canvasContext: full.getContext('2d'), viewport: vp, intent: 'print' }).promise;   // print：不依赖 requestAnimationFrame，后台标签页也能完成
+const c = document.getElementById('c'); c.width = clip.w; c.height = clip.h;
+const g = c.getContext('2d');
+g.filter = 'grayscale(1) opacity(0.55)';
+g.drawImage(full, clip.x, clip.y, clip.w, clip.h, 0, 0, clip.w, clip.h);
+g.filter = 'none';
+const X = (x) => (ox + x * k) * S - clip.x;
+const Y = (y) => (vp.height / S - (oy + y * k)) * S - clip.y;
+function seg(a, b, color, w, dash) { g.strokeStyle = color; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }
+for (const [a, b] of model.walls_raw) seg(a, b, '#d12f2f', 2.2);
+for (const [a, b] of model.openings_raw) seg(a, b, '#1f77d0', 3, [8, 5]);
+const f = model.furniture;
+for (const key of ['bed1', 'bed2', 'pillow1', 'pillow2', 'cabinet1', 'cabinet2', 'nurse_storage', 'nurse_workbench']) {
+  const r = f[key]; g.strokeStyle = '#139a5b'; g.lineWidth = 1.8; g.setLineDash([]);
+  g.strokeRect(X(r.x0), Y(r.y1), X(r.x1) - X(r.x0), Y(r.y0) - Y(r.y1));
+}
+for (const ch of f.nurse_chairs) { g.beginPath(); g.arc(X(ch.cx), Y(ch.cy), ch.r * k * S, 0, 7); g.stroke(); }
+const pb = f.parallel_bars;
+for (const y of pb.rails_y) { seg([pb.x[0], y], [pb.x[1], y], '#e08a00', 2.2); for (const x of pb.posts_x) { g.beginPath(); g.arc(X(x), Y(y), pb.post_r * k * S, 0, 7); g.strokeStyle = '#e08a00'; g.stroke(); } }
+// 标注若干关键尺寸
+g.fillStyle = '#1d2a33'; g.font = `600 ${7 * S}px system-ui, sans-serif`;
+const lab = (t, x, y) => g.fillText(t, X(x), Y(y));
+lab(`门 ${model.openings.ward_door.width} m`, 3.6, -0.35);
+lab(`门 ${model.openings.nurse_door.width} m`, 9.25, -0.35);
+lab(`门 ${model.openings.training_door.width} m`, 11.75, -0.35);
+lab(`比例 ${k} pt/m · 原点 = 病房西南角`, -1.4, -3.1);
+document.getElementById('status').textContent = '叠合完成：彩色线条应与灰色原图完全重合';
+document.title = '原图叠合核对 ✓';
+document.getElementById('save').onclick = async () => {
+  const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+  await fetch('/api/save?name=overlay_check.png', { method: 'POST', body: blob });
+  document.getElementById('status').textContent = '已保存到 exports/overlay_check.png';
+};
+window.__saveOverlay = document.getElementById('save').onclick;
+</script>
+</body>
+</html>
