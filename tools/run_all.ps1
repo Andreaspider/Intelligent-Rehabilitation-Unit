@@ -67,15 +67,24 @@ try {
       "--remote-debugging-port=0", $url) -PassThru -WindowStyle Hidden
     try {
       $deadline = (Get-Date).AddMinutes($timeoutMin)
+      $gone = 0
       while (-not (Test-Path -LiteralPath $doneFile)) {
-        if ($browser.HasExited) { throw "Edge exited before completing $path." }
         if ((Get-Date) -ge $deadline) { throw "Timed out: $path" }
+        # The msedge.exe launcher may hand off to a child process and exit; only fail when no
+        # Edge process with this profile remains for about 10 s.
+        if ($browser.HasExited) {
+          $alive = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like "*$profile*" }
+          if ($alive) { $gone = 0 } elseif (++$gone -gt 40) { throw "Edge exited before completing $path." }
+        }
         Start-Sleep -Milliseconds 250
       }
       # Save endpoints publish completed files atomically.
       return Get-Content -LiteralPath $doneFile -Raw -Encoding UTF8 | ConvertFrom-Json
     } finally {
       if (-not $browser.HasExited) { Stop-Process -Id $browser.Id -Force -ErrorAction SilentlyContinue }
+      Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like "*$profile*" } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+      Start-Sleep -Milliseconds 500
       $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
       $resolved = Resolve-Path -LiteralPath $profile -ErrorAction SilentlyContinue
       if ($resolved -and (Split-Path -Parent $resolved.Path) -eq $tempRoot -and (Split-Path -Leaf $resolved.Path) -like 'rehab_edge_*') {

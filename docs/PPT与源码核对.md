@@ -1,6 +1,6 @@
 # 最终汇报 PPT 与源码、计算结果的核对
 
-下文为历史核对。发布前复核新增了轮椅连续扫掠与照度加密采样，见 [CODE_REVIEW.md](CODE_REVIEW.md)。
+下文为历史核对。发布前复核新增了轮椅连续扫掠与照度加密采样，见 [CODE_REVIEW.md](CODE_REVIEW.md)；需要修改的 PPT 表述与 15 个可能的追问见 [FINAL_REVIEW.md](FINAL_REVIEW.md) 第 6 节。
 
 核对对象：小组最终 9 页汇报 PPT（不在仓库中，本次**未作任何修改**）。逐页提取 PPT 中的算法名称、数值和技术表述，与 `src/core/` 源码及 2026-12-24 重算结果（`results/rerun_2026-12-24/`）对照。
 

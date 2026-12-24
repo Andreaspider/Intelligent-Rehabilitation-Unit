@@ -1,0 +1,37 @@
+{
+ "bar_T1_west": {
+  "found": true,
+  "poses": 42,
+  "expanded": 101718
+ },
+ "bar_T2_west": {
+  "found": true,
+  "poses": 42,
+  "expanded": 101539
+ },
+ "bar_T2_east": {
+  "found": true,
+  "poses": 81,
+  "expanded": 233491
+ },
+ "bed_W0_4.6_0.35": {
+  "found": true,
+  "poses": 75,
+  "expanded": 136788
+ },
+ "bed_W1_4.6_0.3": {
+  "found": true,
+  "poses": 71,
+  "expanded": 138908
+ },
+ "bed_W1_4.6_0.25": {
+  "found": true,
+  "poses": 71,
+  "expanded": 138922
+ },
+ "bed_W1_4.6_0.35": {
+  "found": true,
+  "poses": 70,
+  "expanded": 138147
+ }
+}

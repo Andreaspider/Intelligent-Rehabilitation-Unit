@@ -44,9 +44,13 @@ def main():
     fresh = json.loads(json.dumps(bb.build(pdf), ensure_ascii=False))
     rows = []
 
-    # 1) PDF → JSON 复现
+    # 1) PDF → JSON 复现（meta.source 只记录 PDF 文件名，文件改名不代表几何不同，比较时不计入）
+    renamed = fresh.get("meta", {}).get("source") != stored.get("meta", {}).get("source")
+    fresh.setdefault("meta", {})["source"] = stored.get("meta", {}).get("source")
     same = fresh == stored
-    rows.append(("PDF 重新提取结果与 baseline.json 完全一致", same, "" if same else "存在差异，请重新运行 build_baseline.py"))
+    note = "" if same else "存在差异，请重新运行 build_baseline.py"
+    if same and renamed: note = "PDF 文件名与 baseline.json 记录不同，几何与其余字段完全一致"
+    rows.append(("PDF 重新提取结果与 baseline.json 完全一致", same, note))
 
     # 2) DXF ↔ JSON
     ents = dxf_entities(ROOT / "model/baseline.dxf")

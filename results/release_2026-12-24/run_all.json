@@ -1,0 +1,3540 @@
+{
+ "when": "2026-12-24T05:31:32.880Z",
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+ "note": "本文件由 scenarios/run_all.js 在本次运行中现场计算生成；不读取任何历史结果。",
+ "model": {
+  "scale_pt_per_m": 24.75,
+  "doors_m": {
+   "ward_door": 1.6,
+   "nurse_door": 1.4,
+   "training_door": 1.8,
+   "bath_door": 1.2
+  },
+  "bed1East_to_cabinet2_m": 1.16,
+  "bed1East_to_bed2West_m": 1.83,
+  "W1_cabinet2_after": {
+   "x0": 5.17,
+   "x1": 5.72,
+   "y0": 5.26,
+   "y1": 5.8,
+   "prov": "design:W1",
+   "id_prov": "interpretation"
+  },
+  "W1_bed1East_to_bed2West_m": 1.83,
+  "bars": {
+   "x": [
+    12,
+    16.85
+   ],
+   "length": 4.85,
+   "rail_spacing_cc": 0.98,
+   "T1_x": [
+    12.4,
+    17.25
+   ]
+  },
+  "baselineUnchanged": true
+ },
+ "bedside": {
+  "rows": [
+   {
+    "layout": "W0",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.15,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 140971,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.1,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 116
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.2,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 140971,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.05,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 85
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.25,
+    "found": true,
+    "poses_in_path": 67,
+    "moves": 66,
+    "expanded": 132670,
+    "goal_x": 2.7,
+    "goal_y": 5,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 4,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 75
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.3,
+    "found": true,
+    "poses_in_path": 67,
+    "moves": 66,
+    "expanded": 132646,
+    "goal_x": 2.7,
+    "goal_y": 4.95,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 3.95,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 74
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.35,
+    "found": true,
+    "poses_in_path": 66,
+    "moves": 65,
+    "expanded": 131936,
+    "goal_x": 2.75,
+    "goal_y": 4.9,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 3.9,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 72
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.15,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 140971,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.45,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 78
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.2,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 140971,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.4,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 77
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.25,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 140971,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.35,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 78
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.3,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 140971,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.3,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 86
+   },
+   {
+    "layout": "W0",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.35,
+    "found": true,
+    "poses_in_path": 74,
+    "moves": 73,
+    "expanded": 136845,
+    "goal_x": 2.7,
+    "goal_y": 5.25,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 4.25,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 81
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.15,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 145711,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.1,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 83
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.2,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 145711,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.05,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 81
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.25,
+    "found": true,
+    "poses_in_path": 66,
+    "moves": 65,
+    "expanded": 134925,
+    "goal_x": 2.7,
+    "goal_y": 5,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 4,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 74
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.3,
+    "found": true,
+    "poses_in_path": 66,
+    "moves": 65,
+    "expanded": 134925,
+    "goal_x": 2.7,
+    "goal_y": 5,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 3.95,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 72
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.25,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.35,
+    "found": true,
+    "poses_in_path": 65,
+    "moves": 64,
+    "expanded": 133926,
+    "goal_x": 2.7,
+    "goal_y": 4.9,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 3.9,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 77
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.15,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 145711,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.45,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 79
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.2,
+    "found": false,
+    "poses_in_path": null,
+    "moves": null,
+    "expanded": 145711,
+    "goal_x": null,
+    "goal_y": null,
+    "goal_th_deg": null,
+    "carer_cx": 2.72,
+    "carer_cy": 4.4,
+    "carerZoneFree": true,
+    "reason": "搜索空间内无可达目标位姿",
+    "ms": 79
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.25,
+    "found": true,
+    "poses_in_path": 71,
+    "moves": 70,
+    "expanded": 139058,
+    "goal_x": 2.7,
+    "goal_y": 5.3500000000000005,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 4.35,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 74
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.3,
+    "found": true,
+    "poses_in_path": 71,
+    "moves": 70,
+    "expanded": 139044,
+    "goal_x": 2.7,
+    "goal_y": 5.3,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 4.3,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 74
+   },
+   {
+    "layout": "W1",
+    "seatY": 4.6,
+    "side": "head(左手侧)",
+    "phi_deg": 45,
+    "carerOffset_m": 0.35,
+    "found": true,
+    "poses_in_path": 70,
+    "moves": 69,
+    "expanded": 138287,
+    "goal_x": 2.7,
+    "goal_y": 5.25,
+    "goal_th_deg": 315,
+    "carer_cx": 2.72,
+    "carer_cy": 4.25,
+    "carerZoneFree": true,
+    "reason": "",
+    "ms": 73
+   }
+  ],
+  "count": {
+   "W0": 4,
+   "W1": 6,
+   "each": 10
+  },
+  "footSideW0": {
+   "found": true,
+   "expanded": 83594,
+   "poses": 43
+  },
+  "showcase": {
+   "layout": "W1",
+   "seatY": 4.6,
+   "side": "head(左手侧)",
+   "phi_deg": 45,
+   "carerOffset_m": 0.3,
+   "found": true,
+   "poses_in_path": 71,
+   "moves": 70,
+   "expanded": 139044,
+   "goal_x": 2.7,
+   "goal_y": 5.3,
+   "goal_th_deg": 315,
+   "carer_cx": 2.72,
+   "carer_cy": 4.3,
+   "carerZoneFree": true,
+   "reason": "",
+   "ms": 74
+  }
+ },
+ "bars": [
+  {
+   "option": "T0",
+   "name": "T0 原位（4.85 m，两端净距 1.20 / 1.15 m）",
+   "end": "west",
+   "length_m": 4.85,
+   "gapWest_m": 1.2,
+   "gapEast_m": 1.15,
+   "found": false,
+   "poses_in_path": null,
+   "expanded": 267363,
+   "goal_x": null,
+   "goal_y": null,
+   "goal_th_deg": null
+  },
+  {
+   "option": "T0",
+   "name": "T0 原位（4.85 m，两端净距 1.20 / 1.15 m）",
+   "end": "east",
+   "length_m": 4.85,
+   "gapWest_m": 1.2,
+   "gapEast_m": 1.15,
+   "found": false,
+   "poses_in_path": null,
+   "expanded": 267363,
+   "goal_x": null,
+   "goal_y": null,
+   "goal_th_deg": null
+  },
+  {
+   "option": "T1",
+   "name": "T1 整体东移 0.40 m（长度不变 4.85 m）",
+   "end": "west",
+   "length_m": 4.85,
+   "gapWest_m": 1.6,
+   "gapEast_m": 0.75,
+   "found": true,
+   "poses_in_path": 41,
+   "expanded": 98424,
+   "goal_x": 11.4,
+   "goal_y": 3.1,
+   "goal_th_deg": 7.5
+  },
+  {
+   "option": "T1",
+   "name": "T1 整体东移 0.40 m（长度不变 4.85 m）",
+   "end": "east",
+   "length_m": 4.85,
+   "gapWest_m": 1.6,
+   "gapEast_m": 0.75,
+   "found": false,
+   "poses_in_path": null,
+   "expanded": 276610,
+   "goal_x": null,
+   "goal_y": null,
+   "goal_th_deg": null
+  },
+  {
+   "option": "T2",
+   "name": "T2 缩短至 4.0 m 并居中（第三轮方案）",
+   "end": "west",
+   "length_m": 4,
+   "gapWest_m": 1.6,
+   "gapEast_m": 1.6,
+   "found": true,
+   "poses_in_path": 41,
+   "expanded": 98282,
+   "goal_x": 11.4,
+   "goal_y": 3.1,
+   "goal_th_deg": 7.5
+  },
+  {
+   "option": "T2",
+   "name": "T2 缩短至 4.0 m 并居中（第三轮方案）",
+   "end": "east",
+   "length_m": 4,
+   "gapWest_m": 1.6,
+   "gapEast_m": 1.6,
+   "found": true,
+   "poses_in_path": 79,
+   "expanded": 228981,
+   "goal_x": 17.35,
+   "goal_y": 3.2,
+   "goal_th_deg": 187.5
+  }
+ ],
+ "dock": {
+  "D1": {
+   "name": "D1 门内正对（x 9.85–10.45，y 1.6–2.4）",
+   "x0": 9.85,
+   "x1": 10.45,
+   "y0": 1.6,
+   "y1": 2.4,
+   "inStation": 2,
+   "tGate": 5.7,
+   "gapWB": 0.65,
+   "parkedVsThroat": true,
+   "storageAccess": 2.85,
+   "nursePathCross": true,
+   "doorShare": 0.2
+  },
+  "D1s": {
+   "name": "D1s 门内浅停（y 0.9–1.7）",
+   "x0": 9.85,
+   "x1": 10.45,
+   "y0": 0.9,
+   "y1": 1.7,
+   "inStation": 1.3,
+   "tGate": 4.5,
+   "gapWB": 0.65,
+   "parkedVsThroat": false,
+   "storageAccess": 3.55,
+   "nursePathCross": true,
+   "doorShare": 0.2
+  },
+  "D1d": {
+   "name": "D1d 门内深停（y 2.6–3.4）",
+   "x0": 9.85,
+   "x1": 10.45,
+   "y0": 2.6,
+   "y1": 3.4,
+   "inStation": 3,
+   "tGate": 7.3,
+   "gapWB": 0.65,
+   "parkedVsThroat": true,
+   "storageAccess": 1.85,
+   "nursePathCross": true,
+   "doorShare": 0.2
+  }
+ },
+ "morningSweep": {
+  "summary": {
+   "none": {
+    "n": 140,
+    "deadlock": 95,
+    "blocked": 108,
+    "maxBlocked": 82.6,
+    "gateAny": 0,
+    "maxGate": 0,
+    "minMoving": 0.01,
+    "minWcRobot": 0.01,
+    "holdAny": 0,
+    "maxHold": 0,
+    "reverseAny": 0,
+    "maxReverse": 0,
+    "noArrive": 0
+   },
+   "proposed": {
+    "n": 140,
+    "deadlock": 0,
+    "blocked": 0,
+    "maxBlocked": 0,
+    "gateAny": 36,
+    "maxGate": 4.4,
+    "minMoving": 0.55,
+    "minWcRobot": 1.07,
+    "holdAny": 50,
+    "maxHold": 23.3,
+    "reverseAny": 18,
+    "maxReverse": 2.92,
+    "noArrive": 0
+   }
+  },
+  "compareWithHistorical": {
+   "historicalWhen": "2026-12-18T06:13:03.272Z",
+   "rowsCompared": 280,
+   "mismatches": 0,
+   "details": []
+  }
+ },
+ "morningCases": [
+  {
+   "case": "A",
+   "policy": "none",
+   "x0": 11.5,
+   "metrics": {
+    "minDist": {
+     "wc-robot": 0.25,
+     "nurse-robot": 0.12,
+     "wc-nurse": 0.5,
+     "robotMoving-human": 0.16
+    },
+    "wcWallClearanceMin": 0.08,
+    "zoneViolations": 751,
+    "deadlock": {
+     "t": 25.8,
+     "who": [
+      "护士"
+     ]
+    },
+    "agents": {
+     "wc": {
+      "arrive": 23.9,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "nurse": {
+      "arrive": null,
+      "waitTotal": 79.6,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": false
+     },
+     "robot": {
+      "arrive": 15.6,
+      "waitTotal": 3.7,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     }
+    }
+   },
+   "events": [
+    {
+     "t": 3,
+     "who": "2床",
+     "msg": "按铃 → 护士站高优先级（声音+门灯+手环）"
+    },
+    {
+     "t": 8,
+     "who": "送药机器人",
+     "msg": "停止等待：轮椅+陪护"
+    },
+    {
+     "t": 8.8,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 11.7,
+     "who": "送药机器人",
+     "msg": "恢复通行（累计等待 3.7 s）"
+    },
+    {
+     "t": 11.9,
+     "who": "护士",
+     "msg": "恢复通行（累计等待 3.1 s）"
+    },
+    {
+     "t": 12,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 12.3,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 12.5,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 12.7,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.2,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.4,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.7,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.9,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.1,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.4,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.6,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.8,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.1,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.3,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.5,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.6,
+     "who": "送药机器人",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 15.8,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 23.9,
+     "who": "轮椅+陪护",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 25.8,
+     "who": "系统",
+     "msg": "僵持：护士 等待超过 10 s，需要人工介入"
+    }
+   ],
+   "handover": {
+    "signed": null,
+    "nurseAtRobot": null,
+    "pre": [
+     {
+      "key": "robot",
+      "ok": true,
+      "text": "机器人已到达病房门口（t=15.6 s）"
+     },
+     {
+      "key": "nurseCare",
+      "ok": false,
+      "text": "护士未能到达 2 床（受阻）"
+     },
+     {
+      "key": "nurseAtRobot",
+      "ok": false,
+      "text": "护士尚未到达机器人旁"
+     },
+     {
+      "key": "confirm",
+      "ok": false,
+      "manual": true,
+      "text": "前置条件未满足，签收按钮不可用"
+     }
+    ]
+   }
+  },
+  {
+   "case": "A",
+   "policy": "proposed",
+   "x0": 11.5,
+   "metrics": {
+    "minDist": {
+     "wc-robot": 1.7,
+     "nurse-robot": 0.36,
+     "wc-nurse": 0.5,
+     "robotMoving-human": 0.55
+    },
+    "wcWallClearanceMin": 0.08,
+    "zoneViolations": 5,
+    "deadlock": null,
+    "agents": {
+     "wc": {
+      "arrive": 23.9,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "nurse": {
+      "arrive": 14.6,
+      "waitTotal": 1.2,
+      "gateWait": 1.2,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "robot": {
+      "arrive": 6.7,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     }
+    }
+   },
+   "events": [
+    {
+     "t": -3,
+     "who": "陪护",
+     "msg": "按门内面板\"出发训练\" → 发布\"转运中\"事件（C）"
+    },
+    {
+     "t": 3,
+     "who": "2床",
+     "msg": "按铃 → 护士站高优先级（声音+门灯+手环）"
+    },
+    {
+     "t": 5.6,
+     "who": "护士",
+     "msg": "停止等待：门灯提示\"机器人进站中\"，站内稍候"
+    },
+    {
+     "t": 6.7,
+     "who": "送药机器人",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 6.8,
+     "who": "护士",
+     "msg": "恢复通行（累计等待 1.2 s）"
+    },
+    {
+     "t": 14.6,
+     "who": "护士",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 23.9,
+     "who": "轮椅+陪护",
+     "msg": "到达目的地"
+    }
+   ],
+   "handover": {
+    "signed": 128.1,
+    "nurseAtRobot": 113.1,
+    "pre": [
+     {
+      "key": "robot",
+      "ok": true,
+      "text": "机器人已到达D1（t=6.7 s）"
+     },
+     {
+      "key": "nurseCare",
+      "ok": true,
+      "text": "护士 t=14.6 s 到达 2 床，处置 90 s"
+     },
+     {
+      "key": "nurseAtRobot",
+      "ok": true,
+      "text": "护士 t≈113.1 s 到达机器人旁"
+     },
+     {
+      "key": "confirm",
+      "ok": true,
+      "manual": true,
+      "text": "护士刷工牌 + 逐件扫码（人工确认 C）"
+     }
+    ]
+   }
+  },
+  {
+   "case": "B",
+   "policy": "none",
+   "x0": 13,
+   "metrics": {
+    "minDist": {
+     "wc-robot": 0.25,
+     "nurse-robot": 0.14,
+     "wc-nurse": 0.5,
+     "robotMoving-human": 0.16
+    },
+    "wcWallClearanceMin": 0.08,
+    "zoneViolations": 744,
+    "deadlock": {
+     "t": 28.4,
+     "who": [
+      "护士"
+     ]
+    },
+    "agents": {
+     "wc": {
+      "arrive": 23.9,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "nurse": {
+      "arrive": null,
+      "waitTotal": 79.6,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": false
+     },
+     "robot": {
+      "arrive": 18.2,
+      "waitTotal": 3.8,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     }
+    }
+   },
+   "events": [
+    {
+     "t": 3,
+     "who": "2床",
+     "msg": "按铃 → 护士站高优先级（声音+门灯+手环）"
+    },
+    {
+     "t": 7.4,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 7.6,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 7.8,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 8,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 8.3,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 8.5,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 8.7,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 9,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 9,
+     "who": "送药机器人",
+     "msg": "停止等待：轮椅+陪护"
+    },
+    {
+     "t": 12.8,
+     "who": "送药机器人",
+     "msg": "恢复通行（累计等待 3.8 s）"
+    },
+    {
+     "t": 12.9,
+     "who": "护士",
+     "msg": "恢复通行（累计等待 3.9 s）"
+    },
+    {
+     "t": 13,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.2,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.5,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.7,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 13.9,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.2,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.4,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.6,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 14.9,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.1,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.3,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.6,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 15.8,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 16,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 16.3,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 16.5,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 16.7,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 17,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 17.2,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 17.4,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 17.7,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 17.9,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 18.1,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 18.2,
+     "who": "送药机器人",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 18.4,
+     "who": "护士",
+     "msg": "停止等待：送药机器人"
+    },
+    {
+     "t": 23.9,
+     "who": "轮椅+陪护",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 28.4,
+     "who": "系统",
+     "msg": "僵持：护士 等待超过 10 s，需要人工介入"
+    }
+   ],
+   "handover": {
+    "signed": null,
+    "nurseAtRobot": null,
+    "pre": [
+     {
+      "key": "robot",
+      "ok": true,
+      "text": "机器人已到达病房门口（t=18.2 s）"
+     },
+     {
+      "key": "nurseCare",
+      "ok": false,
+      "text": "护士未能到达 2 床（受阻）"
+     },
+     {
+      "key": "nurseAtRobot",
+      "ok": false,
+      "text": "护士尚未到达机器人旁"
+     },
+     {
+      "key": "confirm",
+      "ok": false,
+      "manual": true,
+      "text": "前置条件未满足，签收按钮不可用"
+     }
+    ]
+   }
+  },
+  {
+   "case": "B",
+   "policy": "proposed",
+   "x0": 13,
+   "metrics": {
+    "minDist": {
+     "wc-robot": 1.7,
+     "nurse-robot": 0.36,
+     "wc-nurse": 0.5,
+     "robotMoving-human": 0.55
+    },
+    "wcWallClearanceMin": 0.08,
+    "zoneViolations": 30,
+    "deadlock": null,
+    "agents": {
+     "wc": {
+      "arrive": 23.9,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "nurse": {
+      "arrive": 17.1,
+      "waitTotal": 3.7,
+      "gateWait": 3.7,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "robot": {
+      "arrive": 9.2,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     }
+    }
+   },
+   "events": [
+    {
+     "t": -3,
+     "who": "陪护",
+     "msg": "按门内面板\"出发训练\" → 发布\"转运中\"事件（C）"
+    },
+    {
+     "t": 3,
+     "who": "2床",
+     "msg": "按铃 → 护士站高优先级（声音+门灯+手环）"
+    },
+    {
+     "t": 5.6,
+     "who": "护士",
+     "msg": "停止等待：门灯提示\"机器人进站中\"，站内稍候"
+    },
+    {
+     "t": 9.2,
+     "who": "送药机器人",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 9.3,
+     "who": "护士",
+     "msg": "恢复通行（累计等待 3.7 s）"
+    },
+    {
+     "t": 17.1,
+     "who": "护士",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 23.9,
+     "who": "轮椅+陪护",
+     "msg": "到达目的地"
+    }
+   ],
+   "handover": {
+    "signed": 130.6,
+    "nurseAtRobot": 115.6,
+    "pre": [
+     {
+      "key": "robot",
+      "ok": true,
+      "text": "机器人已到达D1（t=9.2 s）"
+     },
+     {
+      "key": "nurseCare",
+      "ok": true,
+      "text": "护士 t=17.1 s 到达 2 床，处置 90 s"
+     },
+     {
+      "key": "nurseAtRobot",
+      "ok": true,
+      "text": "护士 t≈115.6 s 到达机器人旁"
+     },
+     {
+      "key": "confirm",
+      "ok": true,
+      "manual": true,
+      "text": "护士刷工牌 + 逐件扫码（人工确认 C）"
+     }
+    ]
+   }
+  },
+  {
+   "case": "C",
+   "policy": "none",
+   "x0": 18,
+   "metrics": {
+    "minDist": {
+     "wc-robot": 0.25,
+     "nurse-robot": 3.32,
+     "wc-nurse": 0.5,
+     "robotMoving-human": 0.3
+    },
+    "wcWallClearanceMin": 0.08,
+    "zoneViolations": 49,
+    "deadlock": null,
+    "agents": {
+     "wc": {
+      "arrive": 23.9,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "nurse": {
+      "arrive": 13.4,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "robot": {
+      "arrive": 26.4,
+      "waitTotal": 3.6,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     }
+    }
+   },
+   "events": [
+    {
+     "t": 3,
+     "who": "2床",
+     "msg": "按铃 → 护士站高优先级（声音+门灯+手环）"
+    },
+    {
+     "t": 12.5,
+     "who": "送药机器人",
+     "msg": "停止等待：轮椅+陪护"
+    },
+    {
+     "t": 13.4,
+     "who": "护士",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 16.1,
+     "who": "送药机器人",
+     "msg": "恢复通行（累计等待 3.6 s）"
+    },
+    {
+     "t": 23.9,
+     "who": "轮椅+陪护",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 26.4,
+     "who": "送药机器人",
+     "msg": "到达目的地"
+    }
+   ],
+   "handover": {
+    "signed": 120.5,
+    "nurseAtRobot": 105.5,
+    "pre": [
+     {
+      "key": "robot",
+      "ok": true,
+      "text": "机器人已到达病房门口（t=26.4 s）"
+     },
+     {
+      "key": "nurseCare",
+      "ok": true,
+      "text": "护士 t=13.4 s 到达 2 床，处置 90 s"
+     },
+     {
+      "key": "nurseAtRobot",
+      "ok": true,
+      "text": "护士 t≈105.5 s 到达机器人旁"
+     },
+     {
+      "key": "confirm",
+      "ok": true,
+      "manual": true,
+      "text": "护士刷工牌 + 逐件扫码（人工确认 C）"
+     }
+    ]
+   }
+  },
+  {
+   "case": "C",
+   "policy": "proposed",
+   "x0": 18,
+   "metrics": {
+    "minDist": {
+     "wc-robot": 1.07,
+     "nurse-robot": 4.24,
+     "wc-nurse": 0.5,
+     "robotMoving-human": 1.64
+    },
+    "wcWallClearanceMin": 0.08,
+    "zoneViolations": 0,
+    "deadlock": null,
+    "agents": {
+     "wc": {
+      "arrive": 23.9,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "nurse": {
+      "arrive": 13.4,
+      "waitTotal": 0,
+      "gateWait": 0,
+      "holdTotal": 0,
+      "reverseDist": 0,
+      "done": true
+     },
+     "robot": {
+      "arrive": 35.6,
+      "waitTotal": 18.1,
+      "gateWait": 0,
+      "holdTotal": 18.1,
+      "reverseDist": 0,
+      "done": true
+     }
+    }
+   },
+   "events": [
+    {
+     "t": -3,
+     "who": "陪护",
+     "msg": "按门内面板\"出发训练\" → 发布\"转运中\"事件（C）"
+    },
+    {
+     "t": 3,
+     "who": "2床",
+     "msg": "按铃 → 护士站高优先级（声音+门灯+手环）"
+    },
+    {
+     "t": 5.6,
+     "who": "送药机器人",
+     "msg": "让行：护士站门前区预约给转运（12–25 s）"
+    },
+    {
+     "t": 8.5,
+     "who": "送药机器人",
+     "msg": "让行：护士站门前区预约给转运（10–19 s）"
+    },
+    {
+     "t": 12.5,
+     "who": "送药机器人",
+     "msg": "让行：护士站门前区预约给转运（11–19 s）"
+    },
+    {
+     "t": 13.4,
+     "who": "护士",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 13.5,
+     "who": "送药机器人",
+     "msg": "让行：护士站门前区预约给转运（12–19 s）"
+    },
+    {
+     "t": 13.7,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（13–23 s）"
+    },
+    {
+     "t": 15.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（14–23 s）"
+    },
+    {
+     "t": 16.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（15–23 s）"
+    },
+    {
+     "t": 16.9,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（15–26 s）"
+    },
+    {
+     "t": 17.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（16–26 s）"
+    },
+    {
+     "t": 18.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（17–26 s）"
+    },
+    {
+     "t": 19.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（18–26 s）"
+    },
+    {
+     "t": 20.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（19–26 s）"
+    },
+    {
+     "t": 21.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（20–26 s）"
+    },
+    {
+     "t": 22.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（21–26 s）"
+    },
+    {
+     "t": 23.5,
+     "who": "送药机器人",
+     "msg": "让行：训练区门前区预约给转运（22–26 s）"
+    },
+    {
+     "t": 23.7,
+     "who": "送药机器人",
+     "msg": "恢复通行（累计等待 18.1 s）"
+    },
+    {
+     "t": 23.9,
+     "who": "轮椅+陪护",
+     "msg": "到达目的地"
+    },
+    {
+     "t": 35.6,
+     "who": "送药机器人",
+     "msg": "到达目的地"
+    }
+   ],
+   "handover": {
+    "signed": 126.9,
+    "nurseAtRobot": 111.9,
+    "pre": [
+     {
+      "key": "robot",
+      "ok": true,
+      "text": "机器人已到达D1（t=35.6 s）"
+     },
+     {
+      "key": "nurseCare",
+      "ok": true,
+      "text": "护士 t=13.4 s 到达 2 床，处置 90 s"
+     },
+     {
+      "key": "nurseAtRobot",
+      "ok": true,
+      "text": "护士 t≈111.9 s 到达机器人旁"
+     },
+     {
+      "key": "confirm",
+      "ok": true,
+      "manual": true,
+      "text": "护士刷工牌 + 逐件扫码（人工确认 C）"
+     }
+    ]
+   }
+  }
+ ],
+ "night": {
+  "pir": {
+   "metrics": {
+    "Emin": 1,
+    "darkWhileNeeded_s": 80,
+    "darkByEmin": {
+     "1": 80,
+     "2": 80,
+     "0.5": 80
+    },
+    "minEWhileNeeded": 0,
+    "litForCarerOnly_s": 45.5,
+    "bed2HeadMax": 3.0474,
+    "bed2OverLimit_s": 241
+   }
+  },
+  "main": {
+   "name": "主剧本：陪护走过床尾 → 老周床边坐等人扶 → 陪护扶去卫生间 → 返回",
+   "metrics": {
+    "Emin": 1,
+    "darkWhileNeeded_s": 0,
+    "darkByEmin": {
+     "1": 0,
+     "2": 17.5,
+     "0.5": 0
+    },
+    "minEWhileNeeded": 1.114,
+    "litForCarerOnly_s": 0,
+    "bed2HeadMax": 0,
+    "bed2OverLimit_s": 0
+   },
+   "log": [
+    {
+     "t": 150,
+     "msg": "1床状态 lying → edge"
+    },
+    {
+     "t": 180,
+     "msg": "静默呼叫陪护（手环振动）"
+    },
+    {
+     "t": 240,
+     "msg": "升级：护士站中级提示"
+    },
+    {
+     "t": 250,
+     "msg": "陪护回应（人工确认 C）"
+    },
+    {
+     "t": 270,
+     "msg": "1床状态 edge → empty"
+    },
+    {
+     "t": 425,
+     "msg": "1床状态 empty → edge"
+    },
+    {
+     "t": 430,
+     "msg": "1床状态 edge → lying"
+    }
+   ],
+   "keyTimes": {
+    "bed1EdgeFirst": 150,
+    "carerAlert": 180,
+    "nurseAlert": 240,
+    "ack": 250,
+    "underbedOn": 150,
+    "pathOn": 270,
+    "bathOn": 287.5
+   },
+   "samples": [
+    {
+     "t": 50,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 50
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 110,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 110
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 152,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 152
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 182,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 182
+     },
+     "receipt": "sent",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 242,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 242
+     },
+     "receipt": "nurse",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助",
+      "护士站:1床床边坐起待协助（陪护未回应）"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 252,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 252
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 271,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 271
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 290,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 290
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0.9,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 291,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 291
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 300,
+     "zhou": "bath",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 300
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 435,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 435
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 462,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 462
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    }
+   ]
+  },
+  "carerOnBed": {
+   "name": "混淆：陪护坐到1床床沿",
+   "metrics": {
+    "Emin": 1,
+    "darkWhileNeeded_s": 0,
+    "darkByEmin": {
+     "1": 0,
+     "2": 17.5,
+     "0.5": 0
+    },
+    "minEWhileNeeded": 1.114,
+    "litForCarerOnly_s": 17,
+    "bed2HeadMax": 0,
+    "bed2OverLimit_s": 0
+   },
+   "log": [
+    {
+     "t": 46,
+     "msg": "1床状态 lying → extra"
+    },
+    {
+     "t": 58,
+     "msg": "1床状态 extra → lying"
+    },
+    {
+     "t": 150,
+     "msg": "1床状态 lying → edge"
+    },
+    {
+     "t": 180,
+     "msg": "静默呼叫陪护（手环振动）"
+    },
+    {
+     "t": 240,
+     "msg": "升级：护士站中级提示"
+    },
+    {
+     "t": 250,
+     "msg": "陪护回应（人工确认 C）"
+    },
+    {
+     "t": 270,
+     "msg": "1床状态 edge → empty"
+    },
+    {
+     "t": 425,
+     "msg": "1床状态 empty → edge"
+    },
+    {
+     "t": 430,
+     "msg": "1床状态 edge → lying"
+    }
+   ],
+   "keyTimes": {
+    "bed1EdgeFirst": 150,
+    "carerAlert": 180,
+    "nurseAlert": 240,
+    "ack": 250,
+    "underbedOn": 46,
+    "pathOn": 270,
+    "bathOn": 287.5
+   },
+   "samples": [
+    {
+     "t": 50,
+     "zhou": "lying",
+     "bed1": "extra",
+     "bedLoad": {
+      "load": 105.2,
+      "cop": 0.677,
+      "t": 50
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.4,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]105.2 kg，重心 0.677",
+      "1床推断[I]床沿有额外荷载（身份未定）",
+      "病房雷达[M]0 个目标"
+     ]
+    },
+    {
+     "t": 110,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 110
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 152,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 152
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 182,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 182
+     },
+     "receipt": "sent",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 242,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 242
+     },
+     "receipt": "nurse",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助",
+      "护士站:1床床边坐起待协助（陪护未回应）"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 252,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 252
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 271,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 271
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 290,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 290
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0.9,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 291,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 291
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 300,
+     "zhou": "bath",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 300
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 435,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 435
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 462,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 462
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    }
+   ]
+  },
+  "radarOff": {
+   "name": "故障：病房雷达中断（278–330 s）",
+   "metrics": {
+    "Emin": 1,
+    "darkWhileNeeded_s": 1.5,
+    "darkByEmin": {
+     "1": 1.5,
+     "2": 20.5,
+     "0.5": 0.5
+    },
+    "minEWhileNeeded": 0,
+    "litForCarerOnly_s": 0,
+    "bed2HeadMax": 0,
+    "bed2OverLimit_s": 0
+   },
+   "log": [
+    {
+     "t": 150,
+     "msg": "1床状态 lying → edge"
+    },
+    {
+     "t": 180,
+     "msg": "静默呼叫陪护（手环振动）"
+    },
+    {
+     "t": 240,
+     "msg": "升级：护士站中级提示"
+    },
+    {
+     "t": 250,
+     "msg": "陪护回应（人工确认 C）"
+    },
+    {
+     "t": 270,
+     "msg": "1床状态 edge → empty"
+    },
+    {
+     "t": 425,
+     "msg": "1床状态 empty → edge"
+    },
+    {
+     "t": 430,
+     "msg": "1床状态 edge → lying"
+    }
+   ],
+   "keyTimes": {
+    "bed1EdgeFirst": 150,
+    "carerAlert": 180,
+    "nurseAlert": 240,
+    "ack": 250,
+    "underbedOn": 150,
+    "pathOn": 270,
+    "bathOn": 293.5
+   },
+   "samples": [
+    {
+     "t": 50,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 50
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 110,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 110
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 152,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 152
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 182,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 182
+     },
+     "receipt": "sent",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 242,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 242
+     },
+     "receipt": "nurse",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助",
+      "护士站:1床床边坐起待协助（陪护未回应）"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 252,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 252
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 271,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 271
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 290,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 290
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[S]数据中断",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 291,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 291
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[S]数据中断",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 300,
+     "zhou": "bath",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 300
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[S]数据中断",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 435,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 435
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 462,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 462
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    }
+   ]
+  },
+  "bedStale": {
+   "name": "故障：1床称重数据中断 30 s",
+   "metrics": {
+    "Emin": 1,
+    "darkWhileNeeded_s": 0,
+    "darkByEmin": {
+     "1": 0,
+     "2": 17.5,
+     "0.5": 0
+    },
+    "minEWhileNeeded": 1.114,
+    "litForCarerOnly_s": 0,
+    "bed2HeadMax": 0,
+    "bed2OverLimit_s": 0
+   },
+   "log": [
+    {
+     "t": 103,
+     "msg": "1床状态 lying → unknown"
+    },
+    {
+     "t": 130,
+     "msg": "1床状态 unknown → lying"
+    },
+    {
+     "t": 150,
+     "msg": "1床状态 lying → edge"
+    },
+    {
+     "t": 180,
+     "msg": "静默呼叫陪护（手环振动）"
+    },
+    {
+     "t": 240,
+     "msg": "升级：护士站中级提示"
+    },
+    {
+     "t": 250,
+     "msg": "陪护回应（人工确认 C）"
+    },
+    {
+     "t": 270,
+     "msg": "1床状态 edge → empty"
+    },
+    {
+     "t": 425,
+     "msg": "1床状态 empty → edge"
+    },
+    {
+     "t": 430,
+     "msg": "1床状态 edge → lying"
+    }
+   ],
+   "keyTimes": {
+    "bed1EdgeFirst": 150,
+    "carerAlert": 180,
+    "nurseAlert": 240,
+    "ack": 250,
+    "underbedOn": 103,
+    "pathOn": 270,
+    "bathOn": 287.5
+   },
+   "samples": [
+    {
+     "t": 50,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 50
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 110,
+     "zhou": "lying",
+     "bed1": "unknown",
+     "bedLoad": null,
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.4,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "维护:1床称重数据中断（已进入保守照明）"
+     ],
+     "evidence": [
+      "1床荷载[S]数据过期 11 s",
+      "1床推断[S]未知",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 152,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 152
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 182,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 182
+     },
+     "receipt": "sent",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 242,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 242
+     },
+     "receipt": "nurse",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [
+      "陪护手环:1床床边坐起，可能需要协助",
+      "护士站:1床床边坐起待协助（陪护未回应）"
+     ],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 252,
+     "zhou": "edge",
+     "bed1": "edge",
+     "bedLoad": {
+      "load": 44.6,
+      "cop": 0.93,
+      "t": 252
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]44.6 kg，重心 0.93",
+      "1床推断[I]床边坐（可能）",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 271,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 271
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 290,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 290
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0.9,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 291,
+     "zhou": "walking",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 291
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]2 个目标",
+      "离床者位置[I]与另一人并行，身份候选 2 个",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 300,
+     "zhou": "bath",
+     "bed1": "empty",
+     "bedLoad": {
+      "load": 0,
+      "cop": null,
+      "t": 300
+     },
+     "receipt": "ack",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 1,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]0 kg，重心 -",
+      "1床推断[I]已离床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）",
+      "陪护回应[C]t=250s 已确认"
+     ]
+    },
+    {
+     "t": 435,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 435
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0.75,
+      "L_path1": 0.75,
+      "L_path2": 0.75,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    },
+    {
+     "t": 462,
+     "zhou": "lying",
+     "bed1": "lying",
+     "bedLoad": {
+      "load": 62,
+      "cop": 0.5,
+      "t": 462
+     },
+     "receipt": "none",
+     "lights": {
+      "L_underbed1": 0,
+      "L_path1": 0,
+      "L_path2": 0,
+      "L_bath": 0,
+      "L_underbed2": 0
+     },
+     "alerts": [],
+     "evidence": [
+      "1床荷载[M]62 kg，重心 0.5",
+      "1床推断[I]卧床",
+      "病房雷达[M]1 个目标",
+      "其他人员[I]1 人，身份未定（非1床离床者）"
+     ]
+    }
+   ]
+  }
+ },
+ "lighting": {
+  "tradeoff": [
+   {
+    "k": 0.5,
+    "rf": 0.3,
+    "flux": 15,
+    "pathMin": 0.7,
+    "indirect": 0.086
+   },
+   {
+    "k": 0.5,
+    "rf": 0.15,
+    "flux": 15,
+    "pathMin": 0.7,
+    "indirect": 0.039
+   },
+   {
+    "k": 0.75,
+    "rf": 0.3,
+    "flux": 22.5,
+    "pathMin": 1.04,
+    "indirect": 0.128
+   },
+   {
+    "k": 0.75,
+    "rf": 0.15,
+    "flux": 22.5,
+    "pathMin": 1.04,
+    "indirect": 0.058
+   },
+   {
+    "k": 1,
+    "rf": 0.3,
+    "flux": 30,
+    "pathMin": 1.39,
+    "indirect": 0.171
+   },
+   {
+    "k": 1,
+    "rf": 0.15,
+    "flux": 30,
+    "pathMin": 1.39,
+    "indirect": 0.078
+   }
+  ],
+  "totalPathFlux_lm": 30,
+  "limitHead_lx": 0.1,
+  "Emin_lx": 1,
+  "receivers": [
+   {
+    "id": "bed2_head_h",
+    "label": "2床床头部位·水平面（规范评价面，按本组解释）",
+    "proposed_direct_plus_floorBounce": 0,
+    "baselinePIR": 3.047
+   },
+   {
+    "id": "bed2_eye_w",
+    "label": "2床眼位·竖直面朝西（朝向1床，设计目标）",
+    "proposed_direct_plus_floorBounce": 0,
+    "baselinePIR": 2.199
+   },
+   {
+    "id": "bed2_eye_s",
+    "label": "2床眼位·竖直面朝南（朝向床尾/门）",
+    "proposed_direct_plus_floorBounce": 0,
+    "baselinePIR": 3.564
+   },
+   {
+    "id": "path_a",
+    "label": "路径·1床东侧坐位点地面",
+    "proposed_direct_plus_floorBounce": 3.7748,
+    "baselinePIR": 11.96
+   },
+   {
+    "id": "path_b",
+    "label": "路径·1床床尾地面",
+    "proposed_direct_plus_floorBounce": 1.9243,
+    "baselinePIR": 18.08
+   },
+   {
+    "id": "path_c",
+    "label": "路径·卫生间门前地面",
+    "proposed_direct_plus_floorBounce": 1.0425,
+    "baselinePIR": 9.813
+   }
+  ],
+  "indirect": {
+   "proposed_rf015": 0.0582,
+   "proposed_rf030": 0.1284,
+   "baseline": 1.712,
+   "fluxOn_lm": 22.5,
+   "ravg_rf015": 0.5836,
+   "At_m2": 139.2
+  },
+  "lights": [
+   {
+    "id": "L_underbed1",
+    "name": "1床东侧床下琥珀色地脚灯",
+    "x": 2.14,
+    "y": 4.25,
+    "h": 0.15,
+    "flux_lm": 10,
+    "cutoff_deg": 65,
+    "aim": [
+     0.5,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "L_path1",
+    "name": "1床床尾东角下照灯（朝东南）",
+    "x": 2.1,
+    "y": 3.58,
+    "h": 0.3,
+    "flux_lm": 8,
+    "cutoff_deg": 70,
+    "aim": [
+     0.6,
+     -1,
+     -1.2
+    ]
+   },
+   {
+    "id": "L_path2",
+    "name": "卫生间东墙外踢脚灯（朝东）",
+    "x": 2.42,
+    "y": 2.05,
+    "h": 0.3,
+    "flux_lm": 12,
+    "cutoff_deg": 70,
+    "aim": [
+     1,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "L_bath",
+    "name": "卫生间低位灯（缓升）",
+    "x": 1.2,
+    "y": 1.15,
+    "h": 2.2,
+    "flux_lm": 120,
+    "cutoff_deg": 80,
+    "aim": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "id": "L_underbed2",
+    "name": "2床西侧床下地脚灯",
+    "x": 3.93,
+    "y": 4.25,
+    "h": 0.15,
+    "flux_lm": 6,
+    "cutoff_deg": 65,
+    "aim": [
+     -0.5,
+     0,
+     -1
+    ]
+   }
+  ]
+ },
+ "gait": {
+  "seed": 11,
+  "params": {
+   "stepR": 0.3,
+   "stepL": 0.38,
+   "sd": 0.02,
+   "width": 0.18,
+   "stepTime": 0.95,
+   "footL": 0.25,
+   "footW": 0.09,
+   "sensor": 0.0127,
+   "startGap": 0.35,
+   "endGap": 0.4,
+   "loadL": 0.18,
+   "loadR": 0.08
+  },
+  "steps": [
+   {
+    "i": 0,
+    "foot": "R",
+    "t": 2,
+    "heelTrue": 13.0396,
+    "lenTrue": 0.2896,
+    "y": 3.1400000000000006,
+    "heelMeas": 13.0431,
+    "lenMeas": 0.2941,
+    "err": 0.0045,
+    "inTarget": false
+   },
+   {
+    "i": 1,
+    "foot": "L",
+    "t": 2.95,
+    "heelTrue": 13.4107,
+    "lenTrue": 0.3711,
+    "y": 3.3200000000000003,
+    "heelMeas": 13.413,
+    "lenMeas": 0.3699,
+    "err": -0.0012,
+    "inTarget": true
+   },
+   {
+    "i": 2,
+    "foot": "R",
+    "t": 3.9000000000000004,
+    "heelTrue": 13.7047,
+    "lenTrue": 0.2941,
+    "y": 3.1400000000000006,
+    "heelMeas": 13.7019,
+    "lenMeas": 0.2889,
+    "err": -0.0052,
+    "inTarget": false
+   },
+   {
+    "i": 3,
+    "foot": "L",
+    "t": 4.8500000000000005,
+    "heelTrue": 14.0677,
+    "lenTrue": 0.363,
+    "y": 3.3200000000000003,
+    "heelMeas": 14.0713,
+    "lenMeas": 0.3694,
+    "err": 0.0064,
+    "inTarget": true
+   },
+   {
+    "i": 4,
+    "foot": "R",
+    "t": 5.800000000000001,
+    "heelTrue": 14.3763,
+    "lenTrue": 0.3086,
+    "y": 3.1400000000000006,
+    "heelMeas": 14.3785,
+    "lenMeas": 0.3072,
+    "err": -0.0014,
+    "inTarget": true
+   },
+   {
+    "i": 5,
+    "foot": "L",
+    "t": 15.575000000000003,
+    "heelTrue": 14.7702,
+    "lenTrue": 0.3939,
+    "y": 3.3200000000000003,
+    "heelMeas": 14.7688,
+    "lenMeas": 0.3903,
+    "err": -0.0036,
+    "inTarget": true
+   },
+   {
+    "i": 6,
+    "foot": "R",
+    "t": 16.525000000000002,
+    "heelTrue": 15.0536,
+    "lenTrue": 0.2834,
+    "y": 3.1400000000000006,
+    "heelMeas": 15.0448,
+    "lenMeas": 0.276,
+    "err": -0.0074,
+    "inTarget": false
+   },
+   {
+    "i": 7,
+    "foot": "L",
+    "t": 17.475,
+    "heelTrue": 15.4423,
+    "lenTrue": 0.3887,
+    "y": 3.3200000000000003,
+    "heelMeas": 15.4462,
+    "lenMeas": 0.4014,
+    "err": 0.0127,
+    "inTarget": false
+   },
+   {
+    "i": 8,
+    "foot": "R",
+    "t": 18.425,
+    "heelTrue": 15.7265,
+    "lenTrue": 0.2841,
+    "y": 3.1400000000000006,
+    "heelMeas": 15.7261,
+    "lenMeas": 0.2799,
+    "err": -0.0042,
+    "inTarget": false
+   },
+   {
+    "i": 9,
+    "foot": "L",
+    "t": 19.375,
+    "heelTrue": 16.095,
+    "lenTrue": 0.3685,
+    "y": 3.3200000000000003,
+    "heelMeas": 16.085,
+    "lenMeas": 0.3589,
+    "err": -0.0096,
+    "inTarget": true
+   },
+   {
+    "i": 10,
+    "foot": "R",
+    "t": 20.325,
+    "heelTrue": 16.4065,
+    "lenTrue": 0.3115,
+    "y": 3.1400000000000006,
+    "heelMeas": 16.4059,
+    "lenMeas": 0.3209,
+    "err": 0.0094,
+    "inTarget": true
+   }
+  ],
+  "summary": {
+   "nSteps": 11,
+   "nL": 5,
+   "nR": 6,
+   "meanL": 0.378,
+   "meanR": 0.294,
+   "sdL": 0.017,
+   "sdR": 0.017,
+   "diffLR": 0.083,
+   "SI": 24.8,
+   "cadence": 64.3,
+   "speed": 0.39,
+   "maxAbsErr": 0.0127,
+   "pauseDur": 9,
+   "tEnd": 22.775
+  },
+  "pause": {
+   "tStart": 6.28,
+   "tAck": 9.28,
+   "tPress2": 15.28,
+   "tResume": 15.28,
+   "by": "左手握持位暂停开关",
+   "ackBy": "治疗师手环"
+  },
+  "events": [
+   {
+    "t": 0,
+    "who": "治疗师",
+    "msg": "在杠端屏选择\"开始训练\"，设定步长目标带（治疗师设定）",
+    "level": "C"
+   },
+   {
+    "t": 1,
+    "who": "系统",
+    "msg": "步道开始连续记录（100 Hz，演示中以 10 Hz 回放）",
+    "level": "info"
+   },
+   {
+    "t": 6.28,
+    "who": "老周",
+    "msg": "双手扶杠，左手拇指按下握持位暂停开关 → 屏幕显示\"已暂停\"（步道继续记录，片段打标）",
+    "level": "M"
+   },
+   {
+    "t": 6.28,
+    "who": "系统",
+    "msg": "治疗师手环振动：\"1号步道暂停\"",
+    "level": "info"
+   },
+   {
+    "t": 9.28,
+    "who": "治疗师",
+    "msg": "手环确认\"我在旁边\"（C）",
+    "level": "C"
+   },
+   {
+    "t": 15.28,
+    "who": "老周",
+    "msg": "再次按键请求继续",
+    "level": "M"
+   },
+   {
+    "t": 15.28,
+    "who": "系统",
+    "msg": "治疗师已确认 → 恢复计步",
+    "level": "info"
+   },
+   {
+    "t": 21.27,
+    "who": "老周",
+    "msg": "到达杠端，止步",
+    "level": "M"
+   },
+   {
+    "t": 22.77,
+    "who": "治疗师",
+    "msg": "查看本次记录并确认保存（C）；系统不给出康复效果判断",
+    "level": "C"
+   }
+  ],
+  "recompute": {
+   "L": [
+    0.3699,
+    0.3694,
+    0.3903,
+    0.4014,
+    0.3589
+   ],
+   "R": [
+    0.2941,
+    0.2889,
+    0.3072,
+    0.276,
+    0.2799,
+    0.3209
+   ],
+   "meanL_unrounded": 0.37798,
+   "meanR_unrounded": 0.2945,
+   "diff_cm": 8.35,
+   "SI_pct": 24.83,
+   "ratio_L_over_R": 1.283,
+   "PSR_R_over_LplusR": 0.438
+  },
+  "pauseTests": {
+   "lateAck": {
+    "tStart": 6.28,
+    "tAck": 18.28,
+    "tPress2": 15.28,
+    "tResume": 18.28,
+    "by": "左手握持位暂停开关",
+    "ackBy": "治疗师手环"
+   },
+   "noAckRequired": {
+    "tStart": 6.28,
+    "tAck": 18.28,
+    "tPress2": 15.28,
+    "tResume": 15.28,
+    "by": "左手握持位暂停开关",
+    "ackBy": "治疗师手环"
+   }
+  }
+ },
+ "timing_ms": {
+  "床旁 20 次搜索": 1654,
+  "平行杠 6 次搜索": 633,
+  "早8点 280 次仿真": 10609,
+  "夜间 5 次回放": 41
+ }
+}

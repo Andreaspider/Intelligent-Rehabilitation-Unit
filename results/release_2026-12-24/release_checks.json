@@ -1,0 +1,449 @@
+{
+  "assertions": "passed",
+  "twoNodeCornerPath": true,
+  "bedside": [
+    {
+      "layout": "W0",
+      "seatY": 4.25,
+      "carerOffset": 0.15,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.25,
+      "carerOffset": 0.2,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.25,
+      "carerOffset": 0.25,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.25,
+      "carerOffset": 0.3,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.25,
+      "carerOffset": 0.35,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.6,
+      "carerOffset": 0.15,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.6,
+      "carerOffset": 0.2,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.6,
+      "carerOffset": 0.25,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.6,
+      "carerOffset": 0.3,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W0",
+      "seatY": 4.6,
+      "carerOffset": 0.35,
+      "found": true,
+      "sampledCollidingEdges": 2
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.25,
+      "carerOffset": 0.15,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.25,
+      "carerOffset": 0.2,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.25,
+      "carerOffset": 0.25,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.25,
+      "carerOffset": 0.3,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.25,
+      "carerOffset": 0.35,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.6,
+      "carerOffset": 0.15,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.6,
+      "carerOffset": 0.2,
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.6,
+      "carerOffset": 0.25,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.6,
+      "carerOffset": 0.3,
+      "found": true,
+      "sampledCollidingEdges": 0
+    },
+    {
+      "layout": "W1",
+      "seatY": 4.6,
+      "carerOffset": 0.35,
+      "found": true,
+      "sampledCollidingEdges": 0
+    }
+  ],
+  "bars": [
+    {
+      "id": "T0",
+      "end": "west",
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "id": "T0",
+      "end": "east",
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "id": "T1",
+      "end": "west",
+      "found": true,
+      "sampledCollidingEdges": 1
+    },
+    {
+      "id": "T1",
+      "end": "east",
+      "found": false,
+      "sampledCollidingEdges": null
+    },
+    {
+      "id": "T2",
+      "end": "west",
+      "found": true,
+      "sampledCollidingEdges": 1
+    },
+    {
+      "id": "T2",
+      "end": "east",
+      "found": true,
+      "sampledCollidingEdges": 2
+    }
+  ],
+  "gait": {
+    "nSteps": 11,
+    "nL": 5,
+    "nR": 6,
+    "meanL": 0.378,
+    "meanR": 0.294,
+    "sdL": 0.017,
+    "sdR": 0.017,
+    "diffLR": 0.083,
+    "SI": 24.8,
+    "cadence": 64.3,
+    "speed": 0.39,
+    "maxAbsErr": 0.0127,
+    "pauseDur": 9,
+    "tEnd": 22.775
+  },
+  "lightingSampling": [
+    {
+      "n": 10,
+      "min": 1.0425458071362825
+    },
+    {
+      "n": 100,
+      "min": 0.9927817741246165
+    },
+    {
+      "n": 1000,
+      "min": 0.961249692858657
+    }
+  ],
+  "reflectionSampling": [
+    {
+      "cell": 0.2,
+      "receivers": {
+        "bed2_head_h": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床床头部位·水平面（规范评价面，按本组解释）"
+        },
+        "bed2_eye_w": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床眼位·竖直面朝西（朝向1床，设计目标）"
+        },
+        "bed2_eye_s": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床眼位·竖直面朝南（朝向床尾/门）"
+        },
+        "path_a": {
+          "direct": 3.774835927650556,
+          "bounce": 0,
+          "total": 3.774835927650556,
+          "label": "路径·1床东侧坐位点地面"
+        },
+        "path_b": {
+          "direct": 1.924335167841643,
+          "bounce": 0,
+          "total": 1.924335167841643,
+          "label": "路径·1床床尾地面"
+        },
+        "path_c": {
+          "direct": 1.0425458071362825,
+          "bounce": 0,
+          "total": 1.0425458071362825,
+          "label": "路径·卫生间门前地面"
+        }
+      }
+    },
+    {
+      "cell": 0.1,
+      "receivers": {
+        "bed2_head_h": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床床头部位·水平面（规范评价面，按本组解释）"
+        },
+        "bed2_eye_w": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床眼位·竖直面朝西（朝向1床，设计目标）"
+        },
+        "bed2_eye_s": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床眼位·竖直面朝南（朝向床尾/门）"
+        },
+        "path_a": {
+          "direct": 3.774835927650556,
+          "bounce": 0,
+          "total": 3.774835927650556,
+          "label": "路径·1床东侧坐位点地面"
+        },
+        "path_b": {
+          "direct": 1.924335167841643,
+          "bounce": 0,
+          "total": 1.924335167841643,
+          "label": "路径·1床床尾地面"
+        },
+        "path_c": {
+          "direct": 1.0425458071362825,
+          "bounce": 0,
+          "total": 1.0425458071362825,
+          "label": "路径·卫生间门前地面"
+        }
+      }
+    },
+    {
+      "cell": 0.05,
+      "receivers": {
+        "bed2_head_h": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床床头部位·水平面（规范评价面，按本组解释）"
+        },
+        "bed2_eye_w": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床眼位·竖直面朝西（朝向1床，设计目标）"
+        },
+        "bed2_eye_s": {
+          "direct": 0,
+          "bounce": 0,
+          "total": 0,
+          "label": "2床眼位·竖直面朝南（朝向床尾/门）"
+        },
+        "path_a": {
+          "direct": 3.774835927650556,
+          "bounce": 0,
+          "total": 3.774835927650556,
+          "label": "路径·1床东侧坐位点地面"
+        },
+        "path_b": {
+          "direct": 1.924335167841643,
+          "bounce": 0,
+          "total": 1.924335167841643,
+          "label": "路径·1床床尾地面"
+        },
+        "path_c": {
+          "direct": 1.0425458071362825,
+          "bounce": 0,
+          "total": 1.0425458071362825,
+          "label": "路径·卫生间门前地面"
+        }
+      }
+    }
+  ],
+  "sweep": {
+    "none": {
+      "n": 140,
+      "deadlock": 95,
+      "blocked": 108,
+      "maxBlocked": 82.6,
+      "gateAny": 0,
+      "maxGate": 0,
+      "minMoving": 0.01,
+      "minWcRobot": 0.01,
+      "holdAny": 0,
+      "maxHold": 0,
+      "reverseAny": 0,
+      "maxReverse": 0,
+      "noArrive": 0
+    },
+    "proposed": {
+      "n": 140,
+      "deadlock": 0,
+      "blocked": 0,
+      "maxBlocked": 0,
+      "gateAny": 36,
+      "maxGate": 4.4,
+      "minMoving": 0.55,
+      "minWcRobot": 1.07,
+      "holdAny": 50,
+      "maxHold": 23.3,
+      "reverseAny": 18,
+      "maxReverse": 2.92,
+      "noArrive": 0
+    }
+  },
+  "cross": [
+    {
+      "policy": "none",
+      "dest": "dock",
+      "deadlock": 21,
+      "blocked": 44,
+      "arrived": 119
+    },
+    {
+      "policy": "proposed",
+      "dest": "ward",
+      "deadlock": 42,
+      "blocked": 42,
+      "arrived": 104
+    }
+  ],
+  "night": {
+    "main": {
+      "Emin": 1,
+      "darkWhileNeeded_s": 0,
+      "darkByEmin": {
+        "1": 0,
+        "2": 17.5,
+        "0.5": 0
+      },
+      "minEWhileNeeded": 1.114,
+      "litForCarerOnly_s": 0,
+      "bed2HeadMax": 0,
+      "bed2OverLimit_s": 0,
+      "darkTimes": []
+    },
+    "carerOnBed": {
+      "Emin": 1,
+      "darkWhileNeeded_s": 0,
+      "darkByEmin": {
+        "1": 0,
+        "2": 17.5,
+        "0.5": 0
+      },
+      "minEWhileNeeded": 1.114,
+      "litForCarerOnly_s": 17,
+      "bed2HeadMax": 0,
+      "bed2OverLimit_s": 0,
+      "darkTimes": []
+    },
+    "radarOff": {
+      "Emin": 1,
+      "darkWhileNeeded_s": 1.5,
+      "darkByEmin": {
+        "1": 1.5,
+        "2": 20.5,
+        "0.5": 0.5
+      },
+      "minEWhileNeeded": 0,
+      "litForCarerOnly_s": 0,
+      "bed2HeadMax": 0,
+      "bed2OverLimit_s": 0,
+      "darkTimes": [
+        292.5,
+        293,
+        293.5
+      ]
+    },
+    "bedStale": {
+      "Emin": 1,
+      "darkWhileNeeded_s": 0,
+      "darkByEmin": {
+        "1": 0,
+        "2": 17.5,
+        "0.5": 0
+      },
+      "minEWhileNeeded": 1.114,
+      "litForCarerOnly_s": 0,
+      "bed2HeadMax": 0,
+      "bed2OverLimit_s": 0,
+      "darkTimes": []
+    }
+  }
+}

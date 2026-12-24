@@ -1,0 +1,271 @@
+{
+ "sat": {
+  "separate": false,
+  "touching": false,
+  "overlapping": true
+ },
+ "bedside_W1_4.6_0.3": {
+  "found": true,
+  "expanded": 139044,
+  "poses": 71,
+  "goal": [
+   2.7,
+   5.3,
+   315.0
+  ],
+  "sweep_bad_edges": 0
+ },
+ "bedside_W0_4.6_0.35": {
+  "found": true,
+  "expanded": 136845,
+  "poses": 74,
+  "goal": [
+   2.7,
+   5.25,
+   315.0
+  ],
+  "sweep_bad_edges": 2
+ },
+ "bedside_W0_4.6_0.3": {
+  "found": false,
+  "expanded": 140971
+ },
+ "bar_T0_west": {
+  "found": false,
+  "expanded": 267363
+ },
+ "bar_T1_west": {
+  "found": true,
+  "expanded": 98424,
+  "poses": 41,
+  "sweep_bad_edges": 1
+ },
+ "bar_T1_east": {
+  "found": false,
+  "expanded": 276610
+ },
+ "bar_T2_west": {
+  "found": true,
+  "expanded": 98282,
+  "poses": 41,
+  "sweep_bad_edges": 1
+ },
+ "bar_T2_east": {
+  "found": true,
+  "expanded": 228981,
+  "poses": 79,
+  "sweep_bad_edges": 2
+ },
+ "bedside_20": [
+  {
+   "layout": "W0",
+   "seatY": 4.25,
+   "carerOffset": 0.15,
+   "found": false,
+   "expanded": 140971,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.25,
+   "carerOffset": 0.2,
+   "found": false,
+   "expanded": 140971,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.25,
+   "carerOffset": 0.25,
+   "found": true,
+   "expanded": 132670,
+   "poses": 67,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.25,
+   "carerOffset": 0.3,
+   "found": true,
+   "expanded": 132646,
+   "poses": 67,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.25,
+   "carerOffset": 0.35,
+   "found": true,
+   "expanded": 131936,
+   "poses": 66,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.6,
+   "carerOffset": 0.15,
+   "found": false,
+   "expanded": 140971,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.6,
+   "carerOffset": 0.2,
+   "found": false,
+   "expanded": 140971,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.6,
+   "carerOffset": 0.25,
+   "found": false,
+   "expanded": 140971,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.6,
+   "carerOffset": 0.3,
+   "found": false,
+   "expanded": 140971,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W0",
+   "seatY": 4.6,
+   "carerOffset": 0.35,
+   "found": true,
+   "expanded": 136845,
+   "poses": 74,
+   "sweep_bad_edges": 2
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.25,
+   "carerOffset": 0.15,
+   "found": false,
+   "expanded": 145711,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.25,
+   "carerOffset": 0.2,
+   "found": false,
+   "expanded": 145711,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.25,
+   "carerOffset": 0.25,
+   "found": true,
+   "expanded": 134925,
+   "poses": 66,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.25,
+   "carerOffset": 0.3,
+   "found": true,
+   "expanded": 134925,
+   "poses": 66,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.25,
+   "carerOffset": 0.35,
+   "found": true,
+   "expanded": 133926,
+   "poses": 65,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.6,
+   "carerOffset": 0.15,
+   "found": false,
+   "expanded": 145711,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.6,
+   "carerOffset": 0.2,
+   "found": false,
+   "expanded": 145711,
+   "poses": null,
+   "sweep_bad_edges": null
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.6,
+   "carerOffset": 0.25,
+   "found": true,
+   "expanded": 139058,
+   "poses": 71,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.6,
+   "carerOffset": 0.3,
+   "found": true,
+   "expanded": 139044,
+   "poses": 71,
+   "sweep_bad_edges": 0
+  },
+  {
+   "layout": "W1",
+   "seatY": 4.6,
+   "carerOffset": 0.35,
+   "found": true,
+   "expanded": 138287,
+   "poses": 70,
+   "sweep_bad_edges": 0
+  }
+ ],
+ "bedside_summary": {
+  "W0": {
+   "found": 4,
+   "sweep_clean": 3
+  },
+  "W1": {
+   "found": 6,
+   "sweep_clean": 6
+  }
+ },
+ "path_min_lx": {
+  "10": 1.04255,
+  "100": 0.99278,
+  "1000": 0.96125
+ },
+ "indirect": {
+  "E": 0.0582,
+  "ravg": 0.5836,
+  "At": 139.2
+ },
+ "gait": {
+  "n": 11,
+  "nL": 5,
+  "nR": 6,
+  "meanL_cm": 37.798,
+  "meanR_cm": 29.45,
+  "diff_cm": 8.348,
+  "SI": 24.83
+ },
+ "edge_load_kg": 44.64
+}

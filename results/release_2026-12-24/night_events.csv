@@ -1,0 +1,33 @@
+﻿variant,t,msg
+main,150,1床状态 lying → edge
+main,180,静默呼叫陪护（手环振动）
+main,240,升级：护士站中级提示
+main,250,陪护回应（人工确认 C）
+main,270,1床状态 edge → empty
+main,425,1床状态 empty → edge
+main,430,1床状态 edge → lying
+carerOnBed,46,1床状态 lying → extra
+carerOnBed,58,1床状态 extra → lying
+carerOnBed,150,1床状态 lying → edge
+carerOnBed,180,静默呼叫陪护（手环振动）
+carerOnBed,240,升级：护士站中级提示
+carerOnBed,250,陪护回应（人工确认 C）
+carerOnBed,270,1床状态 edge → empty
+carerOnBed,425,1床状态 empty → edge
+carerOnBed,430,1床状态 edge → lying
+radarOff,150,1床状态 lying → edge
+radarOff,180,静默呼叫陪护（手环振动）
+radarOff,240,升级：护士站中级提示
+radarOff,250,陪护回应（人工确认 C）
+radarOff,270,1床状态 edge → empty
+radarOff,425,1床状态 empty → edge
+radarOff,430,1床状态 edge → lying
+bedStale,103,1床状态 lying → unknown
+bedStale,130,1床状态 unknown → lying
+bedStale,150,1床状态 lying → edge
+bedStale,180,静默呼叫陪护（手环振动）
+bedStale,240,升级：护士站中级提示
+bedStale,250,陪护回应（人工确认 C）
+bedStale,270,1床状态 edge → empty
+bedStale,425,1床状态 empty → edge
+bedStale,430,1床状态 edge → lying

@@ -3,7 +3,12 @@
 | 目录 | 内容 | 时间 |
 |---|---|---|
 | `historical_round4/` | 第四轮工程包中的原始结果：`test_results.json`（60/60）、`sensitivity.json`（280 行）、`chartdata.json`（汇报图表数据）、`关键数据速查表.csv` | 2026-12-18 |
-| `rerun_2026-12-24/` | 本轮用 `tools/run_all.ps1` 实际重新运行的全部输出 | 2026-12-24 |
+| `rerun_2026-12-24/` | 整理后首次用 `tools/run_all.ps1` 重新运行的全部输出（Codex 修复签收时间线之前） | 2026-12-24 |
+| `release_2026-12-24/` | 发布候选版本的最终完整运行；参数来源表的 RESULT 列引用此目录 | 2026-12-24 |
+| `independent_recheck.json` | `analysis/independent_recheck.py` 的输出：Python 独立复算（SAT、轮椅 BFS 与逐边插值、平行杠、路径照度采样、间接光、步态） | 2026-12-24 |
+| `sweep_aware_search.json` | `analysis/sweep_aware_search.py` 的输出：搜索时同时检查运动过程碰撞的可达性复核 | 2026-12-24 |
+
+新的 `results/rerun_<时间>/` 目录默认被 `.gitignore` 忽略；需要发布的运行应复制为单独命名的目录。
 
 `rerun_2026-12-24/` 文件说明：
 

@@ -39,8 +39,8 @@ def add(name, val, unit, scene, nature, src, lit, why, status):
 
 # ---------------- 共用：几何与任务书 ----------------
 add("PDF 比例", B["meta"]["scale_pt_per_m"], "pt/m", "共用", "GEOMETRY", "model/baseline.json meta", "—", "由任务书 PDF 中已知尺寸的矢量线段反算", "consistency_check.py 通过（PDF 重新提取与 JSON 完全一致）")
-add("病房 / 护士站 / 训练区 平面尺寸", "6.0×6.0 / 4.8×6.0 / 7.2×6.0", "m", "共用", "GEOMETRY", "model/baseline.json rooms", "—", "PDF 矢量坐标提取；原图为单线示意，墙厚为 0", "consistency_check.py 通过")
-add("走廊净宽", 2.4, "m", "早8点", "GEOMETRY", "model/baseline.json rooms.corridor", "S1 GB 51039 5.1.6（推床通道 ≥2.40 m，条文待核）", "PDF 矢量坐标提取", "consistency_check.py 通过")
+add("病房 / 护士站 / 训练区 平面尺寸", "6.0×6.0 / 4.8×6.0 / 7.2×6.0", "m", "共用", "TASK", "任务书平面图尺寸标注；model/baseline.json rooms", "—", "任务书图中标注 6.0 / 4.8 / 7.2 m 与进深 6.0 m；PDF 矢量提取复核一致；原图为单线示意，墙厚为 0", "直接取用；consistency_check.py 通过")
+add("走廊净宽", 2.4, "m", "早8点", "TASK", "任务书平面图尺寸标注；model/baseline.json rooms.corridor", "S1 GB 51039 5.1.6（推床通道 ≥2.40 m，条文待核）", "任务书图中标注 2.4 m；PDF 矢量提取复核一致", "直接取用；consistency_check.py 通过")
 for k, lab in [("ward_door", "病房门洞"), ("nurse_door", "护士站门洞"), ("training_door", "训练区门洞"), ("bath_door", "卫生间门洞")]:
     add(f"{lab}宽度", B["openings"][k]["width"], "m", "共用", "GEOMETRY", f"model/baseline.json openings.{k}", "—", "图示开口宽度，不是实测净宽", "consistency_check.py 通过；须现场实测")
 add("1床东沿 x", F["bed1"]["x1"], "m", "床旁转移", "GEOMETRY", "model/baseline.json furniture.bed1", "—", "PDF 矢量坐标", "consistency_check.py 通过")
@@ -56,7 +56,7 @@ add("墙体显示厚度", AS["wallVisualT"]["v"], "m", "共用（仅显示）", 
 
 # ---------------- 床旁转移 ----------------
 WC = SC["bedside"]["wheelchair"]; G = SC["bedside"]["grid"]
-add("轮椅足迹（长×宽）", f"{WC['L']}×{WC['W']}", "m", "床旁转移", "ASSUMPTION", "src/core/space.js WC", "—", "手动轮椅常见外廓尺寸；参考点为后轮轴中心", "未验证；须用实际轮椅 1:1 放样")
+add("轮椅足迹（长×宽）", f"{WC['L']}×{WC['W']}", "m", "床旁转移 / 早8点", "TASK", "任务书文字（'轮椅长 1.20 m、宽 0.70 m'）；src/core/space.js WC", "—", "任务书给定；BFS 中参考点取后轮轴中心", "直接取用；实际轮椅仍须 1:1 放样核对")
 add("后轮轴至后缘距离", WC["axle"], "m", "床旁转移", "ASSUMPTION", "src/core/space.js WC.axle", "—", "决定原地转向的回转中心", "未验证")
 add("转移时移开脚踏后的长度", WC["Ltransfer"], "m", "床旁转移", "ASSUMPTION", "src/core/space.js WC.Ltransfer", "—", "到位后再核查与陪护站位是否冲突", "未验证")
 add("最小间隙（足迹外扩）", WC["gap"], "m", "床旁转移", "ASSUMPTION", "src/core/space.js WC.gap", "—", "推行误差与衣物余量", "未验证")
@@ -136,7 +136,7 @@ add("路径灯夜间档输出比例", AS["nightDim"]["v"], "—", "夜间照明"
 add("路径带地面反射比", AS["pathFloorRefl"]["v"], "—", "夜间照明", "DESIGN", "model.js ASSUMPTIONS.pathFloorRefl", "—", "1床—卫生间路径带采用深色哑光地面", "待选材与实测")
 add("一般地面 / 墙面 / 顶棚反射比", f"{AS['floorRefl']['v']} / {AS['wallRefl']['v']} / {AS['ceilRefl']['v']}", "—", "夜间照明", "ASSUMPTION", "model.js ASSUMPTIONS", "—", "常见装修材料量级", "未验证")
 r = tr[(0.75, 0.15)]
-add("75% 档路径最低直射照度", r["pathMin"], "lx", "夜间照明", "RESULT", "results/…/lighting_tradeoff.csv", "—", "路径 3 段 × 11 个采样点（NIGHT_ROUTE），对床下灯、床尾灯、踢脚灯做逐点直射计算（I = I0·cos^1.5 γ，含床体、隔帘、卫生间墙遮挡），取最小值", REP + "；简化模型，非照度验收")
+add("75% 档路径最低直射照度", r["pathMin"], "lx", "夜间照明", "RESULT", "results/…/lighting_tradeoff.csv", "—", "路径 3 段 × 11 个采样点（NIGHT_ROUTE，共 33 点），对床下灯、床尾灯、踢脚灯做逐点直射计算（I = I0·cos^1.5 γ，含床体、隔帘、卫生间墙遮挡），取最小值", REP + "；简化模型，非照度验收。每段加密到 100 / 1000 等分时最低 0.99 / 0.96 lx（docs/FINAL_REVIEW.md），不能表述为整条路径 ≥1 lx")
 add("75% 档 2床床头间接光估算", r["indirect"], "lx", "夜间照明", "RESULT", "results/…/lighting_tradeoff.csv", "—", f"积分球法 E ≈ ρf·Φ / (A·(1 − ρavg))，Φ = {R['lighting']['indirect']['fluxOn_lm']} lm，A = {R['lighting']['indirect']['At_m2']} m²，ρavg = {R['lighting']['indirect']['ravg_rf015']}；不计隔帘分区，偏保守", REP + "；量级估算，须 DIALux 与照度计实测")
 add("同档若地面反射比 0.30", tr[(0.75, 0.3)]["indirect"], "lx", "夜间照明", "RESULT", "results/…/lighting_tradeoff.csv", "—", "说明深色哑光路径带是必要条件", REP)
 add("原状 PIR 顶灯：2床床头直射 + 间接", f"{R['lighting']['receivers'][0]['baselinePIR']} + {R['lighting']['indirect']['baseline']}", "lx", "夜间照明", "RESULT", "results/…/run_all.json lighting", "—", "原状顶灯为解释题干现象的假设配置（300 lm）", REP)

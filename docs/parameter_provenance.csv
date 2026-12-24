@@ -1,7 +1,7 @@
 ﻿id,parameter,value,unit,scenario,data_type,source_file,literature,rationale_or_method,verification
 P001,PDF 比例,24.75,pt/m,共用,GEOMETRY,model/baseline.json meta,—,由任务书 PDF 中已知尺寸的矢量线段反算,consistency_check.py 通过（PDF 重新提取与 JSON 完全一致）
-P002,病房 / 护士站 / 训练区 平面尺寸,6.0×6.0 / 4.8×6.0 / 7.2×6.0,m,共用,GEOMETRY,model/baseline.json rooms,—,PDF 矢量坐标提取；原图为单线示意，墙厚为 0,consistency_check.py 通过
-P003,走廊净宽,2.4,m,早8点,GEOMETRY,model/baseline.json rooms.corridor,S1 GB 51039 5.1.6（推床通道 ≥2.40 m，条文待核）,PDF 矢量坐标提取,consistency_check.py 通过
+P002,病房 / 护士站 / 训练区 平面尺寸,6.0×6.0 / 4.8×6.0 / 7.2×6.0,m,共用,TASK,任务书平面图尺寸标注；model/baseline.json rooms,—,任务书图中标注 6.0 / 4.8 / 7.2 m 与进深 6.0 m；PDF 矢量提取复核一致；原图为单线示意，墙厚为 0,直接取用；consistency_check.py 通过
+P003,走廊净宽,2.4,m,早8点,TASK,任务书平面图尺寸标注；model/baseline.json rooms.corridor,S1 GB 51039 5.1.6（推床通道 ≥2.40 m，条文待核）,任务书图中标注 2.4 m；PDF 矢量提取复核一致,直接取用；consistency_check.py 通过
 P004,病房门洞宽度,1.6,m,共用,GEOMETRY,model/baseline.json openings.ward_door,—,图示开口宽度，不是实测净宽,consistency_check.py 通过；须现场实测
 P005,护士站门洞宽度,1.4,m,共用,GEOMETRY,model/baseline.json openings.nurse_door,—,图示开口宽度，不是实测净宽,consistency_check.py 通过；须现场实测
 P006,训练区门洞宽度,1.8,m,共用,GEOMETRY,model/baseline.json openings.training_door,—,图示开口宽度，不是实测净宽,consistency_check.py 通过；须现场实测
@@ -9,14 +9,14 @@ P007,卫生间门洞宽度,1.2,m,共用,GEOMETRY,model/baseline.json openings.ba
 P008,1床东沿 x,2.12,m,床旁转移,GEOMETRY,model/baseline.json furniture.bed1,—,PDF 矢量坐标,consistency_check.py 通过
 P009,2床床头柜西沿 x（原布局）,3.28,m,床旁转移,GEOMETRY,model/baseline.json furniture.cabinet2,—,PDF 矢量坐标；'床头柜'为对图元的判读,consistency_check.py 通过
 P010,2床西沿 x,3.95,m,床旁转移,GEOMETRY,model/baseline.json furniture.bed2,—,PDF 矢量坐标,consistency_check.py 通过
-P011,1床健侧（东侧）床头段净宽·原布局,1.16,m,床旁转移,RESULT,results/…/run_all.json model,—,= 2床床头柜西沿 3.28 − 1床东沿 2.12,计算输出（rerun_2026-12-24_122514_138）；测试'底模'组通过
-P012,1床健侧床头段净宽·W1（2床床头柜移到2床东侧后）,1.83,m,床旁转移,RESULT,results/…/run_all.json model,—,= 2床西沿 3.95 − 1床东沿 2.12（床头柜不再位于两床之间）,计算输出（rerun_2026-12-24_122514_138）
+P011,1床健侧（东侧）床头段净宽·原布局,1.16,m,床旁转移,RESULT,results/…/run_all.json model,—,= 2床床头柜西沿 3.28 − 1床东沿 2.12,计算输出（release_2026-12-24）；测试'底模'组通过
+P012,1床健侧床头段净宽·W1（2床床头柜移到2床东侧后）,1.83,m,床旁转移,RESULT,results/…/run_all.json model,—,= 2床西沿 3.95 − 1床东沿 2.12（床头柜不再位于两床之间）,计算输出（release_2026-12-24）
 P013,W1 代价：2床东侧床头段至墙净宽,0.28,m,床旁转移,RESULT,geometry_checks.py 输出表 A,S1 GB 51039 5.5.5（靠墙 ≥0.60 m，条文待核）,2床东侧至墙 0.93 m 扣除移入的床头柜 0.55 m 宽（床头段局部）；床身段仍为 0.93 m,geometry_checks.py 本轮重跑一致；需护士确认 2床东侧不作为通行侧
 P014,平行杠长度 / 中心距,4.85 / 0.98,m,康复训练,GEOMETRY,model/baseline.json furniture.parallel_bars,—,PDF 矢量坐标,consistency_check.py 通过
 P015,平行杠两端净距（原位 T0）,西 1.20 / 东 1.15,m,康复训练,GEOMETRY,model/baseline.json；space.js barEndCheck,—,杠端至训练区东、西墙线,consistency_check.py 通过
 P016,层高,2.8,m,共用,ASSUMPTION,src/core/model.js ASSUMPTIONS.ceilingH,—,层高未给出；影响雷达与顶灯，可调,未验证（任务书未给出）
 P017,墙体显示厚度,0.12,m,共用（仅显示）,ASSUMPTION,src/core/model.js ASSUMPTIONS.wallVisualT,—,原图为单线，仅用于三维显示的墙厚，不参与净宽计算,不参与计算
-P018,轮椅足迹（长×宽）,1.2×0.7,m,床旁转移,ASSUMPTION,src/core/space.js WC,—,手动轮椅常见外廓尺寸；参考点为后轮轴中心,未验证；须用实际轮椅 1:1 放样
+P018,轮椅足迹（长×宽）,1.2×0.7,m,床旁转移 / 早8点,TASK,任务书文字（'轮椅长 1.20 m、宽 0.70 m'）；src/core/space.js WC,—,任务书给定；BFS 中参考点取后轮轴中心,直接取用；实际轮椅仍须 1:1 放样核对
 P019,后轮轴至后缘距离,0.35,m,床旁转移,ASSUMPTION,src/core/space.js WC.axle,—,决定原地转向的回转中心,未验证
 P020,转移时移开脚踏后的长度,0.95,m,床旁转移,ASSUMPTION,src/core/space.js WC.Ltransfer,—,到位后再核查与陪护站位是否冲突,未验证
 P021,最小间隙（足迹外扩）,0.05,m,床旁转移,ASSUMPTION,src/core/space.js WC.gap,—,推行误差与衣物余量,未验证
@@ -28,14 +28,14 @@ P026,轮椅候选停靠角 φ,45,°,床旁转移,DESIGN,space.js bedsideCheck ph
 P027,转移侧,床头侧（老周左手侧 = 健侧，推断）,—,床旁转移,DESIGN,space.js bedsideCheck side='head',N5,任务书写右手活动不便，推断右侧偏瘫，轮椅置健侧,待治疗师确认（任务书未写明偏瘫侧）
 P028,患者坐位 y（两种）,4.25 / 4.60,m,床旁转移,ASSUMPTION,tests.js / run_all.js seatY,—,坐于 1 床东沿中部（4.25）或偏床头（4.60）两种可能,未验证
 P029,陪护站位偏离轴线（五种）,0.15 / 0.20 / 0.25 / 0.30 / 0.35,m,床旁转移,ASSUMPTION,tests.js / run_all.js carerOffset,—,陪护在老周正前方 0.5×0.6 m 区域，向轮椅对侧偏移以便随转,未验证；结果对此假设敏感
-P030,床旁可达组合数·原布局 W0,4/10,组,床旁转移,RESULT,results/…/bedside_20.csv,—,2 种坐位 × 5 种陪护站位，逐一做完整 BFS,计算输出（rerun_2026-12-24_122514_138）；测试'可达性'组通过
-P031,床旁可达组合数·W1,6/10,组,床旁转移,RESULT,results/…/bedside_20.csv,—,同上；增加的 2 组均在坐位 y = 4.60,计算输出（rerun_2026-12-24_122514_138）
-P032,展示工况（W1、y=4.60、偏离 0.30）路径位姿数,71,个位姿,床旁转移,RESULT,results/…/bedside_W1_y460_off030_path.csv,—,"含起点，共 70 次动作；终点 (2.7, 5.3, 315°)",计算输出（rerun_2026-12-24_122514_138）
-P033,展示工况 BFS 展开状态数,139044,个,床旁转移,RESULT,results/…/bedside_20.csv,—,广度优先搜索出队的状态数,计算输出（rerun_2026-12-24_122514_138）
-P034,床尾侧（右手侧）45°·原布局,可达,—,床旁转移,RESULT,results/…/run_all.json bedside.footSideW0,—,对照：原布局轮椅只能放在患侧,计算输出（rerun_2026-12-24_122514_138）
-P035,平行杠方案 T0：原位,西端不可 / 东端不可,—,康复训练,RESULT,results/…/bars_6.csv；space.js BAR_OPTIONS,—,杠长 4.85 m，西端净距 1.2 m、东端 1.15 m；轮椅需正对杠端停靠（横向偏离 ≤0.15 m、航向 ≤7.5°）,计算输出（rerun_2026-12-24_122514_138）
-P036,平行杠方案 T1：整体东移 0.40 m（主方案）,西端可 / 东端不可,—,康复训练,DESIGN,results/…/bars_6.csv；space.js BAR_OPTIONS,—,杠长 4.85 m，西端净距 1.6 m、东端 0.75 m；轮椅需正对杠端停靠（横向偏离 ≤0.15 m、航向 ≤7.5°）,计算输出（rerun_2026-12-24_122514_138）；选 T1 是因为保留 4.85 m 训练长度且西端（近门）可停靠
-P037,平行杠方案 T2：缩短至 4.0 m 居中（第三轮方案）,西端可 / 东端可,—,康复训练,RESULT,results/…/bars_6.csv；space.js BAR_OPTIONS,—,杠长 4 m，西端净距 1.6 m、东端 1.6 m；轮椅需正对杠端停靠（横向偏离 ≤0.15 m、航向 ≤7.5°）,计算输出（rerun_2026-12-24_122514_138）
+P030,床旁可达组合数·原布局 W0,4/10,组,床旁转移,RESULT,results/…/bedside_20.csv,—,2 种坐位 × 5 种陪护站位，逐一做完整 BFS,计算输出（release_2026-12-24）；测试'可达性'组通过
+P031,床旁可达组合数·W1,6/10,组,床旁转移,RESULT,results/…/bedside_20.csv,—,同上；增加的 2 组均在坐位 y = 4.60,计算输出（release_2026-12-24）
+P032,展示工况（W1、y=4.60、偏离 0.30）路径位姿数,71,个位姿,床旁转移,RESULT,results/…/bedside_W1_y460_off030_path.csv,—,"含起点，共 70 次动作；终点 (2.7, 5.3, 315°)",计算输出（release_2026-12-24）
+P033,展示工况 BFS 展开状态数,139044,个,床旁转移,RESULT,results/…/bedside_20.csv,—,广度优先搜索出队的状态数,计算输出（release_2026-12-24）
+P034,床尾侧（右手侧）45°·原布局,可达,—,床旁转移,RESULT,results/…/run_all.json bedside.footSideW0,—,对照：原布局轮椅只能放在患侧,计算输出（release_2026-12-24）
+P035,平行杠方案 T0：原位,西端不可 / 东端不可,—,康复训练,RESULT,results/…/bars_6.csv；space.js BAR_OPTIONS,—,杠长 4.85 m，西端净距 1.2 m、东端 1.15 m；轮椅需正对杠端停靠（横向偏离 ≤0.15 m、航向 ≤7.5°）,计算输出（release_2026-12-24）
+P036,平行杠方案 T1：整体东移 0.40 m（主方案）,西端可 / 东端不可,—,康复训练,DESIGN,results/…/bars_6.csv；space.js BAR_OPTIONS,—,杠长 4.85 m，西端净距 1.6 m、东端 0.75 m；轮椅需正对杠端停靠（横向偏离 ≤0.15 m、航向 ≤7.5°）,计算输出（release_2026-12-24）；选 T1 是因为保留 4.85 m 训练长度且西端（近门）可停靠
+P037,平行杠方案 T2：缩短至 4.0 m 居中（第三轮方案）,西端可 / 东端可,—,康复训练,RESULT,results/…/bars_6.csv；space.js BAR_OPTIONS,—,杠长 4 m，西端净距 1.6 m、东端 1.6 m；轮椅需正对杠端停靠（横向偏离 ≤0.15 m、航向 ≤7.5°）,计算输出（release_2026-12-24）
 P038,杠端停靠容差,横向 ≤0.15 m，航向 ≤7.5°,—,康复训练,ASSUMPTION,space.js barEndCheck goal,—,杠内净宽约 0.94 m，站起后仍能双手握杠,未验证；须治疗师确认
 P039,演示步长均值：右 / 左,0.3 / 0.38,m,步态测量,ASSUMPTION,src/core/training.js GAIT_DEMO,G2 Little 2020 表 2（Pshort 组 30% 减重：0.28 / 0.38 m）为量级旁证,第四轮作为演示输入设定，代码注明'演示值，非推断'；不是由文献标定,不适用（演示数据，非患者实测）
 P040,演示步长波动,±0.02（均匀分布）,m,步态测量,ASSUMPTION,training.js GAIT_DEMO.sd,—,使每步长度不同，检验测量链条,不适用
@@ -47,18 +47,18 @@ P045,随机种子,11,—,步态测量,DESIGN,training.js trainingSession seed,�
 P046,暂停：第几步后按键 / 治疗师确认延迟 / 暂停总长,5 / 3 / 9,步 / s / s,步态测量,ASSUMPTION,training.js trainingSession,—,演示剧本参数,不适用
 P047,恢复是否须治疗师确认,是,—,步态测量,DESIGN,training.js requireAck = true,—,暂停后由治疗师确认在旁再恢复计步,测试'训练'组通过（含晚确认、不要求确认两种对照）
 P048,步长目标带,0.30–0.40,m,步态测量,ASSUMPTION,training.js target,—,演示值；正式使用时由治疗师设定，系统不自动设定,待治疗师设定
-P049,模拟步数（左 / 右）,11（5 / 6）,步,步态测量,RESULT,results/…/gait_steps_11.csv,—,单程自西向东，止步线前不足一步时停止,计算输出（rerun_2026-12-24_122514_138）
-P050,左平均步长（测量值）,37.8,cm,步态测量,RESULT,results/…/gait_steps_11.csv,—,左脚 5 步 step_measured_m 的算术平均：36.99 + 36.94 + 39.03 + 40.14 + 35.89 → ÷5,计算输出（rerun_2026-12-24_122514_138）
-P051,右平均步长（测量值）,29.45,cm,步态测量,RESULT,results/…/gait_steps_11.csv,—,右脚 6 步的算术平均：29.41 + 28.89 + 30.72 + 27.60 + 27.99 + 32.09 → ÷6；汇报中的 29.4 cm 是程序以 m 保留三位（0.294）的结果,计算输出（rerun_2026-12-24_122514_138）
-P052,左右平均步长差,8.3,cm,步态测量,RESULT,training.js gaitSummary diffLR,—,用未取整均值相减：37.798 − 29.450 = 8.348 cm，程序以 m 保留三位得 0.083 m = 8.3 cm。若先把两均值取整到 37.8 / 29.4 再相减会得到 8.4 cm，差别只来自取整顺序,计算输出（rerun_2026-12-24_122514_138）
-P053,对称指数 SI,24.8,%,步态测量,RESULT,training.js gaitSummary SI,G3 Patterson 2010（推荐对称比）,|L−R| / ((L+R)/2) × 100%,计算输出（rerun_2026-12-24_122514_138）；测试按未取整均值复算通过
+P049,模拟步数（左 / 右）,11（5 / 6）,步,步态测量,RESULT,results/…/gait_steps_11.csv,—,单程自西向东，止步线前不足一步时停止,计算输出（release_2026-12-24）
+P050,左平均步长（测量值）,37.8,cm,步态测量,RESULT,results/…/gait_steps_11.csv,—,左脚 5 步 step_measured_m 的算术平均：36.99 + 36.94 + 39.03 + 40.14 + 35.89 → ÷5,计算输出（release_2026-12-24）
+P051,右平均步长（测量值）,29.45,cm,步态测量,RESULT,results/…/gait_steps_11.csv,—,右脚 6 步的算术平均：29.41 + 28.89 + 30.72 + 27.60 + 27.99 + 32.09 → ÷6；汇报中的 29.4 cm 是程序以 m 保留三位（0.294）的结果,计算输出（release_2026-12-24）
+P052,左右平均步长差,8.3,cm,步态测量,RESULT,training.js gaitSummary diffLR,—,用未取整均值相减：37.798 − 29.450 = 8.348 cm，程序以 m 保留三位得 0.083 m = 8.3 cm。若先把两均值取整到 37.8 / 29.4 再相减会得到 8.4 cm，差别只来自取整顺序,计算输出（release_2026-12-24）
+P053,对称指数 SI,24.8,%,步态测量,RESULT,training.js gaitSummary SI,G3 Patterson 2010（推荐对称比）,|L−R| / ((L+R)/2) × 100%,计算输出（release_2026-12-24）；测试按未取整均值复算通过
 P054,对称比 L/R（补充显示）,1.283,—,步态测量,RESULT,results/…/run_all.json gait.recompute,G3,按 Patterson 推荐的比值形式由同一组均值计算；分子分母约定以原文为准,本轮新增计算，未进入汇报
 P055,患侧步长比 PSR（补充显示，右侧按患侧计）,0.438,—,步态测量,RESULT,results/…/run_all.json gait.recompute,G2 Little 2020（对称带 0.475–0.525）,R / (L+R)；< 0.475 属 Pshort 型,本轮新增计算，未进入汇报
-P056,单步测量误差最大值,1.27,cm,步态测量,RESULT,results/…/gait_steps_11.csv error_m,—,第 7 步误差恰为 1.27 cm（= 1 个传感间距）。每个后跟误差 ≤1 格，步长是两后跟之差，理论上界为 2 格 = 2.54 cm；'≤1 格'只是本种子下的观测，不是保证,计算输出（rerun_2026-12-24_122514_138）；测试'≤1 个传感间距'在边界上通过
+P056,单步测量误差最大值,1.27,cm,步态测量,RESULT,results/…/gait_steps_11.csv error_m,—,第 7 步误差恰为 1.27 cm（= 1 个传感间距）。每个后跟误差 ≤1 格，步长是两后跟之差，理论上界为 2 格 = 2.54 cm；'≤1 格'只是本种子下的观测，不是保证,计算输出（release_2026-12-24）；测试'≤1 个传感间距'在边界上通过
 P057,老周体重,62,kg,夜间感知,ASSUMPTION,src/core/night.js W_ZHOU,—,模拟体重；实际系统由入院称重或卧床稳定值标定,不适用（模拟输入）
 P058,陪护 / 2床患者体重,60 / 70,kg,夜间感知,ASSUMPTION,night.js W_CARER / W_BED2,—,模拟体重,不适用
 P059,床沿坐时床体承载比例,0.72,—,夜间感知,ASSUMPTION,night.js sensors() frac,—,坐床沿时部分体重经双脚传到地面；72% 为假设,不适用；须现场标定
-P060,床沿坐时 1床荷载,44.6,kg,夜间感知,RESULT,results/…/run_all.json night.main.samples t=152,—,= 62 kg × 0.72 = 44.64 → 44.6 kg,计算输出（rerun_2026-12-24_122514_138）
+P060,床沿坐时 1床荷载,44.6,kg,夜间感知,RESULT,results/…/run_all.json night.main.samples t=152,—,= 62 kg × 0.72 = 44.64 → 44.6 kg,计算输出（release_2026-12-24）
 P061,卧位归一化荷载中心,0.5,—,夜间感知,ASSUMPTION（由剧本位置导出）,night.js sensors(),—,卧位 CoP = (x − 床西沿)/床宽 = (1.56 − 1.00)/1.12 = 0.50；1.56 m 为剧本中卧位位置,不适用
 P062,床沿坐归一化荷载中心,0.93,—,夜间感知,ASSUMPTION,night.js sensors() cop,—,预设的模拟输入：坐在 1 床东沿时重心靠近东沿（2 床取 0.07）,不适用；须现场标定
 P063,状态判断阈值：离床 / 额外荷载,< 0.15 W / > 1.25 W,—,夜间感知,DESIGN,night.js classify(),—,W 为 1 床基准体重；>1.25W 视为床沿有他人（身份未定）,测试'夜间·混淆'通过；须现场标定
@@ -68,14 +68,14 @@ P066,陪护未回应升级护士站,60,s,夜间感知,DESIGN,src/core/model.js A
 P067,回到卧位后路径灯熄灭,30,s,夜间感知,DESIGN,src/core/model.js ASSUMPTIONS.T_off,—,回到卧位多久后路径灯渐灭,测试通过；可调设计参数，须护士 / 治疗师确认
 P068,雷达数据过期阈值,5,s,夜间感知,DESIGN,src/core/model.js ASSUMPTIONS.T_stale_radar,—,雷达数据过期阈值,测试通过；可调设计参数，须护士 / 治疗师确认
 P069,称重数据过期阈值,3,s,夜间感知,DESIGN,src/core/model.js ASSUMPTIONS.T_stale_bed,—,床体称重数据过期阈值,测试通过；可调设计参数，须护士 / 治疗师确认
-P070,主剧本：床边坐 → 呼叫陪护 → 升级护士站 → 陪护回应,150 → 180 → 240 → 250,s（剧本时间）,夜间感知,RESULT,results/…/night_events.csv,—,150 + 30 = 180；180 + 60 = 240；陪护于 250 s 确认（剧本）,计算输出（rerun_2026-12-24_122514_138）
+P070,主剧本：床边坐 → 呼叫陪护 → 升级护士站 → 陪护回应,150 → 180 → 240 → 250,s（剧本时间）,夜间感知,RESULT,results/…/night_events.csv,—,150 + 30 = 180；180 + 60 = 240；陪护于 250 s 确认（剧本）,计算输出（release_2026-12-24）
 P071,PIR 原状对照：定时熄灭时长,30,s,夜间感知,ASSUMPTION,model.js ASSUMPTIONS.pirHold,—,原状对照：PIR 触发后定时熄灭时长（解释题干现象的一种假设）,不适用
-P072,原状：需要光时足前 <1 lx 时长,80,s,夜间感知,RESULT,results/…/run_all.json night.pir,—,PIR 只对行走敏感，床边静坐时定时熄灭,计算输出（rerun_2026-12-24_122514_138）
-P073,原状：只为陪护亮灯时长,45.5,s,夜间感知,RESULT,results/…/run_all.json night.pir,—,复现题干'陪护走过床尾灯就亮',计算输出（rerun_2026-12-24_122514_138）
-P074,本方案：需要光时足前最低照度,1.114,lx,夜间照明,RESULT,results/…/run_all.json night.main,—,逐帧计算老周足前地面的直射照度（坐床沿时取床沿外 0.45 m）,计算输出（rerun_2026-12-24_122514_138）；模型估算，非实测
+P072,原状：需要光时足前 <1 lx 时长,80,s,夜间感知,RESULT,results/…/run_all.json night.pir,—,PIR 只对行走敏感，床边静坐时定时熄灭,计算输出（release_2026-12-24）
+P073,原状：只为陪护亮灯时长,45.5,s,夜间感知,RESULT,results/…/run_all.json night.pir,—,复现题干'陪护走过床尾灯就亮',计算输出（release_2026-12-24）
+P074,本方案：需要光时足前最低照度,1.114,lx,夜间照明,RESULT,results/…/run_all.json night.main,—,逐帧计算老周足前地面的直射照度（坐床沿时取床沿外 0.45 m）,计算输出（release_2026-12-24）；模型估算，非实测
 P075,异常工况：雷达中断（278–330 s）,保持路径灯；足前 <1 lx 共 1.5 s,—,夜间感知,RESULT,results/…/run_all.json night.radarOff,—,雷达中断时卫生间灯不能按轨迹预亮，进入卫生间门口时约 1.5 s 足前照度不足；本轮新发现，测试项未覆盖此指标,本轮重算发现的局限，已写入 docs
-P076,异常工况：称重中断（100–130 s）,进入保守照明（床下灯 40%）并通知维护,—,夜间感知,RESULT,results/…/run_all.json night.bedStale,—,称重数据过期 >3 s 即保守开灯,计算输出（rerun_2026-12-24_122514_138）；测试通过
-P077,混淆工况：陪护坐 1 床床沿,保守开床下灯、不呼叫、标注身份未定；为陪护亮灯 17 s,—,夜间感知,RESULT,results/…/run_all.json night.carerOnBed,—,荷载与重心无法区分是谁坐在床沿时，宁可多亮灯也不漏亮,计算输出（rerun_2026-12-24_122514_138）；测试通过
+P076,异常工况：称重中断（100–130 s）,进入保守照明（床下灯 40%）并通知维护,—,夜间感知,RESULT,results/…/run_all.json night.bedStale,—,称重数据过期 >3 s 即保守开灯,计算输出（release_2026-12-24）；测试通过
+P077,混淆工况：陪护坐 1 床床沿,保守开床下灯、不呼叫、标注身份未定；为陪护亮灯 17 s,—,夜间感知,RESULT,results/…/run_all.json night.carerOnBed,—,荷载与重心无法区分是谁坐在床沿时，宁可多亮灯也不漏亮,计算输出（release_2026-12-24）；测试通过
 P078,2床床头部位夜间照度上限,0.1,lx,夜间照明,LITERATURE,model.js ASSUMPTIONS.nightLimitHead,S1 GB 51039 8.6.6（条文待核）,规范限值,条文待核
 P079,夜间路径有效照度下限,1,lx,夜间照明,ASSUMPTION,model.js ASSUMPTIONS.E_path_min,—（未找到权威条文）,取 1 lx，并做 0.5 / 1 / 2 lx 敏感性,未验证；须现场试验确定
 P080,灯具 L_underbed1：1床东侧床下琥珀色地脚灯,10,lm（满输出）,夜间照明,DESIGN,src/core/model.js designDevices,N1、N2（低位暖色夜灯）,安装高度 0.15 m，截光角 65°；第四轮按足前 ≥1 lx 重新整定,待选型与实测
@@ -83,13 +83,13 @@ P081,灯具 L_path1：1床床尾东角下照灯（朝东南）,8,lm（满输出�
 P082,灯具 L_path2：卫生间东墙外踢脚灯（朝东）,12,lm（满输出）,夜间照明,DESIGN,src/core/model.js designDevices,N1、N2（低位暖色夜灯）,安装高度 0.3 m，截光角 70°；第四轮按足前 ≥1 lx 重新整定,待选型与实测
 P083,灯具 L_bath：卫生间低位灯（缓升）,120,lm（满输出）,夜间照明,DESIGN,src/core/model.js designDevices,—,安装高度 2.2 m，截光角 80°,待选型与实测
 P084,灯具 L_underbed2：2床西侧床下地脚灯,6,lm（满输出）,夜间照明,DESIGN,src/core/model.js designDevices,N1、N2（低位暖色夜灯）,安装高度 0.15 m，截光角 65°,待选型与实测
-P085,路径灯夜间档输出比例,0.75,—,夜间照明,DESIGN,model.js ASSUMPTIONS.nightDim,—,比较 0.5 / 0.75 / 1.0 三档 × 地面反射比 0.30 / 0.15 共 6 种组合：历史粗采样下选择 75% 档及反射比 0.15。独立加密采样见 docs/CODE_REVIEW.md，最低约 0.96 lx，75% 档需复核,计算输出（rerun_2026-12-24_122514_138）
+P085,路径灯夜间档输出比例,0.75,—,夜间照明,DESIGN,model.js ASSUMPTIONS.nightDim,—,比较 0.5 / 0.75 / 1.0 三档 × 地面反射比 0.30 / 0.15 共 6 种组合：历史粗采样下选择 75% 档及反射比 0.15。独立加密采样见 docs/CODE_REVIEW.md，最低约 0.96 lx，75% 档需复核,计算输出（release_2026-12-24）
 P086,路径带地面反射比,0.15,—,夜间照明,DESIGN,model.js ASSUMPTIONS.pathFloorRefl,—,1床—卫生间路径带采用深色哑光地面,待选材与实测
 P087,一般地面 / 墙面 / 顶棚反射比,0.3 / 0.7 / 0.8,—,夜间照明,ASSUMPTION,model.js ASSUMPTIONS,—,常见装修材料量级,未验证
-P088,75% 档路径最低直射照度,1.04,lx,夜间照明,RESULT,results/…/lighting_tradeoff.csv,—,路径 3 段 × 11 个采样点（NIGHT_ROUTE），对床下灯、床尾灯、踢脚灯做逐点直射计算（I = I0·cos^1.5 γ，含床体、隔帘、卫生间墙遮挡），取最小值,计算输出（rerun_2026-12-24_122514_138）；简化模型，非照度验收
-P089,75% 档 2床床头间接光估算,0.058,lx,夜间照明,RESULT,results/…/lighting_tradeoff.csv,—,积分球法 E ≈ ρf·Φ / (A·(1 − ρavg))，Φ = 22.5 lm，A = 139.2 m²，ρavg = 0.5836；不计隔帘分区，偏保守,计算输出（rerun_2026-12-24_122514_138）；量级估算，须 DIALux 与照度计实测
-P090,同档若地面反射比 0.30,0.128,lx,夜间照明,RESULT,results/…/lighting_tradeoff.csv,—,说明深色哑光路径带是必要条件,计算输出（rerun_2026-12-24_122514_138）
-P091,原状 PIR 顶灯：2床床头直射 + 间接,3.047 + 1.712,lx,夜间照明,RESULT,results/…/run_all.json lighting,—,原状顶灯为解释题干现象的假设配置（300 lm）,计算输出（rerun_2026-12-24_122514_138）
+P088,75% 档路径最低直射照度,1.04,lx,夜间照明,RESULT,results/…/lighting_tradeoff.csv,—,路径 3 段 × 11 个采样点（NIGHT_ROUTE，共 33 点），对床下灯、床尾灯、踢脚灯做逐点直射计算（I = I0·cos^1.5 γ，含床体、隔帘、卫生间墙遮挡），取最小值,计算输出（release_2026-12-24）；简化模型，非照度验收。每段加密到 100 / 1000 等分时最低 0.99 / 0.96 lx（docs/FINAL_REVIEW.md），不能表述为整条路径 ≥1 lx
+P089,75% 档 2床床头间接光估算,0.058,lx,夜间照明,RESULT,results/…/lighting_tradeoff.csv,—,积分球法 E ≈ ρf·Φ / (A·(1 − ρavg))，Φ = 22.5 lm，A = 139.2 m²，ρavg = 0.5836；不计隔帘分区，偏保守,计算输出（release_2026-12-24）；量级估算，须 DIALux 与照度计实测
+P090,同档若地面反射比 0.30,0.128,lx,夜间照明,RESULT,results/…/lighting_tradeoff.csv,—,说明深色哑光路径带是必要条件,计算输出（release_2026-12-24）
+P091,原状 PIR 顶灯：2床床头直射 + 间接,3.047 + 1.712,lx,夜间照明,RESULT,results/…/run_all.json lighting,—,原状顶灯为解释题干现象的假设配置（300 lm）,计算输出（release_2026-12-24）
 P092,轮椅组合单元直行速度,0.8,m/s,早8点,ASSUMPTION,model.js ASSUMPTIONS.v_wc,—（未找到可直接引用的数值）,陪护推行轮椅直行速度；常见量级的设定值,未验证；未做速度敏感性
 P093,轮椅出门转向段速度,0.45,m/s,早8点,ASSUMPTION,model.js ASSUMPTIONS.v_wc_turn,—（未找到可直接引用的数值）,出门转向段速度；常见量级的设定值,未验证；未做速度敏感性
 P094,护士快步速度,1.4,m/s,早8点,ASSUMPTION,model.js ASSUMPTIONS.v_nurse,—（未找到可直接引用的数值）,护士快步；常见量级的设定值,未验证；未做速度敏感性
@@ -107,16 +107,16 @@ P105,门前区段预约裕量,2.0,s,早8点,DESIGN,corridor.js MARGIN,A4 Silver 
 P106,门前区段范围,病房门 x 3.2–5.4；护士站门 8.9–10.9；训练区门 11.3–13.7（y −2.4–0.6）,m,早8点,DESIGN,model.js ZONES,—,门洞两侧各外扩约 0.3–0.6 m；区段内禁止机器人停留,本轮重算一致
 P107,门洞单车道规则,护士站门洞进出共用；机器人已承诺进站时护士由门灯引导站内稍候,—,早8点,DESIGN,corridor.js committed() / GATE,—,门洞 1.40 m 不能同时容纳机器人（0.6 + 2×0.3）与护士,本轮重算一致
 P108,僵持判定,任一人员非让行受阻 >10 s,s,早8点,DESIGN,corridor.js runMorning stuck,—,需要人工介入的情形,本轮重算一致
-P109,改造前僵持工况,95/140,工况,早8点,RESULT,results/…/morning_280.csv,—,W0 原状：机器人只靠自身避障，开到病房门口交药,计算输出（rerun_2026-12-24_122514_138）（与 2026-12-18 结果逐行一致）
-P110,改造后僵持工况,0/140,工况,早8点,RESULT,results/…/morning_280.csv,—,主方案：区段预约 + 门洞单车道 + D1 停靠,计算输出（rerun_2026-12-24_122514_138）
-P111,改造前 / 后 非计划受阻（>0.5 s）工况,108 / 0,/140,早8点,RESULT,results/…/morning_280.csv blocked,—,受阻 = 轮椅等待 + 护士等待 − 门灯稍候；不含有序等待,计算输出（rerun_2026-12-24_122514_138）
-P112,改造后 有序等待：护士门灯稍候,36 工况，最长 4.4 s,—,早8点,RESULT,results/…/morning_280.csv gate,—,有界、有提示的短时等待，不计为受阻,计算输出（rerun_2026-12-24_122514_138）
-P113,改造后 有序等待：机器人让行,50 工况，最长 23.3 s,—,早8点,RESULT,results/…/morning_280.csv robotHold,—,机器人在门前区段外的合法等待位等候,计算输出（rerun_2026-12-24_122514_138）
-P114,改造后 机器人倒车让行,18 工况，最长 2.92 m,—,早8点,RESULT,results/…/morning_280.csv reverse,—,停在已被预约的区段内时倒车退出,计算输出（rerun_2026-12-24_122514_138）
-P115,机器人行驶中与人员最近距离：前 / 后,0.01 / 0.55,m,早8点,RESULT,results/…/morning_280.csv minMoving,—,全部 140 工况中的最小值,计算输出（rerun_2026-12-24_122514_138）
-P116,交接点 D1 门内正对（x 9.85–10.45，y 1.6–2.4）,站内行驶 2 m；车道占用 5.7 s；停靠后退出门洞；储物柜前 2.85 m,—,早8点,DESIGN,src/core/space.js DOCK_OPTIONS / dockReview,R1 Mutlu & Forlizzi 2008,选 D1：停靠后完全退出门洞区段，且储物柜前仍有 ≥0.9 m 操作空间（D1s 停在门洞内，D1d 压缩储物柜前空间）,计算输出（rerun_2026-12-24_122514_138）；测试'可达性'组 D1 项通过
-P117,交接点 D1s 门内浅停（y 0.9–1.7）,站内行驶 1.3 m；车道占用 4.5 s；停靠后未退出门洞；储物柜前 3.55 m,—,早8点,RESULT,src/core/space.js DOCK_OPTIONS / dockReview,R1 Mutlu & Forlizzi 2008,三种交接点比较,计算输出（rerun_2026-12-24_122514_138）；测试'可达性'组 D1 项通过
-P118,交接点 D1d 门内深停（y 2.6–3.4）,站内行驶 3 m；车道占用 7.3 s；停靠后退出门洞；储物柜前 1.85 m,—,早8点,RESULT,src/core/space.js DOCK_OPTIONS / dockReview,R1 Mutlu & Forlizzi 2008,三种交接点比较,计算输出（rerun_2026-12-24_122514_138）；测试'可达性'组 D1 项通过
+P109,改造前僵持工况,95/140,工况,早8点,RESULT,results/…/morning_280.csv,—,W0 原状：机器人只靠自身避障，开到病房门口交药,计算输出（release_2026-12-24）（与 2026-12-18 结果逐行一致）
+P110,改造后僵持工况,0/140,工况,早8点,RESULT,results/…/morning_280.csv,—,主方案：区段预约 + 门洞单车道 + D1 停靠,计算输出（release_2026-12-24）
+P111,改造前 / 后 非计划受阻（>0.5 s）工况,108 / 0,/140,早8点,RESULT,results/…/morning_280.csv blocked,—,受阻 = 轮椅等待 + 护士等待 − 门灯稍候；不含有序等待,计算输出（release_2026-12-24）
+P112,改造后 有序等待：护士门灯稍候,36 工况，最长 4.4 s,—,早8点,RESULT,results/…/morning_280.csv gate,—,有界、有提示的短时等待，不计为受阻,计算输出（release_2026-12-24）
+P113,改造后 有序等待：机器人让行,50 工况，最长 23.3 s,—,早8点,RESULT,results/…/morning_280.csv robotHold,—,机器人在门前区段外的合法等待位等候,计算输出（release_2026-12-24）
+P114,改造后 机器人倒车让行,18 工况，最长 2.92 m,—,早8点,RESULT,results/…/morning_280.csv reverse,—,停在已被预约的区段内时倒车退出,计算输出（release_2026-12-24）
+P115,机器人行驶中与人员最近距离：前 / 后,0.01 / 0.55,m,早8点,RESULT,results/…/morning_280.csv minMoving,—,全部 140 工况中的最小值,计算输出（release_2026-12-24）
+P116,交接点 D1 门内正对（x 9.85–10.45，y 1.6–2.4）,站内行驶 2 m；车道占用 5.7 s；停靠后退出门洞；储物柜前 2.85 m,—,早8点,DESIGN,src/core/space.js DOCK_OPTIONS / dockReview,R1 Mutlu & Forlizzi 2008,选 D1：停靠后完全退出门洞区段，且储物柜前仍有 ≥0.9 m 操作空间（D1s 停在门洞内，D1d 压缩储物柜前空间）,计算输出（release_2026-12-24）；测试'可达性'组 D1 项通过
+P117,交接点 D1s 门内浅停（y 0.9–1.7）,站内行驶 1.3 m；车道占用 4.5 s；停靠后未退出门洞；储物柜前 3.55 m,—,早8点,RESULT,src/core/space.js DOCK_OPTIONS / dockReview,R1 Mutlu & Forlizzi 2008,三种交接点比较,计算输出（release_2026-12-24）；测试'可达性'组 D1 项通过
+P118,交接点 D1d 门内深停（y 2.6–3.4）,站内行驶 3 m；车道占用 7.3 s；停靠后退出门洞；储物柜前 1.85 m,—,早8点,RESULT,src/core/space.js DOCK_OPTIONS / dockReview,R1 Mutlu & Forlizzi 2008,三种交接点比较,计算输出（release_2026-12-24）；测试'可达性'组 D1 项通过
 P119,签收前置条件,机器人到达 D1；护士完成 2床处置（90 s）；护士走到机器人旁；刷工牌 + 逐件扫码,—,早8点,DESIGN,corridor.js handoverTimeline,N7 Poon 2010,任何前置条件不满足时不生成签收事件；签收 ≠ 给药,测试'签收'组 3 项通过
 P120,老周功能特征,右手活动不便；说话费力；平时坐轮椅；在治疗师协助下练走,—,全部场景,TASK,任务书文字,—,推断右侧偏瘫（任务书未写明诊断），据此把手操作界面放在左手侧、轮椅置于左侧,偏瘫侧待治疗师确认
 P121,2床患者特征,睡眠较浅,—,夜间照明,TASK,任务书文字,—,据此设定 2 床床头夜间照度上限并采用低位截光灯,—
