@@ -26,7 +26,6 @@ git push
 2. 仓库中没有任务书原件、个人信息与密钥：
    - 用 `git log --format="%an %ae"` 确认提交作者信息；
    - 确认 `source/` 中只有 README。
-3. 在 `docs/AI辅助开发说明.md` 中填写小组分工。
 
 转为公开的位置：仓库 Settings → General → Danger Zone → Change visibility。
 
